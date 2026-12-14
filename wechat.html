@@ -166,45 +166,57 @@ const chats = [
 let activeChat = null;
 
 function renderList() {
-  document.getElementById('chatList').innerHTML = chats.map(c => {
+  const listEl = document.getElementById('chatList');
+  listEl.innerHTML = '';
+  
+  chats.forEach(c => {
     const isUnlocked = !c.unlockCond || 
       (c.unlockCond === 'bone' && GameState.forumBoneUnlocked);
     
-    const lastMsg = c.msgs[c.msgs.length-1];
-    const lastText = lastMsg ? lastMsg.text.replace(/<[^>]*>/g,'').substring(0,25) : '';
+    const div = document.createElement('div');
+    div.className = 'chat-item' + (activeChat === c.id ? ' active' : '');
     
     if (!isUnlocked) {
-      return `<div class="chat-item" style="opacity:0.5;cursor:default">
-        <div class="avatar" style="background:${c.avatarBg}">🔒</div>
-        <div class="info"><div class="name">???</div><div class="last">继续深入论坛后解锁</div></div></div>`;
+      div.style.opacity = '0.5';
+      div.style.cursor = 'default';
+      div.innerHTML = '<div class="avatar" style="background:#888">🔒</div><div class="info"><div class="name">???</div><div class="last">继续深入论坛后解锁</div></div>';
+    } else {
+      const lastMsg = c.msgs[c.msgs.length-1];
+      const lastText = lastMsg ? lastMsg.text.replace(/<[^>]*>/g,'').substring(0,25) : '';
+      div.innerHTML = '<div class="avatar" style="background:'+c.avatarBg+'">'+c.avatar+'</div><div class="info"><div class="name">'+c.name+'</div><div class="last">'+lastText+'</div></div>';
+      div.onclick = function(){ openChat(c.id); };
     }
-    return `<div class="chat-item${activeChat===c.id?' active':''}" onclick="openChat('${c.id}')">
-      <div class="avatar" style="background:${c.avatarBg}">${c.avatar}</div>
-      <div class="info"><div class="name">${c.name}</div><div class="last">${lastText}</div></div></div>`;
-  }).join('');
+    
+    listEl.appendChild(div);
+  });
 }
 
 function openChat(id) {
-  activeChat = id;
-  const c = chats.find(x => x.id === id);
-  if (!c) return;
-  
-  AudioFX.click();
-  addClue(c.clueMsg); saveGame();
-  
-  document.getElementById('chatName').textContent = c.name;
-  document.getElementById('chatSub').textContent = c.sub;
-  document.getElementById('emptyHint').style.display = 'none';
-  document.getElementById('mainChat').classList.add('show');
+  try {
+    activeChat = id;
+    const c = chats.find(x => x.id === id);
+    if (!c) return;
+    
+    try { AudioFX.click(); } catch(e) {}
+    addClue(c.clueMsg); saveGame();
+    
+    document.getElementById('chatName').textContent = c.name;
+    document.getElementById('chatSub').textContent = c.sub;
+    document.getElementById('emptyHint').style.display = 'none';
+    document.getElementById('mainChat').classList.add('show');
 
-  document.getElementById('msgArea').innerHTML = c.msgs.map(m => {
-    if (m.type === 'system') return `<div class="msg system"><span class="bubble">${m.text}</span></div>`;
-    if (m.type === 'sent') return `<div class="msg sent"><div class="bubble">${m.text}</div></div>`;
-    return `<div class="msg received"><div class="bubble">${m.text}</div></div>`;
-  }).join('');
-  
-  document.getElementById('msgArea').scrollTop = document.getElementById('msgArea').scrollHeight;
-  renderList();
+    document.getElementById('msgArea').innerHTML = c.msgs.map(m => {
+      if (m.type === 'system') return '<div class="msg system"><span class="bubble">'+m.text+'</span></div>';
+      if (m.type === 'sent') return '<div class="msg sent"><div class="bubble">'+m.text+'</div></div>';
+      return '<div class="msg received"><div class="bubble">'+m.text+'</div></div>';
+    }).join('');
+    
+    document.getElementById('msgArea').scrollTop = document.getElementById('msgArea').scrollHeight;
+    renderList();
+  } catch(e) {
+    console.error('openChat error:', e);
+    document.getElementById('msgArea').innerHTML = '<div class="empty-chat">加载出错，请刷新页面重试</div>';
+  }
 }
 
 function closeChat() {
