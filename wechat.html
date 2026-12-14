@@ -163,6 +163,22 @@ const chats = [
    ]},
 ];
 
+]},
+  
+  {id:'shouyeren2',name:'守夜人',avatar:'🌙',avatarBg:'#8b0000',sub:'⚠ 新消息',
+   clueMsg:'chat_threat',
+   unlockCond:'death',
+   msgs:[
+     {type:'system',text:'⛔ 你退出死之寂后，微信弹出了一条新消息'},
+     {type:'received',text:'<span style="color:#e05030;">我知道你在看。</span>'},
+     {type:'received',text:'死之寂不是随便进的地方。你进去了——比我预想的聪明。也比我预想的愚蠢。'},
+     {type:'received',text:'长明师已经知道了。他让我来问你一句——'},
+     {type:'received',text:'<span style="color:#e05030;font-size:17px;font-weight:700;">沉默，还是死亡？</span>'},
+     {type:'system',text:'—— 做出你的选择 ——'},
+     {type:'sent',text:'<a href="endings/?e=bad2" style="color:#e05030;font-weight:700;text-decoration:none;font-size:15px;">🤐 沉默 —— 关掉电脑，当作什么都没发生</a>'},
+     {type:'sent',text:'<a href="endings/?e=choose" style="color:#c05030;font-weight:700;text-decoration:none;font-size:15px;">⚡ 死亡 —— 我选择面对</a>'},
+   ]},
+
 // ============ 渲染 ============
 let activeChat = null;
 
