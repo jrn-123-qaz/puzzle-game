@@ -66,8 +66,9 @@
 
   .cc-post.hidden-result {
     border-left: 3px solid #8b4513; background: #fdf8f2;
-    animation: fadeUp 0.3s ease;
+    animation: fadeUp 0.3s ease; cursor: pointer;
   }
+  .cc-post.hidden-result:hover { border-left-color: #4a7c59; background: #faf4e8; }
   @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
 
   .cc-search { display: flex; gap: 10px; margin-bottom: 20px; }
@@ -248,7 +249,41 @@ function doSearch(){
     saveGame();
     
     d.innerHTML=`<h3 style="color:#3a3028;margin-bottom:16px;">找到 <span style="color:#4a7c59;">${results.length}</span> 条结果</h3>`+
-      results.map(p=>`<div class="cc-post hidden-result"><div class="ph"><span class="pa">${p.author}</span><span class="pt">${p.date}</span></div><div class="ptitle">${p.title}</div><div class="pbody">${p.body}</div></div>`).join('');
+      results.map((p,i)=>`<div class="cc-post hidden-result" onclick="expandResult(this,'${p.keyword}','${p.author}','${p.date}','${p.title.replace(/'/g,"\\'")}')" style="cursor:pointer;" title="点击查看详情">
+        <div class="ph"><span class="pa">${p.author}</span><span class="pt">${p.date}</span></div>
+        <div class="ptitle">${p.title}</div>
+        <div class="pbody" style="max-height:80px;overflow:hidden;position:relative;" id="resBody${i}">
+          ${p.body}
+          <div style="position:absolute;bottom:0;left:0;right:0;height:30px;background:linear-gradient(transparent,#fdf8f2);" id="resGrad${i}"></div>
+        </div>
+        <div style="font-size:10px;color:#a09080;margin-top:6px;display:block;" id="resMore${i}">▼ 点击展开更多</div>
+      </div>`).join('');
+    
+    // 李玄福 额外提示
+    if(q.includes('李玄福')){
+      d.innerHTML+=`<div style="margin-top:12px;padding:10px 16px;background:#fdf6ed;border:1px solid #e8d0b0;border-radius:6px;font-size:12px;color:#8a6a4a;">💡 提示：「温水青」是李玄福在春城小记论坛上使用的用户名。</div>`;
+    }
+
+    // 绑定展开事件
+    setTimeout(()=>{
+      document.querySelectorAll('.cc-post.hidden-result').forEach((el,i)=>{
+        el.onclick=function(){
+          const body=document.getElementById('resBody'+i);
+          const grad=document.getElementById('resGrad'+i);
+          const more=document.getElementById('resMore'+i);
+          if(body.style.maxHeight==='80px'){
+            body.style.maxHeight='none';
+            if(grad)grad.style.display='none';
+            if(more)more.textContent='▲ 收起';
+            AudioFX.click();
+          }else{
+            body.style.maxHeight='80px';
+            if(grad)grad.style.display='block';
+            if(more)more.textContent='▼ 点击展开更多';
+          }
+        };
+      });
+    },100);
     
     if(results.length>=3){setTimeout(()=>AudioFX.hum(),500);}
   }
