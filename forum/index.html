@@ -291,13 +291,12 @@ function updateLoginUI(){
 
 // 用户主页
 function showProfile(author){
-  const prof=profiles[author];
-  if(!prof)return;
+  const prof=profiles[author] || {posts:Math.floor(Math.random()*50)+5,joined:'2023-0'+(Math.floor(Math.random()*9)+1),last:'2024-10',bio:'该用户未填写个人简介。'};
   AudioFX.click();
-  document.getElementById('profCard').innerHTML=`
-    <h3>👤 ${author}</h3><div class="pstat">发帖 ${prof.posts} · 注册 ${prof.joined} · 最后活跃 ${prof.last}</div>
-    <div class="pinfo"><p>${prof.bio}</p><div class="secret${prof.secret?' show':''}">${prof.secret||''}</div></div>
-    <span class="close-prof" onclick="closeProfile()">[关闭]</span>`;
+  document.getElementById('profCard').innerHTML=
+    '<h3>👤 '+author+'</h3><div class="pstat">发帖 '+prof.posts+' · 注册 '+prof.joined+' · 最后活跃 '+(prof.last||'未知')+'</div>'+
+    '<div class="pinfo"><p>'+prof.bio+'</p><div class="secret'+(prof.secret?' show':'')+'">'+(prof.secret||'')+'</div></div>'+
+    '<span class="close-prof" onclick="closeProfile()">[关闭]</span>';
   document.getElementById('profOverlay').classList.add('show');
 }
 
