@@ -6,121 +6,43 @@
 <link rel="stylesheet" href="../css/style.css">
 <style>
   body { background: #f5f0e8; color: #3a3028; }
-  .browser-frame { background: #faf8f4; border-color: #e0d8cc; }
-  .browser-toolbar { background: #f0ebe0; border-bottom-color: #e0d8cc; }
-  .url-bar { background: #fff !important; border-color: #e0d8cc !important; color: #8a7a6a !important; }
-  .browser-content { padding: 24px 40px; }
-  .page-title { color: #3a3028; }
-  .page-subtitle { color: #a09080; }
+  .frame { max-width:960px; margin:40px auto 60px; background:#faf8f4; border:1px solid #e0d8cc; border-radius:8px; min-height:80vh; }
+  .tb { display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f0ebe0;border-bottom:1px solid #e0d8cc; }
+  .tb .nb { background:none;border:none;color:#6a5a4a;font-size:16px;cursor:pointer;padding:4px 8px; }
+  .tb .ub { flex:1;background:#fff;border:1px solid #e0d8cc;border-radius:14px;padding:5px 14px;color:#8a7a6a;font-size:11px; }
+  .content { padding:24px 40px; }
+  .pg { font-size:24px;color:#3a3028;font-weight:700;margin-bottom:4px; }
+  .ps { font-size:12px;color:#a09080;margin-bottom:24px; }
   
-  .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-  .album-item {
-    background: #fff; border: 1px solid #e0d8cc; border-radius: 10px;
-    overflow: hidden; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-  }
-  .album-item:hover { border-color: #4a7c59; transform: translateY(-3px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
-  .album-item .thumb { height: 200px; position: relative; overflow: hidden; }
-  .album-item .info { padding: 12px 16px; }
-  .album-item .info .name { font-size: 13px; color: #3a3028; font-weight: 600; }
-  .album-item .info .meta { font-size: 11px; color: #a09080; margin-top: 2px; }
-  
-  /* CSS 插画 */
-  .img-greenhouse {
-    background: linear-gradient(180deg, #87CEEB 0%, #b0d4e8 35%, #c8d8c0 55%, #6a8a4a 65%, #4a6a2a 100%); position: relative;
-  }
-  .img-greenhouse::before {
-    content:'';position:absolute;inset:0;
-    background:radial-gradient(ellipse 80px 120px at 25% 80%,#3a6a1a 0%,transparent 70%),
-    radial-gradient(ellipse 60px 100px at 45% 75%,#4a7a2a 0%,transparent 65%),
-    radial-gradient(ellipse 90px 140px at 70% 82%,#3a5a18 0%,transparent 70%),
-    radial-gradient(ellipse 50px 80px at 55% 70%,#5a8a3a 0%,transparent 60%),
-    radial-gradient(circle 8px at 28% 68%,#ff6699 0%,transparent 70%),
-    radial-gradient(circle 6px at 42% 65%,#ff9966 0%,transparent 70%),
-    radial-gradient(circle 7px at 65% 72%,#ff6699 0%,transparent 70%);
-  }
-  .img-plant {
-    background: linear-gradient(180deg, #e8dcc0 0%, #d4c8a0 25%, #c8b890 40%, #b0a080 60%, #8a7a5a 100%); position: relative;
-  }
-  .img-plant::before {
-    content:'';position:absolute;bottom:0;left:30%;width:40%;height:70%;
-    background:linear-gradient(180deg,#c87040 0%,#a05830 100%) 50% 85%/80px 40px no-repeat,
-    linear-gradient(90deg,#4a8a2a 0%,#5a9a3a 100%) 48% 55%/4px 100px no-repeat;
-  }
-  .img-plant::after {
-    content:'';position:absolute;top:15%;left:25%;width:50%;height:55%;
-    background:radial-gradient(ellipse 30px 20px at 35% 20%,#5a9a3a 0%,transparent 70%),
-    radial-gradient(ellipse 35px 25px at 50% 15%,#4a8a2a 0%,transparent 70%);
-  }
-  .img-group {
-    background: linear-gradient(180deg, #5a4a3a 0%, #4a3a2a 40%, #3a2a1a 100%); position: relative;
-  }
-  .img-group::before {
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(180deg,#8a6a4a 0%,#6a4a2a 100%) 0 70%/100% 30% no-repeat,
-    radial-gradient(circle at 50% 20%,rgba(255,200,100,0.15) 0%,transparent 60%);
-  }
-  .img-village {
-    background: linear-gradient(180deg, #7a8a9a 0%, #9aaa9a 45%, #5a6a3a 60%, #3a4a1a 100%); position: relative;
-  }
-  .img-village::before {
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(190deg,transparent 38%,#6a7a8a 38%,#6a7a8a 42%,transparent 42%) 0 20%/100% 35% no-repeat,
-    linear-gradient(180deg,#6a5a4a 0%,#5a4a3a 100%) 30% 58%/25px 40px no-repeat,
-    linear-gradient(180deg,#7a6a5a 0%,#6a5a3a 100%) 55% 55%/20px 50px no-repeat;
-  }
-  .img-temple {
-    background: #0a0a14; position: relative;
-  }
-  .img-temple::before {
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(180deg,#1a1a2a 0%,#151520 100%) 30% 30%/40% 50% no-repeat,
-    radial-gradient(ellipse at 50% 60%,#080810 0%,#0a0a14 100%) 35% 35%/30% 40% no-repeat;
-  }
-  .img-temple::after {
-    content:'';position:absolute;bottom:38%;left:50%;transform:translateX(-50%);
-    width:14px;height:14px;background:#ff6600;border-radius:50%;
-    box-shadow:0 0 25px 8px rgba(255,80,0,0.5),0 0 50px 15px rgba(255,40,0,0.25);
-    animation:flickerLight 2.5s ease-in-out infinite;
-  }
-  @keyframes flickerLight { 0%,100%{opacity:1;box-shadow:0 0 25px 8px rgba(255,80,0,0.5)} 40%{opacity:0.3;box-shadow:0 0 10px 3px rgba(255,80,0,0.2)} 60%{opacity:0.9} }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:18px; }
+  .card { background:#fff;border:1px solid #e0d8cc;border-radius:10px;overflow:hidden;cursor:pointer;transition:0.2s;box-shadow:0 1px 4px rgba(0,0,0,0.04); }
+  .card:hover { border-color:#4a7c59;transform:translateY(-3px);box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+  .card .thumb { height:200px;overflow:hidden; }
+  .card .thumb svg { width:100%;height:100%;display:block; }
+  .card .info { padding:12px 16px; }
+  .card .info .n { font-size:13px;color:#3a3028;font-weight:600; }
+  .card .info .m { font-size:11px;color:#a09080;margin-top:2px; }
 
-  .photo-viewer {
-    position:fixed;inset:0;background:rgba(0,0,0,0.94);z-index:2000;
-    display:none;align-items:center;justify-content:center;flex-direction:column;
-  }
-  .photo-viewer.show { display:flex; }
-  .photo-frame {
-    width:600px;max-width:90vw;height:400px;max-height:55vh;
-    border-radius:12px;overflow:hidden;border:4px solid #5a4a3a;
-    box-shadow:0 20px 80px rgba(0,0,0,0.7);position:relative;
-  }
-  .photo-viewer .photo-title { color:#fff;font-size:18px;margin-top:16px; }
-  .photo-viewer .photo-exif { color:#a09080;font-size:12px;margin-top:8px;font-family:var(--font-mono);max-width:600px;text-align:center;line-height:1.8; }
-  .photo-viewer .close-btn { margin-top:20px;color:#a09080;cursor:pointer;font-size:14px;font-family:var(--font-sans); }
-  .photo-viewer .close-btn:hover { color:#fff; }
+  .viewer { position:fixed;inset:0;background:rgba(0,0,0,0.94);z-index:2000;display:none;align-items:center;justify-content:center;flex-direction:column; }
+  .viewer.show { display:flex; }
+  .viewer .vf { width:700px;max-width:90vw;height:460px;max-height:55vh;border-radius:12px;overflow:hidden;border:4px solid #5a4a3a;box-shadow:0 20px 80px rgba(0,0,0,0.7); }
+  .viewer .vf svg { width:100%;height:100%;display:block; }
+  .viewer .vt { color:#fff;font-size:18px;margin-top:16px; }
+  .viewer .ve { color:#a09080;font-size:12px;margin-top:8px;text-align:center;line-height:1.8; }
+  .viewer .vc { margin-top:20px;color:#a09080;cursor:pointer;font-size:14px; }
+  .viewer .vc:hover { color:#fff; }
 </style>
 </head>
 <body>
-
-<div class="browser-frame">
-  <div class="browser-toolbar">
-    <button class="nav-btn" onclick="window.location.href='../desktop.html'" style="color:#6a5a4a;">←</button>
-    <button class="nav-btn" onclick="window.location.reload()" style="color:#6a5a4a;">↻</button>
-    <div class="url-bar">https://xuanfudaily.blog/albums</div>
-  </div>
-  <div class="browser-content">
-    <h2 class="page-title">相册</h2>
-    <p class="page-subtitle">李玄福的摄影记录 · 青龙湖 · 日常 · 旅途</p>
-    <div class="album-grid" id="albumGrid"></div>
+<div class="frame">
+  <div class="tb"><button class="nb" onclick="window.location.href='../desktop.html'">←</button><div class="ub">https://xuanfudaily.blog/albums</div></div>
+  <div class="content">
+    <div class="pg">相册</div><div class="ps">李玄福的摄影记录</div>
+    <div class="grid" id="grid"></div>
   </div>
 </div>
 
-<div class="photo-viewer" id="pv">
-  <div class="photo-frame" id="pf"></div>
-  <div class="photo-title" id="pt"></div>
-  <div class="photo-exif" id="pe"></div>
-  <span class="close-btn" onclick="closePv()">[ 关闭 ]</span>
-</div>
+<div class="viewer" id="v"><div class="vf" id="vf"></div><div class="vt" id="vt"></div><div class="ve" id="ve"></div><span class="vc" onclick="closeV()">[关闭]</span></div>
 
 <script src="../js/state.js"></script>
 <script src="../js/audio.js"></script>
@@ -128,26 +50,35 @@
 loadGame();
 
 const photos=[
-  {name:'青龙湖植物园温室',css:'img-greenhouse',desc:'温室里的热带植物',exif:'📷 2024-09-28 14:32 · 青龙湖植物园'},
-  {name:'阳台上的薄荷',css:'img-plant',desc:'刚发芽的薄荷盆栽',exif:'📷 2024-09-18 08:15'},
-  {name:'同学聚会合影',css:'img-group',desc:'大学老友聚餐',exif:'📷 2024-09-14 19:45 · 春城市中心'},
-  {name:'白溪村远眺',css:'img-village',desc:'拍于青山县途中',exif:'📷 2024-09-20 16:10 · 青山县方向'},
-  {name:'老宅内部',css:'img-temple',desc:'不允许拍照的地方',exif:'📷 2024-10-01 深夜 · 无GPS信号'},
+  {name:'青龙湖植物园温室',desc:'温室里的热带植物',exif:'📷 2024-09-28 · 青龙湖植物园',
+   svg:`<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7bb8d8"/><stop offset="100%" stop-color="#c8dde8"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,0.4)"/><stop offset="100%" stop-color="rgba(200,220,240,0.15)"/></linearGradient></defs><rect width="400" height="260" fill="url(#sky1)"/><!-- 温室框架 --><rect x="30" y="20" width="340" height="220" fill="none" stroke="rgba(200,200,200,0.6)" stroke-width="6" rx="8"/><line x1="200" y1="20" x2="200" y2="240" stroke="rgba(200,200,200,0.3)" stroke-width="2"/><line x1="30" y1="130" x2="370" y2="130" stroke="rgba(200,200,200,0.2)" stroke-width="2"/><rect x="30" y="20" width="340" height="220" fill="url(#glass)" rx="8"/><!-- 植物 --><ellipse cx="100" cy="190" rx="45" ry="55" fill="#3a6a1a"/><ellipse cx="110" cy="180" rx="35" ry="45" fill="#4a7a2a"/><ellipse cx="90" cy="195" rx="30" ry="40" fill="#2a5a10"/><ellipse cx="220" cy="200" rx="50" ry="50" fill="#3a6a1a"/><ellipse cx="230" cy="185" rx="40" ry="48" fill="#4a8a2a"/><ellipse cx="210" cy="195" rx="35" ry="40" fill="#2a5a18"/><ellipse cx="310" cy="195" rx="40" ry="50" fill="#3a5a18"/><ellipse cx="320" cy="185" rx="30" ry="40" fill="#4a7a28"/><!-- 花朵 --><circle cx="105" cy="170" r="6" fill="#ff6699"/><circle cx="115" cy="160" r="5" fill="#ff8899"/><circle cx="225" cy="175" r="5" fill="#ff9966"/><circle cx="315" cy="172" r="6" fill="#ff6699"/><circle cx="95" cy="165" r="4" fill="#ffcc66"/><!-- 地面 --><rect x="30" y="210" width="340" height="30" fill="#5a4a2a"/><rect x="30" y="210" width="340" height="5" fill="#6a5a3a"/></svg>`},
+  
+  {name:'阳台上的薄荷',desc:'刚发芽的盆栽',exif:'📷 2024-09-18 · 家中阳台',
+   svg:`<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8dcc0"/><stop offset="100%" stop-color="#d4c8a0"/></linearGradient></defs><!-- 背景墙 --><rect width="400" height="260" fill="url(#wall)"/><!-- 窗台 --><rect x="0" y="160" width="400" height="10" fill="#8a7a5a"/><rect x="0" y="0" width="400" height="160" fill="#d8e8f0" opacity="0.5"/><!-- 花盆 --><path d="M155 170 L165 200 L235 200 L245 170 Z" fill="#c87040"/><rect x="152" y="165" width="96" height="10" fill="#d88050" rx="3"/><!-- 土壤 --><ellipse cx="200" cy="172" rx="40" ry="8" fill="#5a4a2a"/><!-- 茎 --><line x1="195" y1="170" x2="185" y2="90" stroke="#4a8a2a" stroke-width="3"/><line x1="205" y1="170" x2="215" y2="95" stroke="#4a8a2a" stroke-width="3"/><line x1="200" y1="170" x2="200" y2="80" stroke="#5a9a3a" stroke-width="3"/><line x1="190" y1="170" x2="175" y2="100" stroke="#4a7a2a" stroke-width="2"/><!-- 叶片 --><ellipse cx="185" cy="88" rx="18" ry="12" fill="#5a9a3a" transform="rotate(-20 185 88)"/><ellipse cx="215" cy="93" rx="16" ry="11" fill="#4a8a2a" transform="rotate(15 215 93)"/><ellipse cx="200" cy="78" rx="18" ry="13" fill="#6aaa4a" transform="rotate(-5 200 78)"/><ellipse cx="175" cy="98" rx="14" ry="10" fill="#5a9a3a" transform="rotate(-30 175 98)"/><ellipse cx="195" cy="85" rx="12" ry="9" fill="#6a9a3a"/><ellipse cx="210" cy="88" rx="13" ry="9" fill="#5a8a2a" transform="rotate(10 210 88)"/><!-- 阳光光斑 --><circle cx="160" cy="60" r="30" fill="rgba(255,255,200,0.15)"/><circle cx="240" cy="50" r="25" fill="rgba(255,255,200,0.1)"/></svg>`},
+  
+  {name:'同学聚会合影',desc:'老友聚餐',exif:'📷 2024-09-14 · 春城市中心',
+   svg:`<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="lamp" cx="50%" cy="20%" r="60%"><stop offset="0%" stop-color="rgba(255,200,120,0.3)"/><stop offset="100%" stop-color="rgba(60,40,20,0)"/></radialGradient></defs><!-- 餐厅背景 --><rect width="400" height="260" fill="#4a3a2a"/><rect x="0" y="180" width="400" height="80" fill="#5a4a3a"/><rect x="0" y="180" width="400" height="4" fill="#6a5a4a"/><!-- 灯光 --><rect width="400" height="260" fill="url(#lamp)"/><circle cx="200" cy="40" r="15" fill="rgba(255,220,150,0.5)"/><!-- 桌面 --><rect x="40" y="180" width="320" height="80" fill="#6a4a2a"/><rect x="40" y="178" width="320" height="5" fill="#7a5a3a"/><!-- 盘子 --><ellipse cx="120" cy="195" rx="25" ry="8" fill="#e8e0d0"/><ellipse cx="280" cy="195" rx="25" ry="8" fill="#e8e0d0"/><ellipse cx="200" cy="200" rx="30" ry="10" fill="#e8d8c0"/><!-- 人影 --><circle cx="120" cy="120" r="20" fill="rgba(200,180,160,0.5)"/><rect x="105" y="140" width="30" height="45" fill="rgba(180,160,140,0.4)" rx="5"/><circle cx="280" cy="115" r="22" fill="rgba(200,180,160,0.5)"/><rect x="263" y="137" width="34" height="48" fill="rgba(180,160,140,0.4)" rx="5"/><circle cx="200" cy="130" r="18" fill="rgba(220,200,180,0.5)"/><rect x="186" y="148" width="28" height="38" fill="rgba(200,180,160,0.4)" rx="5"/></svg>`},
+  
+  {name:'白溪村远眺',desc:'青山县途中拍摄',exif:'📷 2024-09-20 · 青山县方向',
+   svg:`<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"><!-- 天空 --><rect width="400" height="260" fill="#8a9aaa"/><rect width="400" height="100" fill="#9ab0c0"/><!-- 远山 --><polygon points="0,100 80,40 160,100" fill="#6a7a8a"/><polygon points="100,100 200,30 300,100" fill="#5a6a7a"/><polygon points="240,100 320,45 400,100" fill="#6a7a8a"/><!-- 云 --><ellipse cx="100" cy="40" rx="50" ry="15" fill="rgba(255,255,255,0.5)"/><ellipse cx="300" cy="30" rx="60" ry="12" fill="rgba(255,255,255,0.4)"/><!-- 山坡 --><rect x="0" y="100" width="400" height="50" fill="#6a7a4a"/><rect x="0" y="150" width="400" height="110" fill="#4a5a2a"/><!-- 房屋 --><rect x="80" y="160" width="22" height="35" fill="#6a5a4a"/><polygon points="75,160 91,148 107,160" fill="#4a3a3a"/><rect x="86" y="175" width="10" height="20" fill="#3a2a1a"/><rect x="160" y="155" width="18" height="40" fill="#7a6a5a"/><polygon points="155,155 169,143 183,155" fill="#4a3a3a"/><rect x="165" y="170" width="8" height="25" fill="#3a2a1a"/><rect x="260" y="162" width="20" height="33" fill="#6a5a4a"/><polygon points="255,162 270,150 285,162" fill="#4a3a3a"/><!-- 道路 --><path d="M200 260 Q220 200 250 150" stroke="#6a5a3a" stroke-width="8" fill="none"/><!-- 树木 --><line x1="50" y1="170" x2="50" y2="140" stroke="#3a2a1a" stroke-width="4"/><circle cx="50" cy="135" r="12" fill="#3a5a2a"/><circle cx="44" cy="140" r="10" fill="#4a6a3a"/><line x1="320" y1="165" x2="320" y2="135" stroke="#3a2a1a" stroke-width="3"/><circle cx="320" cy="130" r="10" fill="#3a5a2a"/></svg>`},
+  
+  {name:'老宅内部',desc:'不允许拍照的地方',exif:'📷 2024-10-01 深夜 · 无GPS',
+   svg:`<svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="glow" cx="50%" cy="55%"><stop offset="0%" stop-color="rgba(255,100,20,0.3)"/><stop offset="30%" stop-color="rgba(255,80,10,0.1)"/><stop offset="100%" stop-color="rgba(0,0,0,0)"/></radialGradient><filter id="blur1"><feGaussianBlur stdDeviation="2"/></filter></defs><!-- 全黑背景 --><rect width="400" height="260" fill="#0a0a14"/><!-- 墙壁纹理 --><rect x="20" y="10" width="360" height="240" fill="#0d0d18" stroke="#151520" stroke-width="1"/><!-- 门框 --><rect x="130" y="50" width="140" height="200" fill="#0a0a10" stroke="#1a1a24" stroke-width="3"/><!-- 门内的黑暗 --><rect x="135" y="55" width="130" height="190" fill="#050508"/><!-- 长明灯（关键元素） --><circle cx="200" cy="170" r="40" fill="url(#glow)"/><circle cx="200" cy="170" r="8" fill="#ff6600"/><circle cx="200" cy="170" r="15" fill="rgba(255,100,20,0.2)" filter="url(#blur1)"/><circle cx="200" cy="170" r="25" fill="rgba(255,60,10,0.08)" filter="url(#blur1)"/><!-- 灯台 --><rect x="195" y="178" width="10" height="20" fill="#1a1a1a"/><rect x="190" y="195" width="20" height="6" fill="#151515"/><!-- 微光洒在墙壁 --><rect x="130" y="50" width="140" height="40" fill="rgba(255,100,20,0.03)"/><!-- 地面反光 --><ellipse cx="200" cy="245" rx="60" ry="8" fill="rgba(255,80,10,0.04)"/></svg>`},
 ];
 
-document.getElementById('albumGrid').innerHTML=photos.map((p,i)=>
-  `<div class="album-item" onclick="showPv(${i})"><div class="thumb ${p.css}"></div><div class="info"><div class="name">${p.name}</div><div class="meta">${p.desc}</div></div></div>`).join('');
+document.getElementById('grid').innerHTML=photos.map((p,i)=>
+  `<div class="card" onclick="showV(${i})"><div class="thumb">${p.svg}</div><div class="info"><div class="n">${p.name}</div><div class="m">${p.desc}</div></div></div>`).join('');
 
-function showPv(i){
+function showV(i){
   const p=photos[i];
-  document.getElementById('pf').className='photo-frame '+p.css;
-  document.getElementById('pt').textContent=p.name;
-  document.getElementById('pe').textContent=p.exif;
-  document.getElementById('pv').classList.add('show');
+  document.getElementById('vf').innerHTML=p.svg;
+  document.getElementById('vt').textContent=p.name;
+  document.getElementById('ve').textContent=p.exif;
+  document.getElementById('v').classList.add('show');
   addClue('photo_'+i);saveGame();
   if(i===4)AudioFX.hum();
 }
-function closePv(){document.getElementById('pv').classList.remove('show');AudioFX.click();}
+function closeV(){document.getElementById('v').classList.remove('show');AudioFX.click();}
 </script>
 </body>
 </html>
