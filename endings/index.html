@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>结局 · 春城往事</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: #0a0a08; }
+  .ending-container { max-width: 680px; margin: 60px auto; padding: 40px; }
+  .ending-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 40px; text-align: center; margin-bottom: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .ending-card h1 { font-size: 36px; letter-spacing: 6px; margin-bottom: 6px; }
+  .ending-card .sub { font-size: 12px; color: var(--text-dim); letter-spacing: 3px; margin-bottom: 28px; }
+  .ending-card .result { font-size: 16px; line-height: 2.1; color: var(--text-secondary); margin-bottom: 28px; text-align: left; }
+  .ending-card .result p { margin-bottom: 14px; }
+  .ending-card .end-type { 
+    display: inline-block; padding: 4px 14px; border-radius: 12px;
+    font-size: 11px; letter-spacing: 2px; font-family: var(--font-sans);
+    margin-bottom: 18px;
+  }
+  .badge-bad { background: rgba(139,58,58,0.15); color: var(--danger); border: 1px solid rgba(139,58,58,0.3); }
+  .badge-good { background: rgba(87,199,133,0.1); color: #57c785; border: 1px solid rgba(87,199,133,0.25); }
+  .badge-true { background: rgba(196,149,106,0.1); color: var(--accent); border: 1px solid rgba(196,149,106,0.3); }
+  
+  .choice-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 30px; }
+  @media(max-width:600px){ .choice-cards{grid-template-columns:1fr;} }
+  .choice-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 24px; cursor: pointer; transition: 0.2s; text-align: center;
+  }
+  .choice-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .choice-card h3 { font-size: 16px; color: var(--text-primary); margin-bottom: 8px; }
+  .choice-card p { font-size: 12px; color: var(--text-dim); line-height: 1.6; }
+  .choice-card.bad:hover { border-color: var(--danger); }
+  .choice-card.bad:hover h3 { color: var(--danger); }
+
+  .stats { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-light); font-size: 11px; color: var(--text-dim); }
+  .stats span { color: var(--accent); }
+
+  .back-link { display: block; text-align: center; color: var(--text-dim); font-size: 12px; margin-top: 30px; cursor: pointer; }
+  .back-link:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="browser-frame full">
+  <div class="browser-content">
+    <div class="ending-container">
+      
+      <!-- 选择界面 -->
+      <div id="choiceScreen">
+        <div class="ending-card" style="border-color:rgba(196,149,106,0.2);">
+          <h1 style="color:var(--accent);">春城往事</h1>
+          <div class="sub">—— 最终抉择 ——</div>
+          <p style="color:var(--text-secondary);font-size:14px;line-height:1.9;margin-bottom:28px;">
+            你坐在李玄福的电脑前。外面的天已经快亮了。<br>
+            屏幕上是他未发出的邮件。那些文字像针一样扎在心里。<br><br>
+            你有两个选择。结果完全不同。
+          </p>
+        </div>
+
+        <div class="choice-cards">
+          <div class="choice-card" onclick="showEnding('bad1')" id="cardBad1">
+            <h3>🚶 亲自前往云留山</h3>
+            <p>我离南鄣不远。现在就出发，天亮之前能到。玄福可能还活着——我要自己去救他。</p>
+          </div>
+          <div class="choice-card bad" onclick="showEnding('bad2')" id="cardBad2">
+            <h3>📵 关掉电脑</h3>
+            <p>这些事太荒唐了。什么邪教、什么天尊——肯定是玄福自己吓自己。关掉电脑，当作什么都没发生。</p>
+          </div>
+          <div class="choice-card" onclick="showEnding('good')" id="cardGood">
+            <h3>📞 报警</h3>
+            <p>把博客、相册、论坛和这封邮件的所有证据整理好，立刻联系警方。让专业的人来处理。</p>
+          </div>
+          <div class="choice-card" onclick="showEnding('true')" id="cardTrue" style="display:none;">
+            <h3>🕵️ 联系那位退休刑警</h3>
+            <p>我记得玄福提过，春城市局有一位退休的刑侦专家，曾调查过类似的案件。找他帮忙。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 结局展示 -->
+      <div id="endingScreen" style="display:none;"></div>
+
+    </div>
+  </div>
+</div>
+
+<script src="../js/state.js"></script>
+<script src="../js/audio.js"></script>
+<script>
+  loadGame();
+
+  // 如果已经完成了死之寂 + 消息，显示真结局选项
+  if (GameState.forumDeathUnlocked && GameState.messagesRead && 
+      GameState.foundClues.length >= 8) {
+    document.getElementById('cardTrue').style.display = 'block';
+  }
+
+  function showEnding(type) {
+    AudioFX.click();
+    let ending;
+
+    if (type === 'bad1') {
+      GameState.endingReached = 'bad1';
+      ending = {
+        title: '迷 途',
+        badge: 'badge-bad',
+        badgeText: '坏结局',
+        color: '#8b3a3a',
+        content: `
+          <p>你独自开车前往南鄣县。导航在进山之后就失去了信号。</p>
+          <p>你把车停在山脚，沿着一条废弃的山路往上走。天还没亮，森林里一片漆黑。手电筒的光照不出三米远。</p>
+          <p>不知道走了多久，你发现自己在原地打转。手机早已没电。</p>
+          <p>天亮以后，搜救队在云留山深处找到了你的车。车门开着，引擎还在运转。但你已经不在了。</p>
+          <p>三天后，你的名字出现在了死之寂的名单上。</p>
+          <p style="color:#8b5a4a;text-align:center;margin:20px 0;font-style:italic;">—— 有些路，不该一个人走。</p>
+          <p style="color:var(--text-dim);text-align:center;font-size:12px;">▶ 提示：试试其他的选择。</p>`
+      };
+    } 
+    else if (type === 'bad2') {
+      GameState.endingReached = 'bad2';
+      ending = {
+        title: '未 闻',
+        badge: 'badge-bad',
+        badgeText: '坏结局',
+        color: '#8b3a3a',
+        content: `
+          <p>你关掉了电脑。拔掉了电源。</p>
+          <p>日子继续。上课、吃饭、睡觉。生活照旧。</p>
+          <p>直到十月十六日。</p>
+          <p>李玄福的家人接到警方通知——在南鄣县云留山发现了一具身份不明的男性遗体。年龄在二十到二十五岁之间。穿着一件灰色的袍子。左手腕上有一条红色的细线。</p>
+          <p>你去参加了葬礼。灵堂上，他母亲哭得撕心裂肺。你站在角落里，一句话也说不出来。</p>
+          <p>你想起了那封未发出的邮件。想起了博客里那些字。想起了那句——"如果我哪天突然不更新了，打开我的电脑看看。"</p>
+          <p>你打开了。但你什么也没做。</p>
+          <p style="color:#8b5a4a;text-align:center;margin:20px 0;font-style:italic;">—— 视而不见，也是一种选择。但它的代价，由别人来付。</p>
+          <p style="color:var(--text-dim);text-align:center;font-size:12px;">▶ 提示：也许还有别的路。</p>`
+      };
+    }
+    else if (type === 'good') {
+      GameState.endingReached = 'good';
+      ending = {
+        title: '重 逢',
+        badge: 'badge-good',
+        badgeText: '好结局',
+        color: '#57c785',
+        content: `
+          <p>你整理了所有证据——博客截图、相册GPS信息、论坛帖子、那封未发出的邮件——全部打印出来，交到了春城市公安局。</p>
+          <p>接案的警官起初以为你是来报失踪案的。当他翻到死之寂的名单时，脸色变了。</p>
+          <p>"这些名字——我们最近收到了好几起相关失踪报案。"</p>
+          <p>十月十四日夜，警方突袭了云留山的废弃村庄。</p>
+          <p>那座不是庙的庙里，十七名信徒正在进行仪式。天尊——一个六十三岁的退休中医——被当场逮捕。警方在地下室发现了被囚禁的四人，其中包括李玄福。他还活着。瘦了很多，但还活着。</p>
+          <p>十月十五日，望日。李玄福没有出现在死之寂的名单上。他的名字从"待归位"变成了"已解救"。</p>
+          <p>一个月后，你去看他。他坐在病床上，正在喝护士送来的红枣枸杞茶。</p>
+          <p>"姜帅，"他看到你，笑了一下，"我就知道你会看的。"</p>
+          <p>你在他床边坐下，说："你的薄荷长疯了。什么时候回来浇一下。"</p>
+          <p>他笑了。这一次是真的笑。</p>
+          <p style="color:#57c785;text-align:center;margin:20px 0;">—— 春城的冬天就要到了。但阳台上那盆薄荷，还绿着。</p>`
+      };
+    }
+    else if (type === 'true') {
+      GameState.endingReached = 'true';
+      ending = {
+        title: '春 城 往 事',
+        badge: 'badge-true',
+        badgeText: '真结局',
+        color: '#c4956a',
+        content: `
+          <p>你联系了春城市局退休刑侦专家——老陈警官。二十年前，他曾经办过一个案子：一个叫"普世广愿会"的组织，以养生为名诱骗信徒，最终导致七人失踪。案子当年因为证据不足而搁置。老陈为此耿耿于怀了二十年。</p>
+          <p>当你把李玄福的博客、相册和论坛记录放在他面前时，这位六十多岁的老人沉默了整整三分钟。</p>
+          <p>"二十年了。他们换了个名字——春城小记、生之型、死之寂。但手法一模一样。"</p>
+          <p>老陈没有被退休身份限制。他用自己的资源和经验，调动了省厅的特别行动组。</p>
+          <p>十月十四日深夜，警方包围了云留山。这一次，他们准备好了。</p>
+          <p>天尊——实名陈德昌，六十三岁，春城市退休中医——以及其核心成员十二人全部落网。在庙后面的老槐树下，警方挖出了过去十五年里所有失踪者的档案。</p>
+          <p>十五个人的名字。十五个家庭破碎的故事。</p>
+          <p>李玄福和另外三名被囚禁的受害者被成功解救。他是唯一一个在被囚禁期间还偷偷留下了完整证据链的人。</p>
+          <p>一个月后，案件告破的新闻登上了全国头条。老陈警官在新闻发布会上提到了一个名字——"如果没有一个叫李玄福的年轻人，和他的朋友姜帅，我们可能永远找不到他们。"</p>
+          <p>春天来的时候，你和李玄福坐在植物园的温室里。外面的花开了一大片。他看起来恢复了很多。</p>
+          <p>"你说，"他看着窗外的花，"人这一辈子，到底应该怎么活？"</p>
+          <p>"先别想那么多，"你把一杯红枣枸杞茶推到他面前，"先把这杯喝完。"</p>
+          <p>他接过杯子，喝了一口。</p>
+          <p>阳光穿过温室玻璃，照在你们两人身上。很暖。</p>
+          <p style="color:#c4956a;text-align:center;margin:20px 0;font-size:16px;">—— 春城往事，至此终章。</p>`
+      };
+    }
+
+    saveGame();
+    document.getElementById('choiceScreen').style.display = 'none';
+    document.getElementById('endingScreen').style.display = 'block';
+    
+    document.getElementById('endingScreen').innerHTML = `
+      <div class="ending-card">
+        <span class="end-type ${ending.badge}">${ending.badgeText}</span>
+        <h1 style="color:${ending.color};">${ending.title}</h1>
+        <div class="sub" style="letter-spacing:4px;">—— SPRING CITY MEMORIES ——</div>
+        <div class="result">${ending.content}</div>
+        
+        <div class="stats">
+          游戏时长：<span id="finishTime">--</span> · 
+          发现线索：<span>${GameState.foundClues.length}</span> 条
+        </div>
+      </div>
+      <span class="back-link" onclick="window.location.href='../index.html'">↺ 返回开始画面</span>
+      <span class="back-link" onclick="backToChoices()" style="margin-left:20px;">↩ 重新选择</span>
+    `;
+
+    document.getElementById('finishTime').textContent = getPlayTime();
+
+    // 音效
+    if (type === 'bad1' || type === 'bad2') {
+      setTimeout(() => AudioFX.ambientDrone(3), 500);
+    } else if (type === 'good') {
+      setTimeout(() => AudioFX.unlock(), 500);
+    } else {
+      setTimeout(() => AudioFX.unlock(), 500);
+    }
+  }
+
+  function backToChoices() {
+    document.getElementById('endingScreen').style.display = 'none';
+    document.getElementById('choiceScreen').style.display = 'block';
+    GameState.endingReached = null;
+    saveGame();
+    AudioFX.click();
+  }
+</script>
+
+</body>
+</html>
