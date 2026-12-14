@@ -322,30 +322,63 @@ function doSearch(){
   }
 
   const entry=hiddenDB[q];
-  if(!entry){sv.innerHTML=`<div class="no-result">没有找到与 "<b>${q}</b>" 相关的帖子。<br><span style="font-size:12px;">试试换个完整的关键词。</span></div>`;return;}
+  if(!entry){sv.innerHTML='<div class="no-result">没有找到与 "<b>'+q+'</b>" 相关的帖子。<br><span style="font-size:12px;">试试换个完整的关键词。</span></div>';return;}
 
   if(entry.special){sv.innerHTML=entry.html;
     if(q==='长明引'&&!GameState.forumBoneUnlocked){GameState.forumBoneUnlocked=true;addClue('bone_entry');saveGame();try{AudioFX.unlock()}catch(e){}}return;}
 
-  if(entry.login&&!loggedIn){sv.innerHTML=`<div class="login-needed">🔒 此内容仅登录用户可见<br><span style="font-size:12px;">登录账号：生生不息</span></div>`;return;}
+  if(entry.login&&!loggedIn){sv.innerHTML='<div class="login-needed">🔒 此内容仅登录用户可见<br><span style="font-size:12px;">登录账号：生生不息</span></div>';return;}
 
   const ts=entry.threads;
-  ts.forEach(t=>addClue('search_'+q));saveGame();
+  ts.forEach(function(t){addClue('search_'+q)});saveGame();
   sv.innerHTML='<div style="padding:14px 20px;font-size:13px;color:#666;border-bottom:1px solid #eee">找到 <b style="color:#2b7bd6">'+ts.length+'</b> 条结果</div>'+
-    ts.map(t=>{
-      let h=`<div class="reply-item hidden-thread" style="cursor:pointer"><div class="ravatar" style="background:${ac(t.author)}">${ai(t.author)}</div><div class="rcontent"><span class="op-label" style="margin-bottom:4px">搜索匹配</span><br>
-        <span class="ruser" onclick="event.stopPropagation();showProf('${t.author}')">${t.author}</span>
-        <span style="font-size:10px;color:#bbb;margin-left:6px">${t.date}</span>
-        <div style="font-size:15px;font-weight:600;color:#1a1a2e;margin:6px 0">${t.title}</div>
-        <div class="rbody">${t.content}</div>`;
+    ts.map(function(t){
+      var h='<div class="reply-item hidden-thread" style="cursor:pointer"><div class="ravatar" style="background:'+ac(t.author)+'">'+ai(t.author)+'</div><div class="rcontent"><span class="op-label" style="margin-bottom:4px">搜索匹配</span><br>'+
+        '<span class="ruser" onclick="event.stopPropagation();showProf(\''+t.author+'\')">'+t.author+'</span>'+
+        '<span style="font-size:10px;color:#bbb;margin-left:6px">'+t.date+'</span>'+
+        '<div style="font-size:15px;font-weight:600;color:#1a1a2e;margin:6px 0">'+t.title+'</div>'+
+        '<div class="rbody">'+t.content+'</div>';
       if(t.replyList&&t.replyList.length>0){
-        h+=`<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #eee;font-size:11px;color:#2b7bd6">${t.replyList.length}条回复 — 点击展开</div>`;
+        h+='<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #eee;font-size:11px;color:#2b7bd6">'+t.replyList.length+'条回复 — 点击展开</div>';
       }
-      h+=`</div></div>`;
+      h+='</div></div>';
       return h;
     }).join('');
-  if(ts.length>=2)setTimeout(()=>{try{AudioFX.hum()}catch(e){}},500);
-}
+
+  // === 视觉恐怖效果 ===
+  var curseMap={'长明观':'bleed','红线':'bleed','镜子':'flicker','声音':'whisper','敲门':'glitch','噩梦':'glitch'};
+  var curse=curseMap[q];
+  if(curse){
+    try{AudioFX.screech()}catch(e){}
+    setTimeout(function(){
+      var items=sv.querySelectorAll('.hidden-thread');
+      if(curse==='bleed'){
+        items.forEach(function(el){
+          el.style.transition='all 3s ease-in';
+          el.style.color='#8b0000';el.style.background='#1a0000';
+          el.querySelectorAll('*').forEach(function(c){c.style.color='#cc0000'});
+        });
+      }else if(curse==='flicker'){
+        var cnt=0;
+        var iv=setInterval(function(){
+          items.forEach(function(el){el.style.opacity=(Math.random()*0.4+0.6);el.style.transform='translate('+(Math.random()*6-3)+'px,'+(Math.random()*6-3)+'px)';el.style.color=cnt%2===0?'#8b0000':'#bbb'});
+          cnt++;if(cnt>25){clearInterval(iv);items.forEach(function(el){el.style.opacity='1';el.style.transform='none';el.style.color=''})}
+        },100);
+      }else if(curse==='whisper'){
+        var cnt2=0;
+        var iv2=setInterval(function(){
+          items.forEach(function(el){var t=el.querySelector('.rbody');if(t){t.style.fontSize=(12+Math.sin(cnt2*0.8)*8)+'px';t.style.color=cnt2%3===0?'#8b0000':'#666'}});
+          cnt2++;if(cnt2>35){clearInterval(iv2);items.forEach(function(el){var t=el.querySelector('.rbody');if(t){t.style.fontSize='';t.style.color=''}})}
+        },120);
+      }else if(curse==='glitch'){
+        var cnt3=0;
+        var iv3=setInterval(function(){
+          items.forEach(function(el){var t=el.querySelector('.rbody');if(t){var chars='҉҈死亡归寂长明消逝望日接引灯';var s='';for(var i=0;i<50;i++)s+=chars[Math.floor(Math.random()*chars.length)];t.innerHTML='<span style="color:#8b0000">'+s+'</span>'}});
+          cnt3++;if(cnt3>20){clearInterval(iv3)}
+        },80);
+      }
+    },300);
+  }
 
 // ========== 登录 ==========
 function doLogin(){
