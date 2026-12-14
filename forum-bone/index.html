@@ -73,7 +73,7 @@
   <div class="bh"><h1>生 之 型</h1><div class="sub">—— 长明不灭，乃为长生 ——</div></div>
 
   <div class="login-bar">
-    <span class="lo" id="loBar">👤 未登录</span><span class="li" id="liBar">👤 已登录：温水青</span>
+    <span class="lo" id="loBar">👤 未登录</span><span class="li" id="liBar">👤 已登录：生生不息</span>
     <span id="loginF"><input type="text" id="lu" placeholder="用户名" size="8"><input type="password" id="lp" placeholder="密码" size="10"><button onclick="doLogin()">登录</button></span>
     <button class="lout" id="loBtn" onclick="doLogout()">退出</button>
   </div>
@@ -101,13 +101,13 @@
 loadGame();addClue('bone_visited');saveGame();
 
 let loggedIn=false;
-const LU='温水青',LP='xuanfubohe';
+const LU='生生不息',LP='xuanfubohe';
 const ADMIN='寂灭归元永生长明';
 
 const posts=[
   {id:'b1',author:'守夜人',date:'2024-09-20',title:'辟谷七日实录',
    body:`<p>前三日最难熬。到第四日，忽然感觉意识可以<span style="color:#c08050;">脱离这具皮囊</span>。第七日镜中看到了不是自己的倒影。我知道那是<span style="color:#8b5a3a;">另一个我</span>。</p><p>长明师说已过了第一关。</p>`,
-   replies:[{author:'温水青',date:'2024-09-21',body:'前辈，第四天那个感觉我也有了。有点怕。'},
+   replies:[{author:'生生不息',date:'2024-09-21',body:'前辈，第四天那个感觉我也有了。有点怕。'},
             {author:'守夜人',date:'2024-09-21',body:'莫怕。那是好事。说明你资质不凡。'}]},
   {id:'b2',author:'渡生客',date:'2024-09-15',title:'守庚申一年',
    body:`<p>庚申夜守夜，至今一年。最初困倦。三月后听到夜里远处有人在念经。六月后在黑暗中看到了那个东西。它终于开口了：</p><p style="color:#c08050;text-align:center;">"你已经准备好了。来吧。"</p>`,replies:[]},
@@ -134,7 +134,7 @@ const profs={
   '守夜人':{posts:47,joined:'2022-03',bio:'修行三十载。辟谷、守庚申、通灵，皆有所得。',secret:null},
   '渡生客':{posts:32,joined:'2022-08',bio:'守庚申者。',secret:null},
   '归元子':{posts:28,joined:'2023-01',bio:'道法自然。',secret:'<p style="color:#8b4513;">此人个人简介中有一行小字："真言藏于四帖，第一帖取首字，依次类推。"</p>'},
-  '温水青':{posts:15,joined:'2024-08',bio:'养生者。寻路中。',secret:'<p style="color:#8b4513;">私密记录："如果我不再登录——去春城小记搜长明引。去吧。"</p>'},
+  '生生不息':{posts:15,joined:'2024-08',bio:'养生者。寻路中。',secret:'<p style="color:#8b4513;">私密记录："如果我不再登录——去春城小记搜长明引。去吧。"</p>'},
 };
 
 function render(){
