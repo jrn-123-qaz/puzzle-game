@@ -73,6 +73,7 @@ body{background:#e0e0e0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans S
     <div class="msg-area" id="msgArea">
       <div class="empty-chat" id="emptyHint">← 选择一个聊天开始查看</div>
     </div>
+    <div class="input-bar"><input type="text" placeholder="输入消息..." readonly><button>发送</button></div>
   </div>
 </div>
 
@@ -230,9 +231,12 @@ function closeChat() {
 }
 
 // 输入框（只用于展示，不可发送）
-document.querySelector('.input-bar input').addEventListener('keydown', function(e){
-  if(e.key==='Enter'){this.value='';AudioFX.keyPress();}
-});
+var inputBar = document.querySelector('.input-bar input');
+if (inputBar) {
+  inputBar.addEventListener('keydown', function(e){
+    if(e.key==='Enter'){this.value=''; try{AudioFX.keyPress()}catch(ex){}}
+  });
+}
 
 renderList();
 </script>
