@@ -2,398 +2,154 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>春城小记吧 · 贴吧</title>
+<title>春城小记吧</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#e8ecf1;font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;color:#333}
-.frame{max-width:800px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 10px rgba(0,0,0,0.06)}
-/* 顶栏 */
-.topbar{background:#2b7bd6;color:#fff;padding:10px 20px;display:flex;align-items:center;gap:12px;font-size:14px}
-.topbar .back{color:#fff;text-decoration:none;font-size:16px;cursor:pointer}
-.topbar .back:hover{opacity:0.8}
-.topbar .title{font-weight:600;flex:1}
-.topbar .home{font-size:13px;cursor:pointer;opacity:0.8}
-/* 吧头 */
-.barhead{background:linear-gradient(180deg,#3388dd 0%,#2673c4 100%);color:#fff;padding:20px 24px;position:relative}
-.barhead h1{font-size:22px;margin-bottom:4px;letter-spacing:2px}
-.barhead .sub{font-size:11px;opacity:0.7;margin-bottom:8px}
-.barhead .stats{font-size:11px;opacity:0.8;display:flex;gap:16px}
-.barhead .stats span{cursor:pointer}
-/* 登录条 */
-.login-row{padding:8px 20px;background:#f8f9fb;border-bottom:1px solid #e8ecf1;display:flex;align-items:center;gap:8px;font-size:11px}
-.login-row .lo{color:#999}
-.login-row .li{color:#2b7bd6;font-weight:600;display:none}
-.login-row input{padding:4px 8px;border:1px solid #ddd;border-radius:3px;font-size:11px;width:80px;outline:none}
-.login-row input:focus{border-color:#2b7bd6}
-.login-row button{background:#2b7bd6;color:#fff;border:none;padding:4px 12px;border-radius:3px;cursor:pointer;font-size:11px}
-.login-row button:hover{background:#2368b8}
-.login-row .lo-btn{background:#999;display:none}
-/* 搜索 */
-.search-row{padding:12px 20px;display:flex;gap:8px}
-.search-row input{flex:1;padding:10px 14px;border:2px solid #e0e0e0;border-radius:20px;font-size:13px;outline:none;transition:0.2s}
-.search-row input:focus{border-color:#2b7bd6}
-.search-row button{background:#2b7bd6;color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600}
-.search-row button:hover{background:#2368b8}
-/* 帖子列表 */
-.post-list{padding:0 16px}
-.thread-item{display:flex;padding:14px 4px;border-bottom:1px solid #f0f0f0;cursor:pointer;gap:10px;transition:0.1s}
-.thread-item:hover{background:#f8f9fb}
-.thread-item .avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;font-weight:700}
-.thread-item .content{flex:1;min-width:0}
-.thread-item .t-title{font-size:15px;color:#1a1a2e;margin-bottom:4px;font-weight:500}
-.thread-item .t-meta{font-size:11px;color:#999;display:flex;gap:12px}
-.thread-item .t-reply{font-size:11px;color:#2b7bd6;white-space:nowrap}
-/* 帖子详情 */
-.thread-view{padding:0}
-.thread-view .op{border-bottom:1px solid #eee}
-.thread-view .op .op-label{display:inline-block;background:#2b7bd6;color:#fff;font-size:10px;padding:2px 6px;border-radius:3px;margin-bottom:6px}
-/* 回帖 */
-.reply-item{display:flex;padding:12px 20px;border-bottom:1px solid #f5f5f5;gap:10px}
-.reply-item .ravatar{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;font-weight:700;font-size:14px}
-.reply-item .rcontent{flex:1;min-width:0}
-.reply-item .rfloor{font-size:10px;color:#ccc;float:right}
-.reply-item .ruser{font-size:12px;color:#2b7bd6;font-weight:600;cursor:pointer;margin-bottom:2px}
-.reply-item .ruser:hover{text-decoration:underline}
-.reply-item .rbody{font-size:14px;line-height:1.8;color:#333;margin-bottom:4px}
-.reply-item .rtime{font-size:10px;color:#bbb}
-.reply-item .rbody .warn{color:#c05030}
-.reply-item .rbody .dim{color:#999;font-style:italic}
-.reply-item.deleted{opacity:0.5;background:#fff8f8}
-.reply-item.deleted .rbody{color:#c0a0a0;font-style:italic}
-/* 主页弹窗 */
-.prof-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:2000;display:none;align-items:center;justify-content:center}
-.prof-overlay.show{display:flex}
-.prof-card{background:#fff;border-radius:10px;padding:28px;max-width:380px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
-.prof-card h3{margin-bottom:4px;color:#1a1a2e}
-.prof-card .pstat{font-size:11px;color:#999;margin-bottom:14px}
-.prof-card .pinfo{font-size:13px;line-height:1.8;color:#555}
-.prof-card .pinfo .secret{color:#8b0000;font-style:italic;border-left:2px solid #8b0000;padding-left:10px;margin:8px 0;display:none}
-.prof-card .pinfo .secret.show{display:block}
-.prof-card .cp{float:right;color:#999;cursor:pointer;font-size:12px;margin-top:12px}
-/* 特殊 */
-.no-result{text-align:center;color:#999;padding:50px;font-size:14px}
-.login-needed{padding:30px;text-align:center;color:#999;font-size:13px;background:#fafafa;border:1px dashed #ddd;margin:16px;border-radius:6px}
-.tag{display:inline-block;background:#f0f4f8;padding:3px 10px;border-radius:12px;font-size:11px;color:#666;margin:2px;cursor:pointer}
-.tag:hover{background:#e0e8f0;color:#2b7bd6}
-.hidden-thread{border-left:3px solid #8b0000;animation:fadeIn 0.4s}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-/* ===== Jumpscare: 血红眼睛 ===== */
-.jumpscare-overlay{position:fixed;inset:0;background:#0a0000;z-index:9999;display:none;align-items:center;justify-content:center}
-.jumpscare-overlay.active{display:flex}
-.eyes-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:20px;max-width:700px}
+body{background:#e8ecf1;font-family:'PingFang SC','Microsoft YaHei',sans-serif;color:#333}
+.frm{max-width:800px;margin:0 auto;background:#fff;min-height:100vh;box-shadow:0 0 10px rgba(0,0,0,.06)}
+.top{background:#2b7bd6;color:#fff;padding:10px 20px;display:flex;align-items:center;gap:12px;font-size:14px}
+.top a{color:#fff;text-decoration:none;font-size:16px;cursor:pointer}
+.top .tt{font-weight:600;flex:1}
+.bh{background:linear-gradient(180deg,#3388dd,#2673c4);color:#fff;padding:20px 24px}
+.bh h1{font-size:22px;margin-bottom:4px}
+.bh .st{font-size:11px;opacity:.8;display:flex;gap:16px}
+.lr{padding:8px 20px;background:#f8f9fb;border-bottom:1px solid #e8ecf1;display:flex;align-items:center;gap:8px;font-size:11px}
+.lr .lo{color:#999}.lr .li{color:#2b7bd6;font-weight:600;display:none}
+.lr input{padding:4px 8px;border:1px solid #ddd;border-radius:3px;font-size:11px;width:80px;outline:none}
+.lr input:focus{border-color:#2b7bd6}
+.lr button{background:#2b7bd6;color:#fff;border:none;padding:4px 12px;border-radius:3px;cursor:pointer;font-size:11px}
+.lr .lob{background:#999;display:none}
+.sr{padding:12px 20px;display:flex;gap:8px}
+.sr input{flex:1;padding:10px 14px;border:2px solid #e0e0e0;border-radius:20px;font-size:13px;outline:none}
+.sr input:focus{border-color:#2b7bd6}
+.sr button{background:#2b7bd6;color:#fff;border:none;padding:10px 20px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:600}
+.tags{padding:0 20px 12px;font-size:11px;color:#999}
+.tags span{display:inline-block;background:#f0f4f8;padding:3px 10px;border-radius:12px;font-size:11px;color:#666;margin:2px;cursor:pointer}
+.tags span:hover{background:#e0e8f0;color:#2b7bd6}
+.ti{display:flex;padding:14px 4px;border-bottom:1px solid #f0f0f0;cursor:pointer;gap:10px}
+.ti:hover{background:#f8f9fb}
+.ti .av{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;font-weight:700}
+.ti .ct{flex:1;min-width:0}.ti .ttl{font-size:15px;color:#1a1a2e;margin-bottom:4px}.ti .tm{font-size:11px;color:#999;display:flex;gap:12px}.ti .tr{font-size:11px;color:#2b7bd6;white-space:nowrap}
+.ri{display:flex;padding:12px 20px;border-bottom:1px solid #f5f5f5;gap:10px}
+.ri .av{width:36px;height:36px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;font-weight:700}
+.ri .rc{flex:1;min-width:0}.ri .rf{font-size:10px;color:#ccc;float:right}
+.ri .ru{font-size:12px;color:#2b7bd6;font-weight:600;cursor:pointer;margin-bottom:2px}.ri .ru:hover{text-decoration:underline}
+.ri .rb{font-size:14px;line-height:1.8;color:#333}.ri .rt{font-size:10px;color:#bbb}
+.ri .warn{color:#c05030}.ri .dim{color:#999;font-style:italic}
+.ri.del{opacity:.5;background:#fff8f8}.ri.del .rb{color:#c0a0a0;font-style:italic}
+.opb{display:inline-block;background:#2b7bd6;color:#fff;font-size:10px;padding:2px 6px;border-radius:3px;margin-bottom:6px}
+.nr{text-align:center;color:#999;padding:50px;font-size:14px}
+.ln{padding:30px;text-align:center;color:#999;font-size:13px;background:#fafafa;border:1px dashed #ddd;margin:16px;border-radius:6px}
+.hr{border-left:3px solid #8b0000;animation:fi .4s}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.po{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;display:none;align-items:center;justify-content:center}
+.po.s{display:flex}
+.pc{background:#fff;border-radius:10px;padding:28px;max-width:380px;width:90%;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.pc h3{margin-bottom:4px}.pc .ps{font-size:11px;color:#999;margin-bottom:14px}.pc .pi{font-size:13px;line-height:1.8;color:#555}
+.pc .sc{color:#8b0000;font-style:italic;border-left:2px solid #8b0000;padding-left:10px;margin:8px 0;display:none}.pc .sc.s{display:block}
+.pc .cp{float:right;color:#999;cursor:pointer;font-size:12px;margin-top:12px}
+.bar{padding:16px 20px;background:#fafbfc;border-bottom:1px solid #eee;cursor:pointer;font-size:13px;color:#2b7bd6}
+.jo{position:fixed;inset:0;background:#0a0000;z-index:9999;display:none;align-items:center;justify-content:center}
+.jo.a{display:flex;animation:jf 2.5s forwards}
+@keyframes jf{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.eg{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:20px;max-width:700px}
 .eye{width:60px;height:40px;background:#1a0000;border-radius:50%;position:relative;overflow:hidden}
-.eye .pupil{position:absolute;width:20px;height:30px;background:#cc0000;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 20px 5px rgba(200,0,0,0.8)}
-.eye .pupil::after{content:'';position:absolute;width:8px;height:12px;background:#000;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
-@keyframes blinkEye{0%,90%,100%{transform:translate(-50%,-50%) scaleY(1)}93%{transform:translate(-50%,-50%) scaleY(0.1)}}
-.eye .pupil{animation:blinkEye 0.4s ease-in-out infinite}
-.eye:nth-child(odd) .pupil{animation-delay:0.1s}
-.eye:nth-child(3n) .pupil{animation-delay:0.2s}
-@keyframes jumpscareFade{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
-.jumpscare-overlay.active{animation:jumpscareFade 2.5s forwards}
-.jumpscare-overlay.active .eye .pupil{animation:blinkEye 0.15s ease-in-out infinite}
+.eye .pu{position:absolute;width:20px;height:30px;background:#c00;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 20px 5px rgba(200,0,0,.8);animation:be .15s infinite}
+.eye:nth-child(odd) .pu{animation-delay:.1s}.eye:nth-child(3n) .pu{animation-delay:.2s}
+@keyframes be{0%,90%,100%{transform:translate(-50%,-50%) scaleY(1)}93%{transform:translate(-50%,-50%) scaleY(.1)}}
 </style>
 </head>
 <body>
-<div class="frame">
-  <div class="topbar">
-    <span class="back" onclick="window.location.href='../desktop.html'">←</span>
-    <span class="title">春城小记吧</span>
-    <span class="home" onclick="showHome()">首页</span>
-  </div>
-  <div class="barhead">
-    <h1>春城小记</h1>
-    <div class="sub">一座城市的生活笔记 · 春城人的网上茶馆</div>
-    <div class="stats"><span>关注 2,847</span><span>帖子 15.2万</span><span>今日新帖 23</span></div>
-  </div>
-
-  <div class="login-row">
-    <span class="lo" id="loBar">未登录</span>
-    <span class="li" id="liBar">已登录：生生不息</span>
-    <span id="lf"><input type="text" id="lu" placeholder="用户名" size="8"><input type="password" id="lp" placeholder="密码" size="10"><button onclick="doLogin()">登录</button></span>
-    <button class="lo-btn" id="lobtn" onclick="doLogout()">退出</button>
-  </div>
-
-  <div class="search-row">
-    <input type="text" id="si" placeholder="输入完整关键词搜索帖子..." autocomplete="off">
-    <button onclick="doSearch()">搜索</button>
-  </div>
-  <div style="padding:0 20px 12px;font-size:11px;color:#999;">
-    大家都在搜：
-    <span class="tag" onclick="qs('辟谷')">辟谷</span>
-    <span class="tag" onclick="qs('八段锦')">八段锦</span>
-    <span class="tag" onclick="qs('米线')">米线</span>
-    <span class="tag" onclick="qs('失眠')">失眠</span>
-    <span class="tag" onclick="qs('春城')">春城</span>
-  </div>
-
-  <div id="mainArea">
-    <div class="post-list" id="threadList"></div>
-  </div>
-  <div id="threadView" style="display:none"></div>
-  <div id="searchView" style="display:none"></div>
+<div class="frm">
+<div class="top"><a onclick="window.location.href='../desktop.html'">←</a><span class="tt">春城小记吧</span><a onclick="sh()">首页</a></div>
+<div class="bh"><h1>春城小记</h1><div style="font-size:11px;opacity:.7;margin-bottom:6px">一座城市的生活笔记 · 春城人的网上茶馆</div><div class="st"><span>关注 2,847</span><span>帖子 15.2万</span><span>今日 23</span></div></div>
+<div class="lr">
+<span class="lo" id="lob">未登录</span><span class="li" id="lib">已登录：生生不息</span>
+<span id="lf"><input type="text" id="lu" placeholder="用户名" size="8"><input type="password" id="lp" placeholder="密码" size="10"><button onclick="dl()">登录</button></span>
+<button class="lob" id="lobtn" onclick="dlo()">退出</button>
 </div>
-
-<div class="prof-overlay" id="po"><div class="prof-card" id="pc"></div></div>
-
-<script src="../js/state.js"></script>
-<script src="../js/audio.js"></script>
+<div class="sr"><input type="text" id="si" placeholder="输入完整关键词搜索..." autocomplete="off"><button onclick="ds()">搜索</button></div>
+<div class="tags">大家都在搜：<span onclick="qs('辟谷')">辟谷</span><span onclick="qs('八段锦')">八段锦</span><span onclick="qs('失眠')">失眠</span><span onclick="qs('青龙湖')">青龙湖</span><span onclick="qs('长明')">长明</span></div>
+<div id="ma"></div><div id="tv" style="display:none"></div><div id="sv" style="display:none"></div></div>
+<div class="po" id="po"><div class="pc" id="pc"></div></div>
+<script src="../js/state.js"></script><script src="../js/audio.js"></script>
 <script>
 loadGame();GameState.forumChunchengVisited=true;addClue('forum_visited');saveGame();
-let loggedIn=false;
-const LU='生生不息',LP='xuanfubohe';
-let avatarColors={};
+var li=false;var LU='生生不息',LP='xuanfubohe';var ac={};function cc(n){if(!ac[n])ac[n]='#'+Math.floor(Math.random()*0xFFFFFF).toString(16).padStart(6,'0');return ac[n]}function ai(n){return n[0]}
 
-function ac(name){if(!avatarColors[name])avatarColors[name]='#'+Math.floor(Math.random()*0xFFFFFF).toString(16).padStart(6,'0');return avatarColors[name]}
-function ai(name){return name[0]}
+var th=[
+{id:'t1',au:'老张头',da:'10-05',ti:'春城哪家米线最好吃？求本地人推荐',rp:[{fl:2,au:'吃货小王',da:'10-05',bo:'人民路那家老字号，开了二十多年。过桥米线绝了。不过要早点去。'},{fl:3,au:'春城土著',da:'10-06',bo:'南门菜市场旁边那家卤鸡米线也不错。十块钱一碗。'}]},
+{id:'t2',au:'吃货日记',da:'09-28',ti:'春城老街那家烤豆腐搬去哪里了？',rp:[]},
+{id:'t3',au:'失眠重度患者',da:'10-07',ti:'凌晨两点还睡不着……春城最近晚上好安静',rp:[{fl:2,au:'老中医爱好者',da:'10-07',bo:'睡前泡脚，水没过脚踝，加艾草。'},{fl:3,au:'失眠重度患者',da:'10-07',bo:'昨晚做了个特别真的梦。梦见有人敲门。'},{fl:4,au:'守夜人',da:'10-07',bo:'<span class="dim">失眠未必是坏事。躺在床上不动仔细听——如果听到有人在你耳边说话，不要睁眼。</span>'}]},
+{id:'t4',au:'春城天气播报员',da:'10-06',ti:'降温了，注意保暖',rp:[]},
+{id:'t5',au:'养生小白',da:'09-28',ti:'八段锦练了一周——春城有一起练的吗',rp:[{fl:2,au:'清水',da:'09-28',bo:'同练！三个月了，每天不练浑身难受。'},{fl:3,au:'归元子',da:'09-28',bo:'八段锦是好东西，但光练动作只是入门。真正的养生——<span class="dim">（后半段被删了）</span>'},{fl:4,au:'归元子',da:'09-28',bo:'在吧里多看看。<span style="color:transparent;background:#f0f0f0;user-select:none;">有些东西藏在字的背后</span>。'}]},
+{id:'t6',au:'退休中医老王',da:'09-25',ti:'春城的枸杞不行，得去青山县买',rp:[{fl:2,au:'养生达人',da:'09-25',bo:'老王能说下具体青山县哪里吗？'},{fl:3,au:'退休中医老王',da:'09-25',bo:'青山县城往西，过了雾隐岭那一带。不过那边路上有些地方手机没信号。'}]},
+{id:'t7',au:'老春城人',da:'09-20',ti:'春城老城墙快拆完了，趁还在去看看吧',rp:[]},
+{id:'t8',au:'花好月圆',da:'09-15',ti:'阳台种菜求助！番茄苗快死了',rp:[]},
+{id:'t9',au:'摄影爱好者',da:'09-12',ti:'青龙湖的日落——春城最美的角落',rp:[]},
+{id:'t10',au:'历史八卦',da:'09-08',ti:'有没有人知道春城以前叫什么？',rp:[{fl:2,au:'本地通',da:'09-08',bo:'对，叫长春驿。青龙湖边以前有个大观叫"长明观"。文革时候平了，现在遗址上种了菜。'},{fl:3,au:'历史八卦',da:'09-08',bo:'长明观？这名字有意思。观里供的什么？'},{fl:4,au:'本地通',da:'09-09',bo:'不清楚。老辈人都不怎么提。我奶奶说那个观"不是拜佛的"。'}]},
+{id:'t11',au:'生生不息',da:'09-20',ti:'有没有人听过一个叫"长明"的东西？',rp:[{fl:2,au:'路人甲',da:'09-20',bo:'武侠小说看多了吧。'},{fl:3,au:'归元子',da:'09-20',bo:'楼主，有些问题不适合公开讨论。私信我。'},{fl:4,au:'热心网友',da:'09-21',bo:'在养生版块搜一下——<span class="dim">有人把关键的字藏起来了</span>。'}]},
+{id:'t12',au:'胆子不大',da:'09-10',ti:'春城最近晚上别去青龙湖那边——说真的',rp:[{fl:2,au:'理性看待',da:'09-11',bo:'可能广场舞新花样吧……'},{fl:3,au:'胆子不大',da:'09-11',bo:'不是广场舞。那群人安静得可怕。走的时候所有人一起转身——太整齐了。'},{fl:4,au:'灵异爱好者',da:'09-11',bo:'青龙湖西岸那个废弃道观遗址附近？那一带以前就有人说晚上能看到奇怪的光。'}]}];
 
-// ========== 帖子数据 ==========
-const threads=[
-  {id:'t1',author:'老张头',date:'10-05',title:'春城哪家米线最好吃？求本地人推荐',replies:12,
-   content:'<p>来春城出差三天了，吃了两家感觉一般般。有没有本地老哥推荐一下？别推网红的那些，要本地人常去的。</p>',
-   replyList:[{floor:2,author:'吃货小王',date:'10-05',body:'人民路那家老字号，开了二十多年了。过桥米线绝了。不过要早点去，下午两点就卖完了。'},{floor:3,author:'春城土著',date:'10-06',body:'南门菜市场旁边那家卤鸡米线也不错。十块钱一碗。'}]},
-  {id:'t2',author:'吃货日记',date:'09-28',title:'春城老街那家烤豆腐搬去哪里了？',replies:3,
-   content:'<p>以前文庙旁边巷子里那家，老奶奶推车卖的，五块钱一份。最近去了几次都没看到。</p>',replyList:[]},
-  {id:'t3',author:'失眠重度患者',date:'10-07',title:'凌晨两点还睡不着……春城最近晚上好安静',replies:15,
-   content:'<p>试了褪黑素、热牛奶、白噪音，全没用。而且感觉春城最近晚上特别安静，以前楼下还有狗叫，最近狗也不叫了。是我的幻觉吗？</p>',
-   replyList:[{floor:2,author:'老中医爱好者',date:'10-07',body:'睡前泡脚，水要没过脚踝。加几片艾草。'},{floor:3,author:'失眠重度患者',date:'10-07',body:'昨晚四点多才睡着……而且做了个特别真的梦。梦见有人敲门。'},{floor:4,author:'守夜人',date:'10-07',body:'<span class="dim">失眠未必是坏事。有时候是你身体里有什么东西不让你睡。躺在床上不动仔细听——如果听到有人在你耳边说话，不要睁眼。</span>'}]},
-  {id:'t4',author:'春城天气播报员',date:'10-06',title:'降温了，注意保暖',replies:2,
-   content:'<p>今早起来发现春城终于入秋了。气温直接从28掉到16。秋裤穿起来。</p>',replyList:[]},
-  {id:'t5',author:'养生小白',date:'09-28',title:'八段锦练了一周——春城有一起练的吗',replies:15,
-   content:'<p>跟着视频练的。一周下来肩颈没那么疼了。有没有春城也在练的朋友？可以约青龙湖那边。</p>',
-   replyList:[{floor:2,author:'清水',date:'09-28',body:'同练！三个月了，每天不练浑身难受。'},{floor:3,author:'归元子',date:'09-28',body:'八段锦是好东西，但光练动作只是入门。真正的养生——<span class="dim">（后半段被删了）</span>'},{floor:4,author:'养生小白',date:'09-28',body:'回复3楼：什么意思？'},{floor:5,author:'归元子',date:'09-28',body:'不可说。在吧里多看看。<span style="color:transparent;background:#f0f0f0;user-select:none;">有些东西藏在字的背后</span>。'}]},
-  {id:'t6',author:'退休中医老王',date:'09-25',title:'春城的枸杞不行，得去青山县买',replies:7,
-   content:'<p>在春城买了十几年枸杞，市面上的质量越来越差。建议有条件的去青山县那边买，老农自己种的，不打药。每年秋天我都开车去拉一麻袋回来。</p>',
-   replyList:[{floor:2,author:'养生达人',date:'09-25',body:'老王能说下具体青山县哪里吗？'},{floor:3,author:'退休中医老王',date:'09-25',body:'青山县城往西，过了雾隐岭那一带。不过那边这几年路不好走，有些地方手机没信号。建议结伴去。'}]},
-  {id:'t7',author:'老春城人',date:'09-20',title:'春城老城墙快拆完了，趁还在去看看吧',replies:22,
-   content:'<p>南门那段下个月就要拆了。在春城活了五十年，眼瞅着老东西一点一点没了。</p>',replyList:[]},
-  {id:'t8',author:'花好月圆',date:'09-15',title:'阳台种菜求助！番茄苗快死了',replies:22,
-   content:'<p>叶子发黄，浇水也不管用。有没有春城种菜大佬救救？</p>',replyList:[]},
-  {id:'t9',author:'摄影爱好者',date:'09-12',title:'青龙湖的日落——春城最美的角落',replies:5,
-   content:'<p>昨天在青龙湖拍的。春城虽然不是什么旅游城市，但青龙湖真的有东西。秋天傍晚那个光太绝了。</p>',replyList:[]},
-  {id:'t10',author:'历史八卦',date:'09-08',title:'有没有人知道春城以前叫什么？',replies:10,
-   content:'<p>翻县志看到的——春城清朝时候不叫春城，叫"长春驿"。我爷爷说以前这一带有好几个道观，香火很旺。后来民国时候拆得差不多了。</p>',
-   replyList:[{floor:2,author:'本地通',date:'09-08',body:'对，叫长春驿。青龙湖边上以前有个大观叫"长明观"。文革时候平了，现在遗址上种了菜。'},{floor:3,author:'历史八卦',date:'09-08',body:'长明观？这名字有意思。观里供的什么？'},{floor:4,author:'本地通',date:'09-09',body:'不清楚。老辈人都不怎么提。我奶奶说那个观"不是拜佛的"。具体拜什么她不肯说。'}]},
-  {id:'t11',author:'生生不息',date:'09-20',title:'有没有人听过一个叫"长明"的东西？',replies:6,
-   content:'<p>不是在开玩笑。最近好几个地方看到这个词。有个前辈说长明不是灯——是一个人。有没有懂的老哥讲讲？</p>',
-   replyList:[{floor:2,author:'路人甲',date:'09-20',body:'没听过。武侠小说看多了吧。'},{floor:3,author:'归元子',date:'09-20',body:'楼主，有些问题不适合在公开场合讨论。私信我。'},{floor:4,author:'热心网友',date:'09-21',body:'在养身交流那个版块搜一下——<span class="dim">但有人把关键的字藏起来了</span>。'}]},
-  {id:'t12',author:'胆子不大',date:'09-10',title:'春城最近晚上别去青龙湖那边——说真的',replies:14,
-   content:'<p>不是编故事。上周末晚上骑车经过青龙湖西岸，十一点左右。湖边亭子那边好像有人在集会——一群穿深色衣服的，大概十几个，围着什么东西。我远远看了一眼就走了。</p>',
-   replyList:[{floor:2,author:'理性看待',date:'09-11',body:'可能广场舞新花样吧……'},{floor:3,author:'胆子不大',date:'09-11',body:'不是广场舞。那群人安静得可怕。走的时候所有人一起转身——太整齐了，不像正常人。'},{floor:4,author:'灵异爱好者',date:'09-11',body:'青龙湖西岸那个废弃道观遗址附近？那一带以前就有人说晚上能看到奇怪的光。'}]},
-  ]; // 12 条帖子
-
-// ========== 隐藏搜索结果（精确关键词） ==========
-const hiddenDB={
-  '长明引':{special:true,html:'<div style="background:#f8fafc;border:2px solid #2b7bd6;border-radius:10px;padding:28px;text-align:center;margin:20px;"><div style="font-size:20px;color:#2b7bd6;margin-bottom:8px;">🔑 你搜到了一个隐藏的入口</div><p style="color:#555;line-height:1.8;">这个词不指向普通帖子。它指向另一个地方——<br>一个藏在春城小记之下的深层论坛。</p><a href="../forum-bone/" style="display:inline-block;margin-top:14px;background:#2b7bd6;color:#fff;padding:12px 30px;border-radius:20px;text-decoration:none;font-size:15px;font-weight:600;">进入「生之型」</a></div>'},
-  '陈菲':{login:false,threads:[{author:'明月夜',date:'08-20',title:'有没有人认识陈菲？她好像失踪了',
-    content:'<p>不是开玩笑。她是我朋友的朋友。大概两个月前人就联系不上了。手机停机，微信也不回。报了警但目前没进展。</p><p>我听说她以前经常在这个吧发帖。如果有人知道什么，麻烦私信我。任何线索都行。真的急。</p>',
-    replyList:[{floor:2,author:'吧友甲',date:'08-20',body:'帮顶。希望人没事。'},
-    {floor:3,author:'月上柳梢',date:'08-21',body:'这个名字我好像有点印象……她是不是之前发过一篇关于辟谷的帖子？后来那个帖子好像被删了。'}]}]},
-  '失踪':{login:true,threads:[{author:'关心则乱',date:'07-10',title:'细思极恐——最近春城失踪的年轻人',
-    content:'<p>我是干社区工作的，手上有些数据不方便说太细。但光是我能接触到的范围，近半年就有<span class="warn">至少四五个</span>二十出头的年轻人无故失踪了。警方说是正常流动，但这些人有几个共同点：</p><p>一、都爱在网上讨论养生。二、失踪前都说过一些很奇怪的话。三、最后出现的地点都在春城周边。</p><p>我不敢说太多。但这个帖子估计很快会被删。有同样注意到的人吗？</p>',
-    replyList:[{floor:2,author:'匿名用户',date:'07-10',body:'楼主小心。这种帖子在吧里发不太合适。有些事情不是我们普通人该管的。'},
-    {floor:3,author:'关心则乱',date:'07-11',body:'回复2楼：就是因为普通人不该管，才更应该有人管。'},
-    {floor:4,author:'[已注销]',date:'07-12',body:'<span class="dim">（此回复已被吧务删除）</span>',deleted:true}]}]},
-  '长明':{login:false,threads:[{author:'归元子',date:'08-30',title:'解释一下什么是长明（看到就看到了，别转发）',
-    content:'<p>最近好几个人私信问我。我在这里统一说一次，说完就删。</p><p>长明不是一盏灯，是一个人。一个走完了整条路的人。你们在养生板块讨论的那些——辟谷、守庚申、打坐——全是准备。真正的修行在另外的地方。长明师知道路在哪里。</p><p>至于去哪找长明师——在论坛里搜索<span class="warn">"长明引"</span>。不要问我为什么是这三个字。</p><p style="color:#999;font-size:11px;">（此帖已被楼主设为仅自己可见。你之所以能看到，是因为在正确的时间搜了正确的词。）</p>',replyList:[]}]},
-  '白溪村':{login:false,threads:[{author:'骑摩托的老陈',date:'08-15',title:'青山县白溪村骑行记——那地方有点邪门',
-    content:'<p>上周骑车路过青山县，误打误撞骑进了雾隐岭下面的白溪村。村子基本荒了，但是村尽头有座老宅子保养得特别好。宅子里白天也点着灯。</p><p>我问路边一个老太太，她说那是"<span class="warn">给不回来的人照路的</span>"。说完头也不回就走了。</p><p>我在村口拍了张照（放二楼），回来以后就做了三天噩梦。梦里有人一直在我耳朵边念八个字——但我听不清是哪八个字。</p><p>不建议一个人去。尤其别在农历十五前后去。</p>',replyList:[{floor:2,author:'骑摩托的老陈',date:'08-15',body:'这就是白溪村那老宅的照片。宅子前面一个人都没有，但二楼窗户里——你放大看——好像有个影子。我拍照的时候明明没人的。'},
-    {floor:3,author:'灵异爱好者',date:'08-16',body:'卧槽这照片有点东西。二楼那个影子也太清楚了吧。'},
-    {floor:4,author:'理性看待',date:'08-16',body:'大概率是玻璃反光。别自己吓自己。'}]}]},
-  '仪式':{login:true,threads:[{author:'守夜人',date:'09-05',title:'（勿回）',
-    content:'<p>下一次望日——<span style="color:#8b0000;">十月十五</span>。地点照旧。请入道的各位做好准备。新入道的记得穿素色，不带金属。</p><p style="color:#999;font-size:11px;">（此帖仅特定用户可见。登录后查看。）</p>',replyList:[]}]},
-  '守夜人':{login:false,threads:[{author:'守夜人',date:'10-01',title:'辟谷日记（勿回勿转）',
-    content:'<p>第七天。前三天最难，第四天人开始飘。不是饿的飘——是真的感觉身体轻了。轻到好像随时可以离开这具皮囊。</p><p>镜子里看到的倒影不太对劲。但我没有怕。</p><p><span class="warn">长明师说这只是开始。</span></p>',replyList:[]}]},
-  // === 用户名搜索 ===
-  '归元子':{login:false,threads:[{author:'归元子',date:'08-30',title:'归元子的发帖记录',
-    content:'<p>该用户近期在吧内比较活跃。以下为部分可见帖：</p><p>· 八段锦帖回复（被删了后半段）<br>· 「解释一下什么是长明」（仅自己可见）<br>· 在噩梦帖回复：<span class="dim">"灯看见了不该看见的人"</span></p><p style="color:#999;">该用户似乎试图在帖子中留下一些信息——但每次都写到一半就删掉了。</p>',replyList:[]}]},
-  '骑摩托的老陈':{login:false,threads:[{author:'骑摩托的老陈',date:'09-01',title:'骑摩托的老陈的发帖记录',
-    content:'<p>该用户共发帖34篇。最近主题：</p><p>· 「青山县白溪村骑行记」<br>· 「一直做同一个噩梦」<br>· 「出售二手摩托——9成新，价格好商量」（已删除）</p><p style="color:#999;">该用户最后登录：2024年9月2日。此后未再上线。</p>',replyList:[]}]},
-  '关心则乱':{login:true,threads:[{author:'关心则乱',date:'07-15',title:'关心则乱的发帖记录',
-    content:'<p>该用户共发帖28篇。主要关注失踪案件。</p><p style="color:#8b0000;">最近私密帖（仅自己可见）：<br>"第十七个名字了。不是青山县IP的我都排除了。剩下的都是。而且他们失踪的时间——全是农历十五前后。下一个望日是十月十五。我得在之前做点什么。"</p>',replyList:[]}]},
-  '镜中花':{login:true,threads:[{author:'镜中花',date:'09-25',title:'镜中花的发帖记录（部分隐藏）',
-    content:'<p>该用户在"养生交流"版块有大量发帖。大部分已设为仅自己可见。</p><p style="color:#8b0000;">最近可见帖：<br>"长明师说我是特别的。今天他又找我了——说我可以在望日那天做一件很重要的事。我问是什么。他说——<span class=\\"warn\\">你会在灯前面看到所有你想见的人。包括那些已经走了的人。</span>"</p>',replyList:[]}]},
-  '长明观':{login:false,threads:[{author:'本地通',date:'07-20',title:'关于青龙湖边那个长明观——劝你们别去',
-    content:'<p>长明观遗址在青龙湖西岸，现在只剩地基了。我爷爷那辈人提过——<span class="warn">那地方不是道观。是供别的东西的。</span>六十年代拆观时候在地基下面挖出了东西。所有当事人都绝口不提。我爷爷临走前跟我说："那灯还亮着。别去看。"</p>',replyList:[{floor:2,author:'胆子不小',date:'07-21',body:'老哥你这讲鬼故事呢……'},{floor:3,author:'本地通',date:'07-21',body:'不是故事。我说的每一句都是真的。'}]}]},
-  '镜子':{login:false,threads:[{author:'夜不能寐',date:'09-12',title:'有没有人觉得——镜子里的自己不太对？',
-    content:'<p>不是比喻。是真的。最近照镜子觉得<span class="warn">镜子里那个人的眼神</span>比我慢半拍。今天早上我抬头——镜子里的人慢了大概一秒才抬头。我盯着镜子看了五分钟。我没眨眼——他眨了。</p>',
-    replyList:[{floor:2,author:'守夜人',date:'09-12',body:'<span class="dim">不是你睡眠的问题。是你已经在第一阶段了。不要怕——继续。镜子里那个人才是真正的你。</span>'},{floor:3,author:'夜不能寐',date:'09-13',body:'你是谁？？什么意思？？回我！'}]}]},
-  '敲门':{login:true,threads:[{author:'失眠重度患者',date:'09-25',title:'有人半夜来敲过你家的门吗',
-    content:'<p>连续三个晚上了。凌晨三点。敲门声很轻——三下。每次开门都没人。昨晚我守在门口从猫眼看——走廊空的。但<span class="warn">敲门声还是响了。就在我眼前的门上。</span>今天早上发现脚垫上有两排脚印。不是我的。是面朝门站着的。</p>',
-    replyList:[{floor:2,author:'夜猫子',date:'09-25',body:'卧槽你别吓我'},{floor:3,author:'[已注销]',date:'09-26',body:'<span class="dim">（此回复已被吧务删除）</span>',deleted:true}]}]},
-  '红线':{login:true,threads:[{author:'恐惧的中年人',date:'09-18',title:'手腕上多了一条红线——有人知道这是什么吗',
-    content:'<p>左手手腕内侧。一条很细的红线，两厘米。洗不掉。医生说"不在皮肤表面"。但这几天<span class="warn">线变长了。现在三厘米了。</span></p>',
-    replyList:[{floor:2,author:'守夜人',date:'09-19',body:'<span class="dim">不是病。是标记。说明你已经被看到了。等红线长到手掌的时候——会有人来找你的。</span>'},{floor:3,author:'恐惧的中年人',date:'09-20',body:'你到底是谁？你说的是什么意思？回我！'}]}]},
-  '噩梦':{login:false,threads:[{author:'骑摩托的老陈',date:'08-25',title:'一直做同一个噩梦——有人能解释吗',
-    content:'<p>从白溪村回来以后每天梦都一样——站在老宅前面。宅子亮着灯。腿动不了。门慢慢打开一条缝。<span class="warn">有个人在门缝后面看着我。</span>看不到脸但我知道他在笑。然后闹钟响了。快两周了。快疯了。</p>',
-    replyList:[{floor:2,author:'归元子',date:'08-25',body:'<span class="dim">不用拜庙。你只是去了一趟不该去的地方。灯看见了不该看见的人。别再去——但梦里那个东西已经记住你了。</span>'}]}]},
-  '青龙湖':{login:false,threads:[{author:'夜钓老王',date:'08-12',title:'青龙湖夜钓——昨晚看到的东西没法解释',
-    content:'<p>钓鱼十几年没见过这种事。凌晨一点湖对岸——长明观遗址方向——<span class="warn">亮了一盏灯。固定的灯笼，挂着不动。</span>十几分钟后灭了。望远镜看过去——一个人没有。但灯灭的地方地上有烧焦的圆痕。今天早上去看了，是真的有。</p>',
-    replyList:[{floor:2,author:'本地通',date:'08-12',body:'那里以前就是长明观。据说供的就是一盏不灭的灯。'}]}]},
-  '陈志远':{login:true,threads:[{author:'关心则乱',date:'03-20',title:'有人认识陈志远吗——春城第一个失踪的',
-    content:'<p>整理失踪案时间线。最早是陈志远——去年三月。当时没人注意。家人说他"去外地工作了"。但<span class="warn">他根本没买过去外地的车票</span>。手机信号最后出现在青山县。之后彻底消失。</p>',replyList:[{floor:2,author:'[已注销]',date:'03-20',body:'<span class="dim">（此回复已被吧务删除）</span>',deleted:true}]}]},
-  '声音':{login:false,threads:[{author:'独居女孩',date:'09-30',title:'独居注意——晚上有人叫你名字，别答应',
-    content:'<p>外婆从小跟我说的。昨晚真遇到了。半夜两点——<span class="warn">有人在我耳边叫了我的全名。</span>声音很轻但清清楚楚。想应——硬咽回去了。然后又叫了第二遍。第三遍的时候已经在笑了。天亮发现枕头上有几根不是我的头发。很长，黑色。我是短发。</p>',
-    replyList:[{floor:2,author:'守夜人',date:'09-30',body:'<span class="dim">没答应就没事。但听到第三声之后的笑声——说明它已经在你房间里了。不过没关系。它只是来看看。还没到时间。</span>'}]}]},
+var hdb={
+'长明引':{sp:1,h:'<div style="background:#f8fafc;border:2px solid #2b7bd6;border-radius:10px;padding:28px;text-align:center;margin:20px"><div style="font-size:20px;color:#2b7bd6;margin-bottom:8px">🔑 隐藏入口</div><p style="color:#555;line-height:1.8">这个词通向「生之型」——藏在春城小记之下的深层论坛。</p><a href="../forum-bone/" style="display:inline-block;margin-top:14px;background:#2b7bd6;color:#fff;padding:12px 30px;border-radius:20px;text-decoration:none;font-size:15px;font-weight:600">进入「生之型」</a></div>'},
+'陈菲':{ts:[{au:'明月夜',da:'08-20',ti:'有没有人认识陈菲？她好像失踪了',co:'<p>不是开玩笑。她是我朋友的朋友。两个月前联系不上了。手机停机，微信不回。报了警没进展。</p><p>我听说她以前常在这个吧发帖。<span class="warn">有人知道什么请联系我。</span></p>',rp:[{fl:2,au:'吧友甲',da:'08-20',bo:'帮顶。希望人没事。'},{fl:3,au:'月上柳梢',da:'08-21',bo:'她是不是之前发过辟谷的帖子？后来被删了。'}]}]},
+'失踪':{lo:1,ts:[{au:'关心则乱',da:'07-10',ti:'细思极恐——最近春城失踪的年轻人',co:'<p>干社区工作的。近半年就有<span class="warn">至少四五个</span>二十出头的年轻人无故失踪。共同点：都爱讨论养生、失踪前说过奇怪的话、最后出现都在春城周边。</p>',rp:[{fl:2,au:'匿名用户',da:'07-10',bo:'楼主小心。有些事不是普通人该管的。'},{fl:3,au:'[已注销]',da:'07-12',bo:'<span class="dim">（此回复已被吧务删除）</span>',de:1}]}]},
+'长明':{ts:[{au:'归元子',da:'08-30',ti:'解释一下什么是长明（看完别转发）',co:'<p>长明不是灯，是一个人。走完了整条路的人。辟谷守庚申全是准备——真正的修行在别处。去哪找——搜<span class="warn">长明引</span>。不要问我为什么这三个字。</p><p style="color:#999;font-size:11px">（此帖仅自己可见。你能看到是因为在正确的时间搜了正确的词。）</p>',rp:[]}]},
+'白溪村':{ts:[{au:'骑摩托的老陈',da:'08-15',ti:'青山县白溪村骑行记——那地方不太对',co:'<p>误打误撞骑进了雾隐岭下的白溪村。村子荒了，但村尽头有座老宅<span class="warn">白天也点着灯</span>。路边老太太说是"给不回来的人照路的"。连做三天噩梦——梦里有人在我耳边念八个字。</p>',rp:[{fl:2,au:'骑摩托的老陈',da:'08-15',bo:'老宅照片——二楼窗户里你放大看，好像有个影子。我拍照的时候明明没人的。'},{fl:3,au:'灵异爱好者',da:'08-16',bo:'卧槽二楼那个影子也太清楚了吧'},{fl:4,au:'骑摩托的老陈',da:'08-18',bo:'更新：昨晚又梦到老宅了。这次<span class="warn">二楼窗户里的影子转过头来看我了</span>。不打算再去了。'}]}]},
+'仪式':{lo:1,ts:[{au:'守夜人',da:'09-05',ti:'（勿回）',co:'<p>下一次望日——<span style="color:#8b0000">十月十五</span>。地点照旧。入道的各位做好准备。穿素色，不带金属。</p><p style="color:#999;font-size:11px">（此帖仅特定用户可见。）</p>',rp:[]}]},
+'守夜人':{ts:[{au:'守夜人',da:'10-01',ti:'辟谷日记（勿回勿转）',co:'<p>第七天。第四天人开始飘——<span class="warn">不是饿的飘，是真的感觉身体轻了。轻到好像随时可以离开这具皮囊。</span>镜子里看到的倒影不太对劲。长明师说这只是开始。</p>',rp:[]}]},
+'长明观':{ts:[{au:'本地通',da:'07-20',ti:'关于青龙湖边那个长明观——劝你们别去',co:'<p>遗址在青龙湖西岸。我爷爷那辈人提过——<span class="warn">那地方不是道观，是供别的东西的。</span>拆观时候地基下挖出了东西。我爷爷临走前说："那灯还亮着。别去看。"</p>',rp:[{fl:2,au:'胆子不小',da:'07-21',bo:'老哥你这讲鬼故事呢……'},{fl:3,au:'本地通',da:'07-21',bo:'不是故事。每一句都是真的。'}]}]},
+'镜子':{ts:[{au:'夜不能寐',da:'09-12',ti:'有没有人觉得——镜子里的自己不太对？',co:'<p>不是比喻。最近照镜子觉得<span class="warn">镜子里那个人的眼神</span>比我慢半拍。盯着镜子看了五分钟——我没眨眼，他眨了。</p>',rp:[{fl:2,au:'守夜人',da:'09-12',bo:'<span class="dim">不是你睡眠的问题。是你已经在第一阶段了。镜子里那个人才是真正的你。</span>'}]}]},
+'敲门':{lo:1,ts:[{au:'失眠重度患者',da:'09-25',ti:'有人半夜来敲过你家的门吗',co:'<p>连续三晚了。凌晨三点。敲门声很轻——三下。每次开门都没人。昨晚守在门口从猫眼看——空的。<span class="warn">但敲门声还是响了。就在我眼前的门上。</span>早上脚垫上有两排面朝门站着的脚印。</p>',rp:[{fl:2,au:'夜猫子',da:'09-25',bo:'卧槽你别吓我'},{fl:3,au:'[已注销]',da:'09-26',bo:'<span class="dim">（此回复已被吧务删除）</span>',de:1}]}]},
+'红线':{lo:1,ts:[{au:'恐惧的中年人',da:'09-18',ti:'手腕上多了一条红线——有人知道这是什么吗',co:'<p>左手手腕内侧。很细的红线，两厘米。洗不掉。医生说不在皮肤表面。这几天<span class="warn">线变长了。现在三厘米。</span></p>',rp:[{fl:2,au:'守夜人',da:'09-19',bo:'<span class="dim">不是病。是标记。等红线长到手掌——会有人来找你的。</span>'}]}]},
+'噩梦':{ts:[{au:'骑摩托的老陈',da:'08-25',ti:'一直做同一个噩梦——有人能解释吗',co:'<p>从白溪村回来以后每天梦都一样。老宅亮着灯。门慢慢打开一条缝。<span class="warn">有个人在门缝后面看着我。看不到脸但我知道他在笑。</span>快两周了。</p>',rp:[{fl:2,au:'归元子',da:'08-25',bo:'<span class="dim">不用拜庙。你只是去了一趟不该去的地方。灯看见了不该看见的人。梦里那个东西已经记住你了。</span>'}]}]},
+'青龙湖':{ts:[{au:'夜钓老王',da:'08-12',ti:'青龙湖夜钓——昨晚看到的东西没法解释',co:'<p>钓鱼十几年没见过这种事。凌晨一点湖对岸——长明观遗址方向——<span class="warn">亮了一盏灯。固定的灯笼，挂着不动。</span>望远镜看过去一个人没有。但地上有烧焦的圆痕。早上去看了，是真的。</p>',rp:[{fl:2,au:'本地通',da:'08-12',bo:'那里以前就是长明观。据说供的就是一盏不灭的灯。'}]}]},
+'陈志远':{lo:1,ts:[{au:'关心则乱',da:'03-20',ti:'有人认识陈志远吗——春城第一个失踪的',co:'<p>最早是陈志远——去年三月。<span class="warn">他根本没买过去外地的车票。</span>手机信号最后出现在青山县。之后彻底消失。</p>',rp:[{fl:2,au:'[已注销]',da:'03-20',bo:'<span class="dim">（此回复已被吧务删除）</span>',de:1}]}]},
+'声音':{ts:[{au:'独居女孩',da:'09-30',ti:'独居注意——晚上有人叫你名字，别答应',co:'<p>半夜两点——<span class="warn">有人在我耳边叫了我的全名。</span>想应——硬咽回去了。又叫了第二遍。第三遍已经在笑了。天亮发现枕头上有不是我的头发。很长，黑色。我是短发。</p>',rp:[{fl:2,au:'守夜人',da:'09-30',bo:'<span class="dim">没答应就没事。听到第三声之后的笑声——它已经在你房间里了。不过没关系。还没到时间。</span>'}]}]},
+'归元子':{ts:[{au:'归元子',da:'08-30',ti:'归元子的发帖记录',co:'<p>近期在吧内比较活跃。部分可见帖：八段锦帖回复（被删了后半段）、解释什么是长明（仅自己可见）、在噩梦帖回复"<span class="dim">灯看见了不该看见的人</span>"。</p><p style="color:#999">该用户似乎试图在帖子中留下信息——但每次都写到一半就删了。</p>',rp:[]}]},
+'骑摩托的老陈':{ts:[{au:'骑摩托的老陈',da:'09-01',ti:'骑摩托的老陈的发帖记录',co:'<p>共发帖34篇。最近主题：青山县白溪村骑行记、一直做同一个噩梦、出售二手摩托（已删除）。</p><p style="color:#999">最后登录：2024年9月2日。此后未再上线。</p>',rp:[]}]},
+'关心则乱':{lo:1,ts:[{au:'关心则乱',da:'07-15',ti:'关心则乱的发帖记录',co:'<p>共发帖28篇。关注失踪案件。</p><p style="color:#8b0000">私密帖：第十七个名字了。不是青山县IP的都排除了。剩下的全是。失踪时间全是农历十五前后。下一个望日是十月十五。</p>',rp:[]}]},
+'镜中花':{lo:1,ts:[{au:'镜中花',da:'09-25',ti:'镜中花的发帖记录（部分隐藏）',co:'<p>在养生版块有大量发帖。大部分仅自己可见。</p><p style="color:#8b0000">最近可见：长明师又找我了——说我可以在望日做一件很重要的事。问是什么。他说——<span class="warn">你会在灯前面看到所有你想见的人。包括已经走了的人。</span></p>',rp:[]}]},
 };
 
-// ========== 用户主页 ==========
-const profs={
-  '归元子':{posts:87,joined:'2022-05',bio:'道法自然。不可说。不可说。',secret:'<p style="color:#8b0000;">该用户的个人简介栏有一行被隐藏的文字：<br>"如果你在找路——搜长明引。这是我能留的唯一的东西。"</p>'},
-  '守夜人':{posts:156,joined:'2021-03',bio:'夜行者。守庚申。辟谷。',secret:'<p style="color:#8b0000;">该用户的收藏夹中有三个被屏蔽的帖子。其中一个标题是："<br>「白溪村老宅·望日仪式·入道者须知」"</p>'},
-  '生生不息':{posts:23,joined:'2024-08',bio:'养生爱好者。最近睡得不太好。',secret:'<p style="color:#8b0000;">最后一条草稿帖：<br>"守夜人说的那些话我一开始不信。但今天在镜子里看到了不该看到的东西。如果我不再发帖——搜长明引。去生之型。找答案。<span class="warn">姜帅，如果你看到了这个，记住：不要一个人来。</span>"</p>'},
-  '骑摩托的老陈':{posts:34,joined:'2023-06',bio:'摩托车爱好者。喜欢往山里跑。',secret:'<p style="color:#8b0000;">私密日记：<br>"又梦到老宅了。这次门开了。灯照得眼睛疼。有人在灯后面站着——说了一句「十月十五」。醒来把摩托车卖了。再也不去了。"</p>'},
-  '关心则乱':{posts:28,joined:'2024-01',bio:'社区工作者。关注失踪案件。',secret:'<p style="color:#8b0000;">记事本：<br>"失踪名单：陈志远、刘晓芳、王建国、张丽华、陈菲、宋青云、张豪……<span class="warn">所有人在失踪前最后IP都是青山县。</span>"</p>'},
-  '镜中花':{posts:41,joined:'2024-06',bio:'灵媒体质。长明师说我是百年一遇。',secret:'<p style="color:#8b0000;">隐藏动态：<br>"仪式上看到了已经消逝的人。站在灯后面，排成一排。陈菲也在。她朝我招手。<span class="warn">我不知道该不该过去。</span>"</p>'},
+var profs={
+'归元子':{po:87,jo:'2022-05',bi:'道法自然。不可说。不可说。',sc:'<p style="color:#8b0000">隐藏简介：如果你在找路——搜长明引。这是我能留的唯一的东西。长明观的事——不要再往下挖了。</p>'},
+'守夜人':{po:156,jo:'2021-03',bi:'夜行者。守庚申。辟谷。',sc:'<p style="color:#8b0000">收藏夹三个被屏蔽帖子。其中一个：白溪村老宅·望日仪式·入道者须知。最近登录IP：青山县。</p>'},
+'生生不息':{po:23,jo:'2024-08',bi:'养生爱好者。最近睡得不太好。',sc:'<p style="color:#8b0000">最后草稿：守夜人说的我一开始不信。但今天在镜子里看到了不该看到的东西。搜长明引。去生之型。找答案。<span class="warn">姜帅——不要一个人来。</span></p>'},
+'骑摩托的老陈':{po:34,jo:'2023-06',bi:'摩托车爱好者。喜欢往山里跑。',sc:'<p style="color:#8b0000">私密日记：又梦到老宅了。这次门开了。灯后有人说「十月十五」。醒来把摩托车卖了。再也不去了。</p>'},
+'关心则乱':{po:28,jo:'2024-01',bi:'社区工作者。关注失踪案件。',sc:'<p style="color:#8b0000">记事本：失踪名单——陈志远、刘晓芳、王建国、张丽华、陈菲、宋青云、张豪……<span class="warn">所有人最后IP都是青山县。</span></p>'},
+'镜中花':{po:41,jo:'2024-06',bi:'灵媒体质。长明师说我是百年一遇。',sc:'<p style="color:#8b0000">隐藏动态：仪式上看到了已经消逝的人。站在灯后面排成一排。陈菲也在。她朝我招手。我不知道该不该过去。</p>'},
 };
 
-// ========== 渲染 ==========
-function showHome(){
-  document.getElementById('threadView').style.display='none';
-  document.getElementById('searchView').style.display='none';
-  document.getElementById('mainArea').style.display='block';
-  const tl=document.getElementById('threadList');
-  tl.innerHTML=threads.map(t=>{
-    const rp=t.replyList.length;
-    return `<div class="thread-item" onclick="showThread('${t.id}')">
-      <div class="avatar" style="background:${ac(t.author)}">${ai(t.author)}</div>
-      <div class="content"><div class="t-title">${t.title}</div>
-        <div class="t-meta"><span>${t.author}</span><span>${t.date}</span></div></div>
-      <div class="t-reply">${t.replies||rp} 回复</div></div>`;
-  }).join('');
-}
+var curse={'长明观':1,'红线':1,'镜子':2,'声音':3,'敲门':4,'噩梦':4};
 
-function showThread(id){
-  const t=threads.find(x=>x.id===id);
-  if(!t)return;
-  addClue('thread_'+id);saveGame();
-  document.getElementById('mainArea').style.display='none';
-  document.getElementById('searchView').style.display='none';
-  document.getElementById('threadView').style.display='block';
-  let h=`<div style="padding:16px 20px;background:#fafbfc;border-bottom:1px solid #eee;cursor:pointer;font-size:13px;color:#2b7bd6" onclick="showHome()">← 返回列表</div>`;
-  h+=`<div class="reply-item" style="border-bottom:2px solid #eee"><div class="ravatar" style="background:${ac(t.author)}">${ai(t.author)}</div>
-    <div class="rcontent"><span class="op-label">楼主</span><br>
-    <span class="ruser" onclick="showProf('${t.author}')">${t.author}</span>
-    <span style="font-size:10px;color:#bbb;margin-left:6px">${t.date}</span>
-    <div class="rbody" style="margin-top:6px">${t.content}</div></div></div>`;
-  t.replyList.forEach(r=>{
-    h+=`<div class="reply-item${r.deleted?' deleted':''}"><div class="ravatar" style="background:${ac(r.author)}">${ai(r.author)}</div>
-      <div class="rcontent"><span class="rfloor">${r.floor}楼</span>
-      <span class="ruser" onclick="showProf('${r.author}')">${r.author}</span>
-      <span class="rtime" style="margin-left:6px">${r.date}</span>
-      <div class="rbody">${r.body}</div></div></div>`;
-  });
-  document.getElementById('threadView').innerHTML=h;
-}
+function sh(){ge('tv').style.display='none';ge('sv').style.display='none';ge('ma').style.display='block';
+ge('ma').innerHTML='<div style="padding:0 16px">'+th.map(function(t){var rp=t.rp.length;return '<div class="ti" onclick="st(\''+t.id+'\')"><div class="av" style="background:'+cc(t.au)+'">'+ai(t.au)+'</div><div class="ct"><div class="ttl">'+t.ti+'</div><div class="tm"><span>'+t.au+'</span><span>'+t.da+'</span></div></div><div class="tr">'+(t.rp?t.rp.length:t.re||0)+' 回复</div></div>'}).join('')+'</div>'}
 
-function qs(q){document.getElementById('si').value=q;doSearch();}
+function st(id){var t=th.find(function(x){return x.id===id});if(!t)return;addClue('thread_'+id);saveGame();ge('ma').style.display='none';ge('sv').style.display='none';ge('tv').style.display='block';
+var h='<div class="bar" onclick="sh()">← 返回列表</div>';
+h+='<div class="ri" style="border-bottom:2px solid #eee"><div class="av" style="background:'+cc(t.au)+'">'+ai(t.au)+'</div><div class="rc"><span class="opb">楼主</span><br><span class="ru" onclick="sp(\''+t.au+'\')">'+t.au+'</span> <span class="rt">'+t.da+'</span><div class="rb" style="margin-top:6px">'+(t.co||'')+'</div></div></div>';
+t.rp.forEach(function(r){h+='<div class="ri'+(r.de?' del':'')+'"><div class="av" style="background:'+cc(r.au)+'">'+ai(r.au)+'</div><div class="rc"><span class="rf">'+r.fl+'楼</span><span class="ru" onclick="sp(\''+r.au+'\')">'+r.au+'</span> <span class="rt">'+r.da+'</span><div class="rb">'+r.bo+'</div></div></div>'});
+ge('tv').innerHTML=h}
 
-function doSearch(){
-  const q=document.getElementById('si').value.trim();if(!q)return;
-  try{AudioFX.keyPress()}catch(e){}
-  document.getElementById('mainArea').style.display='none';
-  document.getElementById('threadView').style.display='none';
-  const sv=document.getElementById('searchView');sv.style.display='block';
+function ds(){var q=ge('si').value.trim();if(!q)return;try{AudioFX.keyPress()}catch(e){}ge('ma').style.display='none';ge('tv').style.display='none';var sv=ge('sv');sv.style.display='block';
+if(q==='李玄福'){if(!GameState.triggeredScares.includes('xuanfu_search')){GameState.triggeredScares.push('xuanfu_search');addClue('jumpscare_eyes');saveGame();var jd=document.createElement('div');jd.className='jo a';var ey='';for(var i=0;i<48;i++){var sz=40+Math.random()*40;ey+='<div class="eye" style="width:'+sz+'px;height:'+(sz*.6)+'px"><div class="pu"></div></div>'};jd.innerHTML='<div class="eg">'+ey+'</div>';document.body.appendChild(jd);try{AudioFX.screech()}catch(e){}setTimeout(function(){jd.remove();sp('生生不息')},2500);return}sp('生生不息');return}
+var e=hdb[q];if(!e){sv.innerHTML='<div class="nr">没有找到与 "<b>'+q+'</b>" 相关的帖子。<br><span style="font-size:12px">试试换个完整的关键词。</span></div>';return}
+if(e.sp){sv.innerHTML=e.h;if(q==='长明引'&&!GameState.forumBoneUnlocked){GameState.forumBoneUnlocked=true;addClue('bone_entry');saveGame();try{AudioFX.unlock()}catch(e){}}return}
+if(e.lo&&!li){sv.innerHTML='<div class="ln">🔒 此内容仅登录用户可见<br><span style="font-size:12px">登录账号：生生不息</span></div>';return}
+var ts=e.ts;ts.forEach(function(t){addClue('search_'+q)});saveGame();
+sv.innerHTML='<div style="padding:14px 20px;font-size:13px;color:#666;border-bottom:1px solid #eee">找到 <b style="color:#2b7bd6">'+ts.length+'</b> 条结果</div>'+ts.map(function(t){var h='<div class="ri hr" style="cursor:pointer"><div class="av" style="background:'+cc(t.au)+'">'+ai(t.au)+'</div><div class="rc"><span class="opb" style="margin-bottom:4px">搜索匹配</span><br><span class="ru" onclick="event.stopPropagation();sp(\''+t.au+'\')">'+t.au+'</span> <span class="rt">'+t.da+'</span><div style="font-size:15px;font-weight:600;color:#1a1a2e;margin:6px 0">'+t.ti+'</div><div class="rb">'+t.co+'</div>';if(t.rp&&t.rp.length){h+='<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #eee;font-size:11px;color:#2b7bd6">'+t.rp.length+'条回复 — 点击展开</div>'}h+='</div></div>';return h}).join('');
+var c=curse[q];if(c){try{AudioFX.screech()}catch(e){}setTimeout(function(){var is=sv.querySelectorAll('.hr');if(!is.length)return;if(c===1){for(var i=0;i<is.length;i++){is[i].style.transition='all 3s';is[i].style.color='#8b0000';is[i].style.background='#1a0000'}}else if(c===2){var cnt=0;var iv=setInterval(function(){for(var i=0;i<is.length;i++){is[i].style.opacity=Math.random()*.4+.6;is[i].style.transform='translate('+(Math.random()*4-2)+'px,'+(Math.random()*4-2)+'px)'}cnt++;if(cnt>20){clearInterval(iv);for(var i=0;i<is.length;i++){is[i].style.opacity='1';is[i].style.transform='none'}}},100)}else if(c===3){var cnt2=0;var iv2=setInterval(function(){for(var i=0;i<is.length;i++){var t=is[i].querySelector('.rb');if(t)t.style.fontSize=(12+Math.sin(cnt2*.8)*8)+'px'}cnt2++;if(cnt2>30){clearInterval(iv2);for(var i=0;i<is.length;i++){var t=is[i].querySelector('.rb');if(t)t.style.fontSize=''}}},120)}else if(c===4){var cnt3=0;var iv3=setInterval(function(){var chars='҉҈死亡归寂长明消逝望日接引灯';for(var i=0;i<is.length;i++){var t=is[i].querySelector('.rb');if(t){var s='';for(var j=0;j<40;j++)s+=chars[Math.floor(Math.random()*chars.length)];t.innerHTML='<span style="color:#8b0000">'+s+'</span>'}}cnt3++;if(cnt3>18){clearInterval(iv3)}},80)}},400)}}
 
-  // === Jumpscare: 搜索 李玄福 ===
-  if(q==='李玄福'){
-    if(!GameState.triggeredScares.includes('xuanfu_search')){
-      GameState.triggeredScares.push('xuanfu_search');
-      addClue('jumpscare_eyes');saveGame();
-      // 创建jumpscare层
-      const jdiv=document.createElement('div');jdiv.className='jumpscare-overlay active';
-      let eyes='';
-      for(let i=0;i<48;i++){
-        const sz=40+Math.random()*40;
-        eyes+='<div class="eye" style="width:'+sz+'px;height:'+(sz*0.6)+'px"><div class="pupil"></div></div>';
-      }
-      jdiv.innerHTML='<div class="eyes-grid">'+eyes+'</div>';
-      document.body.appendChild(jdiv);
-      try{AudioFX.screech()}catch(e){}
-      // 2.5秒后移除并显示主页
-      setTimeout(()=>{
-        jdiv.remove();
-        showProf('生生不息');
-      },2500);
-      return;
-    }
-    // 第二次搜索直接显示主页
-    showProf('生生不息');
-    return;
-  }
+function dl(){if(ge('lu').value.trim()===LU&&ge('lp').value.trim()===LP){li=true;ul();addClue('logged_in');saveGame();try{AudioFX.unlock()}catch(e){}}else{try{AudioFX.error()}catch(e){}}}
+function dlo(){li=false;ul()}function ul(){ge('lob').style.display=li?'none':'inline';ge('lib').style.display=li?'inline':'none';ge('lf').style.display=li?'none':'inline';ge('lobtn').style.display=li?'inline-block':'none'}
+function qs(q){ge('si').value=q;ds()}
+function sp(a){var p=profs[a]||{po:Math.floor(Math.random()*50)+5,jo:'2023',bi:'该用户暂未填写简介。'};ge('pc').innerHTML='<h3>👤 '+a+'</h3><div class="ps">发帖 '+p.po+' · 加入 '+p.jo+'</div><div class="pi"><p>'+p.bi+'</p><div class="sc'+(p.sc?' s':'')+'">'+(p.sc||'')+'</div></div><span class="cp" onclick="cp()">[关闭]</span>';ge('po').classList.add('s')}
+function cp(){ge('po').classList.remove('s')}function ge(id){return document.getElementById(id)}
 
-  const entry=hiddenDB[q];
-  if(!entry){sv.innerHTML='<div class="no-result">没有找到与 "<b>'+q+'</b>" 相关的帖子。<br><span style="font-size:12px;">试试换个完整的关键词。</span></div>';return;}
-
-  if(entry.special){sv.innerHTML=entry.html;
-    if(q==='长明引'&&!GameState.forumBoneUnlocked){GameState.forumBoneUnlocked=true;addClue('bone_entry');saveGame();try{AudioFX.unlock()}catch(e){}}return;}
-
-  if(entry.login&&!loggedIn){sv.innerHTML='<div class="login-needed">🔒 此内容仅登录用户可见<br><span style="font-size:12px;">登录账号：生生不息</span></div>';return;}
-
-  const ts=entry.threads;
-  ts.forEach(function(t){addClue('search_'+q)});saveGame();
-  sv.innerHTML='<div style="padding:14px 20px;font-size:13px;color:#666;border-bottom:1px solid #eee">找到 <b style="color:#2b7bd6">'+ts.length+'</b> 条结果</div>'+
-    ts.map(function(t){
-      var h='<div class="reply-item hidden-thread" style="cursor:pointer"><div class="ravatar" style="background:'+ac(t.author)+'">'+ai(t.author)+'</div><div class="rcontent"><span class="op-label" style="margin-bottom:4px">搜索匹配</span><br>'+
-        '<span class="ruser" onclick="event.stopPropagation();showProf(\''+t.author+'\')">'+t.author+'</span>'+
-        '<span style="font-size:10px;color:#bbb;margin-left:6px">'+t.date+'</span>'+
-        '<div style="font-size:15px;font-weight:600;color:#1a1a2e;margin:6px 0">'+t.title+'</div>'+
-        '<div class="rbody">'+t.content+'</div>';
-      if(t.replyList&&t.replyList.length>0){
-        h+='<div style="margin-top:10px;padding-top:8px;border-top:1px dashed #eee;font-size:11px;color:#2b7bd6">'+t.replyList.length+'条回复 — 点击展开</div>';
-      }
-      h+='</div></div>';
-      return h;
-    }).join('');
-
-  // === 视觉恐怖 ===
-  try{
-    var curseMap={长明观:'bleed',红线:'bleed',镜子:'flicker',声音:'whisper',敲门:'glitch',噩梦:'glitch'};
-    var curse=curseMap[q];
-    if(curse){
-      try{AudioFX.screech()}catch(e){}
-      (function(c,sv){
-        setTimeout(function(){
-          var items=sv.querySelectorAll('.hidden-thread');
-          if(!items||!items.length)return;
-          if(c==='bleed'){
-            for(var i=0;i<items.length;i++){var el=items[i];el.style.transition='all 3s ease-in';el.style.color='#8b0000';el.style.background='#1a0000'}
-          }else if(c==='flicker'){
-            var cnt=0;var iv=setInterval(function(){for(var i=0;i<items.length;i++){items[i].style.opacity=(Math.random()*0.4+0.6);items[i].style.transform='translate('+(Math.random()*3-1.5)+'px,'+(Math.random()*3-1.5)+'px)'}cnt++;if(cnt>20){clearInterval(iv);for(var i=0;i<items.length;i++){items[i].style.opacity='1';items[i].style.transform='none'}}},100)
-          }else if(c==='whisper'){
-            var cnt2=0;var iv2=setInterval(function(){for(var i=0;i<items.length;i++){var t=items[i].querySelector('.rbody');if(t){t.style.fontSize=(12+Math.sin(cnt2*0.8)*8)+'px'}}cnt2++;if(cnt2>30){clearInterval(iv2);for(var i=0;i<items.length;i++){var t=items[i].querySelector('.rbody');if(t){t.style.fontSize=''}}}},120)
-          }else if(c==='glitch'){
-            var cnt3=0;var iv3=setInterval(function(){var chars='҉҈死亡归寂长明消逝望日接引灯';for(var i=0;i<items.length;i++){var t=items[i].querySelector('.rbody');if(t){var s='';for(var j=0;j<40;j++)s+=chars[Math.floor(Math.random()*chars.length)];t.innerHTML='<span style="color:#8b0000">'+s+'</span>'}}cnt3++;if(cnt3>18){clearInterval(iv3)}},80)
-          }
-        },400);
-      })(curse,sv);
-    }
-  }catch(e){}
-
-// ========== 登录 ==========
-function doLogin(){
-  if(document.getElementById('lu').value.trim()===LU&&document.getElementById('lp').value.trim()===LP){
-    loggedIn=true;upLogin();try{AudioFX.unlock()}catch(e){}addClue('logged_in');saveGame();
-  }else{try{AudioFX.error()}catch(e){}}
-}
-function doLogout(){loggedIn=false;upLogin()}
-function upLogin(){
-  document.getElementById('loBar').style.display=loggedIn?'none':'inline';
-  document.getElementById('liBar').style.display=loggedIn?'inline':'none';
-  document.getElementById('lf').style.display=loggedIn?'none':'inline';
-  document.getElementById('lobtn').style.display=loggedIn?'inline-block':'none';
-}
-
-// ========== 用户主页 ==========
-function showProf(a){
-  const p=profs[a]||{posts:Math.floor(Math.random()*50)+5,joined:'2023',bio:'该用户暂未填写个人简介。'};
-  document.getElementById('pc').innerHTML='<h3>👤 '+a+'</h3><div class="pstat">发帖 '+p.posts+' · 加入 '+p.joined+'</div><div class="pinfo"><p>'+p.bio+'</p><div class="secret'+(p.secret?' show':'')+'">'+(p.secret||'')+'</div></div><span class="cp" onclick="closeProf()">[关闭]</span>';
-  document.getElementById('po').classList.add('show');
-}
-function closeProf(){document.getElementById('po').classList.remove('show')}
-
-document.getElementById('si').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
-document.getElementById('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
-upLogin();showHome();
+ge('si').addEventListener('keydown',function(e){if(e.key==='Enter')ds()});ge('lp').addEventListener('keydown',function(e){if(e.key==='Enter')dl()});
+ul();sh();
 </script>
 </body>
 </html>
