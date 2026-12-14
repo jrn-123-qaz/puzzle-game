@@ -5,257 +5,66 @@
 <title>微信 · 春城往事</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#e0e0e0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh}
-.wechat{width:min(900px,98vw);height:min(650px,95vh);background:#fff;border-radius:8px;box-shadow:0 4px 30px rgba(0,0,0,0.15);display:flex;overflow:hidden}
-/* 左侧聊天列表 */
-.sidebar{width:280px;background:#f0f0f0;border-right:1px solid #ddd;display:flex;flex-direction:column;flex-shrink:0}
-.sidebar .search-bar{padding:12px;background:#f7f7f7;border-bottom:1px solid #e0e0e0}
-.sidebar .search-bar input{width:100%;padding:8px 12px;border:1px solid #ddd;border-radius:6px;font-size:12px;outline:none;background:#fff}
-.sidebar .list{flex:1;overflow-y:auto}
-.chat-item{display:flex;align-items:center;padding:14px 16px;cursor:pointer;border-bottom:1px solid #e8e8e8;transition:0.1s}
-.chat-item:hover{background:#e8e8e8}
-.chat-item.active{background:#d8d8d8}
-.chat-item .avatar{width:44px;height:44px;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;margin-right:12px}
-.chat-item .info{flex:1;min-width:0}
-.chat-item .info .name{font-size:14px;color:#111;margin-bottom:2px}
-.chat-item .info .last{font-size:11px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chat-item .info .time{font-size:10px;color:#bbb;float:right}
-.chat-item .unread{background:#f35;color:#fff;font-size:10px;padding:2px 6px;border-radius:10px;float:right;margin-top:2px}
-/* 右侧聊天区 */
-.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-.main .header{padding:14px 20px;background:#f7f7f7;border-bottom:1px solid #e0e0e0;display:flex;align-items:center;gap:10px}
-.main .header .name{font-size:15px;font-weight:600;color:#111}
-.main .header .sub{font-size:11px;color:#999;margin-top:2px}
-.main .msg-area{flex:1;overflow-y:auto;padding:16px 20px;background:#f5f5f5;display:flex;flex-direction:column;gap:2px}
-.main .input-bar{padding:12px 16px;background:#f7f7f7;border-top:1px solid #e0e0e0;display:flex;gap:10px}
-.main .input-bar input{flex:1;padding:8px 14px;border:1px solid #ddd;border-radius:6px;font-size:13px;outline:none}
-.main .input-bar button{background:#07c160;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:12px}
-.main .input-bar button:hover{background:#06ad56}
-/* 聊天气泡 */
-.msg{max-width:70%;margin-bottom:10px;position:relative;word-break:break-word}
-.msg.sent{align-self:flex-end}
-.msg.received{align-self:flex-start}
-.msg .bubble{padding:10px 14px;border-radius:8px;font-size:14px;line-height:1.7;position:relative}
-.msg.sent .bubble{background:#95ec69;color:#111;border-top-right-radius:2px}
-.msg.received .bubble{background:#fff;color:#111;border-top-left-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,0.06)}
-.msg .time{font-size:10px;color:#b0b0b0;margin-top:2px}
-.msg.sent .time{text-align:right}
-.msg.system{text-align:center;font-size:11px;color:#b0b0b0;margin:10px 0}
-.msg.system .bubble{background:transparent;padding:4px 8px}
-.msg .bubble .highlight{color:#07c160;font-weight:600}
-.msg .bubble .warn{color:#e05030;font-weight:600}
-.msg .bubble .dim{color:#888;font-style:italic}
-.msg .bubble .hidden{color:transparent;background:#e0e0e0;user-select:none;transition:0.2s}
-.msg .bubble .hidden:hover{color:#e05030;background:transparent}
-/* 图片消息 */
-.msg .img-msg{max-width:240px;border-radius:6px;overflow:hidden;cursor:pointer}
-.msg .img-msg img{width:100%;display:block}
-/* 默认空状态 */
-.empty-chat{flex:1;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:14px}
-/* 响应式 */
-@media(max-width:700px){.sidebar{width:100%}.main{display:none}.main.show{display:flex;position:fixed;inset:0;z-index:10}.main .back-btn{display:inline!important}}
-.main .back-btn{display:none;background:none;border:none;font-size:18px;cursor:pointer;padding:0 8px;color:#666}
+body{background:#e0e0e0;font-family:'PingFang SC','Microsoft YaHei',sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.wx{width:min(900px,98vw);height:min(650px,95vh);background:#fff;border-radius:8px;box-shadow:0 4px 30px rgba(0,0,0,.15);display:flex;overflow:hidden}
+.sb{width:280px;background:#f0f0f0;border-right:1px solid #ddd;display:flex;flex-direction:column;flex-shrink:0}
+.sb .sh{padding:12px;background:#f7f7f7;border-bottom:1px solid #e0e0e0}
+.sb .sh input{width:100%;padding:8px 12px;border:1px solid #ddd;border-radius:6px;font-size:12px;outline:none;background:#fff}
+.sb .sl{flex:1;overflow-y:auto}
+.ci{display:flex;align-items:center;padding:14px 16px;cursor:pointer;border-bottom:1px solid #e8e8e8}
+.ci:hover{background:#e8e8e8}.ci.ac{background:#d8d8d8}
+.ci .av{width:44px;height:44px;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;margin-right:12px}
+.ci .if{flex:1;min-width:0}.ci .if .nm{font-size:14px;color:#111;margin-bottom:2px}
+.ci .if .la{font-size:11px;color:#999;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci.lk{opacity:.5;cursor:default}
+.mn{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.mn .hd{padding:14px 20px;background:#f7f7f7;border-bottom:1px solid #e0e0e0;display:flex;align-items:center;gap:10px}
+.mn .hd .nm{font-size:15px;font-weight:600;color:#111}
+.ma{flex:1;overflow-y:auto;padding:16px 20px;background:#f5f5f5;display:flex;flex-direction:column;gap:2px}
+.mg{max-width:70%;margin-bottom:10px;word-break:break-word}
+.mg.sn{align-self:flex-end}.mg.rc{align-self:flex-start}
+.mg .bb{padding:10px 14px;border-radius:8px;font-size:14px;line-height:1.7}
+.mg.sn .bb{background:#95ec69;color:#111;border-top-right-radius:2px}
+.mg.rc .bb{background:#fff;color:#111;border-top-left-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.mg.sy{text-align:center;font-size:11px;color:#b0b0b0;margin:10px 0}
+.mg.sy .bb{background:transparent;padding:4px 8px}
+.hl{color:#07c160;font-weight:600}.wr{color:#e05030;font-weight:600}.di{color:#888;font-style:italic}
+.hid{color:transparent;background:#e0e0e0;user-select:none;transition:.2s}.hid:hover{color:#e05030;background:transparent}
+.em{flex:1;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:14px}
 </style>
 </head>
 <body>
-<div class="wechat">
-  <!-- 聊天列表 -->
-  <div class="sidebar">
-    <div class="search-bar"><input type="text" placeholder="搜索" readonly></div>
-    <div class="list" id="chatList"></div>
-  </div>
-  <!-- 聊天区 -->
-  <div class="main" id="mainChat">
-    <div class="header">
-      <button class="back-btn" onclick="closeChat()">←</button>
-      <div><div class="name" id="chatName">选择一个聊天</div><div class="sub" id="chatSub"></div></div>
-    </div>
-    <div class="msg-area" id="msgArea">
-      <div class="empty-chat" id="emptyHint">← 选择一个聊天开始查看</div>
-    </div>
-    <div class="input-bar"><input type="text" placeholder="输入消息..." readonly><button>发送</button></div>
-  </div>
-</div>
-
-<script src="js/state.js"></script>
-<script src="js/audio.js"></script>
+<div class="wx">
+<div class="sb"><div class="sh"><input type="text" placeholder="搜索" readonly></div><div class="sl" id="cl"></div></div>
+<div class="mn" id="mc"><div class="hd"><div class="nm" id="cn">选择一个聊天</div></div><div class="ma" id="ma"><div class="em" id="eh">← 选择一个聊天开始查看</div></div></div></div>
+<script src="js/state.js"></script><script src="js/audio.js"></script>
 <script>
 loadGame();
-
-// ============ 聊天数据 ============
-const chats = [
-  {id:'jiangshuai',name:'姜帅',avatar:'👤',avatarBg:'#4a90d9',sub:'大学同学',
-   clueMsg:'chat_js',
-   msgs:[
-     {type:'system',text:'2024年9月14日'},
-     {type:'received',text:'昨天聚餐挺开心的。你最近还在研究那个养生？'},
-     {type:'sent',text:'是啊，越研究越有意思。不只是养生那么简单。'},
-     {type:'received',text:'什么意思？你别告诉我你在搞什么邪门的东西😂'},
-     {type:'sent',text:'不是邪门。就是觉得——<span class="dim">人可能可以不死的。</span>'},
-     {type:'received',text:'？？？你认真的？'},
-     {type:'sent',text:'算了，现在说这些你也不信。等我研究清楚了再告诉你。'},
-     {type:'system',text:'2024年9月20日'},
-     {type:'sent',text:'姜帅，春城小记这个论坛你听说过吗？'},
-     {type:'received',text:'没。干嘛的？'},
-     {type:'sent',text:'表面是个地方论坛，养花养鸟的那种。但里面有个养生板块，真的有东西。<span class="dim">有些帖子回复里藏着字——你选中空白的地方就能看到。</span>'},
-     {type:'received',text:'你小心点。网上乱七八糟的东西多。'},
-     {type:'sent',text:'放心。我只是看看。'},
-     {type:'system',text:'2024年10月4日'},
-     {type:'sent',text:'姜帅。'},
-     {type:'sent',text:'如果我哪天突然联系不上了——'},
-     {type:'sent',text:'<span class="warn">去我的电脑上看看。</span>论坛。搜索框。往下挖。'},
-     {type:'sent',text:'不要一个人来。不管发现了什么。'},
-     {type:'sent',text:'<span class="dim">（对方未读）</span>'},
-     {type:'system',text:'2024年10月15日'},
-     {type:'received',text:'玄福？你还好吗？'},
-     {type:'received',text:'你电话怎么打不通？'},
-     {type:'received',text:'我到你宿舍了。你室友说你一周没回来了。'},
-     {type:'received',text:'<span class="warn">看到消息回我。</span>'},
-     {type:'received',text:'<span class="dim">（消息未送达）</span>'},
-   ]},
-  
-  {id:'filehelper',name:'文件传输助手',avatar:'📋',avatarBg:'#07c160',sub:'自己的笔记',
-   clueMsg:'chat_file',
-   unlockCond:'bone', // 访问生之型后解锁
-   msgs:[
-     {type:'system',text:'你在文件传输助手中保存了一些内容'},
-     {type:'sent',text:'备忘：春城小记论坛上那个叫<span class="highlight">归元子</span>的人说话总是藏着东西。他的帖子多看几遍。'},
-     {type:'sent',text:'备忘：守夜人说辟谷到第四天会看到不一样的东西。我看到了。不是幻觉。'},
-     {type:'sent',text:'备忘：今天去白溪村。跟他们一起去的。长明师本人比我想象的普通。但他说的话——每个字都像在往你脑子里钻。'},
-     {type:'sent',text:'备忘：仪式上念的八个字——<span class="warn">寂灭归元，永生长明</span>。念完之后手腕上多了红线。领头的说这就代表我和他们绑在一起了。'},
-     {type:'sent',text:'备忘：我在生之型看到了死之寂的入口。需要那八个字。我还没有进去。但我知道里面是什么。'},
-     {type:'sent',text:'<span class="warn">姜帅如果看到这些：春城小记→搜长明引→生之型→真言→死之寂。这是全部的路径。不要自己来。报警。</span>'},
-   ]},
-  
-  {id:'shouyeren',name:'守夜人',avatar:'🌙',avatarBg:'#3a2a1a',sub:'春城小记论坛上认识',
-   clueMsg:'chat_syr',
-   unlockCond:'bone',
-   msgs:[
-     {type:'system',text:'2024年8月'},
-     {type:'received',text:'同修你好。看了你在养生板块的帖子。你的资质非同一般。'},
-     {type:'received',text:'如果你愿意深入了解修行的真谛——请回复。'},
-     {type:'sent',text:'您好。我对修行确实很感兴趣。但您说的"真谛"是指什么？'},
-     {type:'received',text:'养生只是入门。真正的修行关乎生命的本质——<span class="dim">如何超越肉身的限制</span>。'},
-     {type:'received',text:'如果你准备好了，我可以引导你进入更深层次的修行圈子。'},
-     {type:'received',text:'记住——<span class="warn">此路一旦踏上，便无回头之路。</span>'},
-     {type:'system',text:'2024年9月'},
-     {type:'received',text:'下次仪式在望日。十月十五。地点等通知。'},
-     {type:'received',text:'不要告诉任何人。这是给有缘人的。'},
-     {type:'system',text:'2024年10月（未发出的消息）'},
-     {type:'sent',text:'<span class="warn">我不会去了。我看到死之寂的名单了。那些人不是"消逝"了——他们死了。你一直在骗我。离我远点。</span>'},
-     {type:'sent',text:'<span class="dim">（消息未发出）</span>'},
-   ]},
-  
-  {id:'mama',name:'妈妈',avatar:'👩',avatarBg:'#e08060',sub:'家人',
-   clueMsg:'chat_mom',
-   msgs:[
-     {type:'system',text:'2024年9月'},
-     {type:'received',text:'玄福，天气凉了多穿点。不要老熬夜。'},
-     {type:'sent',text:'知道了妈。我现在十点就睡了。'},
-     {type:'received',text:'那就好。对了，这个周末要不要回家吃饭？'},
-     {type:'sent',text:'这周末可能不行。和几个朋友约了去青龙湖。'},
-     {type:'received',text:'行。你小时候外婆总在<span class="highlight">七月十五</span>这天带你去庙里，你还记得吗？昨天又到七月十五了，妈妈去上了香。'},
-     {type:'sent',text:'记得。外婆说的那些话，现在想想挺有道理的。'},
-     {type:'received',text:'你外婆说的都是老话了。"<span class="dim">小鬼门开的那天，小孩子不要乱跑</span>"。你小时候最听外婆的话了。'},
-     {type:'sent',text:'嗯。妈，如果有一天我突然不接电话了——先别慌。去找姜帅。'},
-     {type:'received',text:'说什么呢。别乱讲。'},
-     {type:'sent',text:'没事。就是随口一说。保重身体。'},
-   ]},
+var ac=null;
+var ch=[
+{id:'js',nm:'姜帅',av:'👤',bg:'#4a90d9',cl:'chat_js',
+ ms:[{t:'sy',x:'2024年9月14日'},{t:'rc',x:'昨天聚餐挺开心的。你最近还在研究那个养生？'},{t:'sn',x:'是啊，越研究越有意思。不只是养生那么简单。'},{t:'rc',x:'什么意思？你别告诉我你在搞什么邪门的东西😂'},{t:'sn',x:'不是邪门。就是觉得——<span class="di">人可能可以不死的。</span>'},{t:'rc',x:'？？？你认真的？'},{t:'sn',x:'算了，现在说这些你也不信。等我研究清楚了再告诉你。'},
+  {t:'sy',x:'2024年9月20日'},{t:'sn',x:'姜帅，春城小记这个论坛你听说过吗？'},{t:'rc',x:'没。干嘛的？'},{t:'sn',x:'表面是个地方论坛，养花养鸟的那种。但里面有个养生板块，真的有东西。<span class="di">有些帖子回复里藏着字——你选中空白的地方就能看到。</span>'},{t:'rc',x:'你小心点。网上乱七八糟的东西多。'},{t:'sn',x:'放心。我只是看看。'},
+  {t:'sy',x:'2024年10月4日'},{t:'sn',x:'姜帅。'},{t:'sn',x:'如果我哪天突然联系不上了——'},{t:'sn',x:'<span class="wr">去我的电脑上看看。</span>论坛。搜索框。往下挖。'},{t:'sn',x:'不要一个人来。不管发现了什么。'},{t:'sn',x:'<span class="di">（对方未读）</span>'},
+  {t:'sy',x:'2024年10月15日'},{t:'rc',x:'玄福？你还好吗？'},{t:'rc',x:'你电话怎么打不通？'},{t:'rc',x:'我到你宿舍了。你室友说你一周没回来了。'},{t:'rc',x:'<span class="wr">看到消息回我。</span>'},{t:'rc',x:'<span class="di">（消息未送达）</span>'}]},
+{id:'mama',nm:'妈妈',av:'👩',bg:'#e08060',cl:'chat_mom',
+ ms:[{t:'sy',x:'2024年9月'},{t:'rc',x:'玄福，天气凉了多穿点。不要老熬夜。'},{t:'sn',x:'知道了妈。我现在十点就睡了。'},{t:'rc',x:'那就好。对了，这个周末要不要回家吃饭？'},{t:'sn',x:'这周末可能不行。和几个朋友约了去青龙湖。'},{t:'rc',x:'行。你小时候外婆总在<span class="hl">七月十五</span>这天带你去庙里，你还记得吗？'},{t:'sn',x:'记得。外婆说的那些话，现在想想挺有道理的。'},{t:'rc',x:'你外婆说的都是老话了。"<span class="di">小鬼门开的那天，小孩子不要乱跑</span>"。'},{t:'sn',x:'嗯。妈，如果有一天我突然不接电话了——先别慌。去找姜帅。'},{t:'rc',x:'说什么呢。别乱讲。'},{t:'sn',x:'没事。就是随口一说。保重身体。'}]},
+{id:'fh',nm:'文件传输助手',av:'📋',bg:'#07c160',cl:'chat_file',uc:'bone',
+ ms:[{t:'sy',x:'你在文件传输助手中保存了一些内容'},{t:'sn',x:'备忘：春城小记上那个叫<span class="hl">归元子</span>的人说话总是藏着东西。他的帖子多看几遍。'},{t:'sn',x:'备忘：守夜人说辟谷到第四天会看到不一样的东西。我看到了。不是幻觉。'},{t:'sn',x:'备忘：今天去白溪村。长明师本人比我想象的普通。但他说的话——每个字都像在往你脑子里钻。'},{t:'sn',x:'备忘：仪式上念的八个字——<span class="wr">寂灭归元，永生长明</span>。念完之后手腕上多了红线。'},{t:'sn',x:'备忘：生之型的管理后台需要这八个字。死之寂就在那后面。'},{t:'sn',x:'<span class="wr">姜帅如果看到这些：春城小记→搜长明引→登录→再搜→生之型→真言→死之寂。不要自己来。报警。</span>'}]},
+{id:'syr',nm:'守夜人',av:'🌙',bg:'#3a2a1a',cl:'chat_syr',uc:'bone',
+ ms:[{t:'sy',x:'2024年8月'},{t:'rc',x:'同修你好。看了你在养生板块的帖子。你的资质非同一般。'},{t:'rc',x:'如果你愿意深入了解修行的真谛——请回复。'},{t:'sn',x:'您好。我对修行确实很感兴趣。但您说的"真谛"是指什么？'},{t:'rc',x:'养生只是入门。真正的修行关乎生命的本质——<span class="di">如何超越肉身的限制</span>。'},{t:'rc',x:'如果你准备好了，我可以引导你进入更深层次的修行圈子。<span class="wr">此路一旦踏上，便无回头之路。</span>'},
+  {t:'sy',x:'2024年9月'},{t:'rc',x:'下次仪式在望日。十月十五。地点等通知。不要告诉任何人。'},
+  {t:'sy',x:'2024年10月（未发出）'},{t:'sn',x:'<span class="wr">我不会去了。死之寂的名单上那些人不是"消逝"了——他们死了。你一直在骗我。离我远点。</span>'},{t:'sn',x:'<span class="di">（消息未发出）</span>'}]},
+{id:'syr2',nm:'守夜人',av:'🌙',bg:'#8b0000',cl:'chat_threat',uc:'death',
+ ms:[{t:'sy',x:'⛔ 你退出死之寂后，微信弹出了一条新消息'},{t:'rc',x:'<span style="color:#e05030;">我知道你在看。</span>'},{t:'rc',x:'死之寂不是随便进的地方。你进去了——比我预想的聪明。也比我预想的愚蠢。'},{t:'rc',x:'长明师已经知道了。他让我来问你一句——'},{t:'rc',x:'<span style="color:#e05030;font-size:17px;font-weight:700;">沉默，还是死亡？</span>'},{t:'sy',x:'—— 做出你的选择 ——'},{t:'sn',x:'<a href="endings/?e=bad2" style="color:#e05030;font-weight:700;text-decoration:none;font-size:15px;">🤐 沉默 —— 关掉电脑，当作什么都没发生</a>'},{t:'sn',x:'<a href="endings/?e=choose" style="color:#c05030;font-weight:700;text-decoration:none;font-size:15px;">⚡ 死亡 —— 我选择面对</a>'}]},
 ];
 
-]},
-  
-  {id:'shouyeren2',name:'守夜人',avatar:'🌙',avatarBg:'#8b0000',sub:'⚠ 新消息',
-   clueMsg:'chat_threat',
-   unlockCond:'death',
-   msgs:[
-     {type:'system',text:'⛔ 你退出死之寂后，微信弹出了一条新消息'},
-     {type:'received',text:'<span style="color:#e05030;">我知道你在看。</span>'},
-     {type:'received',text:'死之寂不是随便进的地方。你进去了——比我预想的聪明。也比我预想的愚蠢。'},
-     {type:'received',text:'长明师已经知道了。他让我来问你一句——'},
-     {type:'received',text:'<span style="color:#e05030;font-size:17px;font-weight:700;">沉默，还是死亡？</span>'},
-     {type:'system',text:'—— 做出你的选择 ——'},
-     {type:'sent',text:'<a href="endings/?e=bad2" style="color:#e05030;font-weight:700;text-decoration:none;font-size:15px;">🤐 沉默 —— 关掉电脑，当作什么都没发生</a>'},
-     {type:'sent',text:'<a href="endings/?e=choose" style="color:#c05030;font-weight:700;text-decoration:none;font-size:15px;">⚡ 死亡 —— 我选择面对</a>'},
-   ]},
+function rl(){var l=ge('cl');l.innerHTML='';ch.forEach(function(c){var ul=!c.uc||(c.uc==='bone'&&GameState.forumBoneUnlocked)||(c.uc==='death'&&GameState.forumDeathUnlocked);var d=document.createElement('div');d.className='ci'+(ac===c.id?' ac':'');if(!ul){d.classList.add('lk');d.innerHTML='<div class="av" style="background:#888">🔒</div><div class="if"><div class="nm">???</div><div class="la">继续深入论坛后解锁</div></div>'}else{var lm=c.ms[c.ms.length-1];var lt=lm?lm.x.replace(/<[^>]*>/g,'').substring(0,25):'';d.innerHTML='<div class="av" style="background:'+c.bg+'">'+c.av+'</div><div class="if"><div class="nm">'+c.nm+'</div><div class="la">'+lt+'</div></div>';d.onclick=function(){oc(c.id)}}l.appendChild(d)})}
 
-// ============ 渲染 ============
-let activeChat = null;
+function oc(id){ac=id;var c=ch.find(function(x){return x.id===id});if(!c)return;try{AudioFX.click()}catch(e){}addClue(c.cl);saveGame();ge('cn').textContent=c.nm;ge('eh').style.display='none';ge('ma').innerHTML=c.ms.map(function(m){if(m.t==='sy')return '<div class="mg sy"><span class="bb">'+m.x+'</span></div>';if(m.t==='sn')return '<div class="mg sn"><div class="bb">'+m.x+'</div></div>';return '<div class="mg rc"><div class="bb">'+m.x+'</div></div>'}).join('');ge('ma').scrollTop=ge('ma').scrollHeight;rl()}
 
-function renderList() {
-  const listEl = document.getElementById('chatList');
-  listEl.innerHTML = '';
-  
-  chats.forEach(c => {
-    const isUnlocked = !c.unlockCond || 
-      (c.unlockCond === 'bone' && GameState.forumBoneUnlocked) ||
-      (c.unlockCond === 'death' && GameState.forumDeathUnlocked);
-    
-    const div = document.createElement('div');
-    div.className = 'chat-item' + (activeChat === c.id ? ' active' : '');
-    
-    if (!isUnlocked) {
-      div.style.opacity = '0.5';
-      div.style.cursor = 'default';
-      div.innerHTML = '<div class="avatar" style="background:#888">🔒</div><div class="info"><div class="name">???</div><div class="last">继续深入论坛后解锁</div></div>';
-    } else {
-      const lastMsg = c.msgs[c.msgs.length-1];
-      const lastText = lastMsg ? lastMsg.text.replace(/<[^>]*>/g,'').substring(0,25) : '';
-      div.innerHTML = '<div class="avatar" style="background:'+c.avatarBg+'">'+c.avatar+'</div><div class="info"><div class="name">'+c.name+'</div><div class="last">'+lastText+'</div></div>';
-      div.onclick = function(){ openChat(c.id); };
-    }
-    
-    listEl.appendChild(div);
-  });
-}
-
-function openChat(id) {
-  try {
-    activeChat = id;
-    const c = chats.find(x => x.id === id);
-    if (!c) return;
-    
-    try { AudioFX.click(); } catch(e) {}
-    addClue(c.clueMsg); saveGame();
-    
-    document.getElementById('chatName').textContent = c.name;
-    document.getElementById('chatSub').textContent = c.sub;
-    document.getElementById('emptyHint').style.display = 'none';
-    document.getElementById('mainChat').classList.add('show');
-
-    document.getElementById('msgArea').innerHTML = c.msgs.map(m => {
-      if (m.type === 'system') return '<div class="msg system"><span class="bubble">'+m.text+'</span></div>';
-      if (m.type === 'sent') return '<div class="msg sent"><div class="bubble">'+m.text+'</div></div>';
-      return '<div class="msg received"><div class="bubble">'+m.text+'</div></div>';
-    }).join('');
-    
-    document.getElementById('msgArea').scrollTop = document.getElementById('msgArea').scrollHeight;
-    renderList();
-  } catch(e) {
-    console.error('openChat error:', e);
-    document.getElementById('msgArea').innerHTML = '<div class="empty-chat">加载出错，请刷新页面重试</div>';
-  }
-}
-
-function closeChat() {
-  activeChat = null;
-  document.getElementById('mainChat').classList.remove('show');
-  document.getElementById('emptyHint').style.display = 'flex';
-  document.getElementById('chatName').textContent = '选择一个聊天';
-  document.getElementById('chatSub').textContent = '';
-  document.getElementById('msgArea').innerHTML = '<div class="empty-chat">← 选择一个聊天开始查看</div>';
-  renderList();
-}
-
-// 输入框（只用于展示，不可发送）
-var inputBar = document.querySelector('.input-bar input');
-if (inputBar) {
-  inputBar.addEventListener('keydown', function(e){
-    if(e.key==='Enter'){this.value=''; try{AudioFX.keyPress()}catch(ex){}}
-  });
-}
-
-renderList();
+function ge(id){return document.getElementById(id)}
+rl();
 </script>
 </body>
 </html>
