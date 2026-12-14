@@ -1,218 +1,200 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>生之型 · 论坛</title>
-<link rel="stylesheet" href="../css/style.css">
 <style>
-  body.bone-theme { 
-    background: #1a1210; color: #b0a090;
-    background-image: 
-      radial-gradient(ellipse at 50% 0%, rgba(139,69,19,0.06) 0%, transparent 60%),
-      linear-gradient(180deg, #1a1210 0%, #140c08 100%);
-  }
-  .bone-header {
-    background: linear-gradient(180deg, #2a1a10 0%, #1a1210 100%);
-    padding: 28px 40px; text-align: center; border-bottom: 2px solid #3a2010;
-    position: relative; overflow: hidden;
-  }
-  .bone-header::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(circle at 50% 90%, rgba(200,80,40,0.05) 0%, transparent 50%);
-  }
-  .bone-header h1 { font-size: 22px; color: #c08050; letter-spacing: 10px; font-weight: 700; margin: 0; position: relative; }
-  .bone-header .sub { font-size: 11px; color: #6a4a30; margin-top: 4px; letter-spacing: 3px; position: relative; font-style: italic; }
+  body { background:#1a1210; color:#b0a090; font-family:'Noto Serif SC','SimSun',serif; background-image:radial-gradient(ellipse at 50% 0%,rgba(139,69,19,0.06) 0%,transparent 60%); }
+  .frame { max-width:960px; margin:40px auto 60px; background:#1a1210; border:1px solid #2a1a10; border-radius:8px; min-height:80vh; }
+  .tb { display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0d0806;border-bottom:1px solid #2a1a10; }
+  .tb .nb { background:none;border:none;color:#6a4a30;font-size:16px;cursor:pointer;padding:4px 8px; }
+  .tb .nb:hover { color:#c08050; }
+  .tb .ub { flex:1;background:#0a0604;border:1px solid #2a1a10;border-radius:14px;padding:5px 14px;color:#4a3020;font-size:11px; }
+  .bh { background:linear-gradient(180deg,#2a1a10 0%,#1a1210 100%);padding:22px 40px;text-align:center;border-bottom:2px solid #3a2010; }
+  .bh h1 { font-size:22px;color:#c08050;letter-spacing:10px;font-weight:700;margin:0; }
+  .bh .sub { font-size:11px;color:#6a4a30;margin-top:4px;letter-spacing:3px;font-style:italic; }
   
-  .bone-search { display: flex; gap: 10px; margin-bottom: 20px; }
-  .bone-search input {
-    flex: 1; background: #0d0806; border: 2px solid #2a1a10; padding: 12px 18px;
-    border-radius: 6px; color: #c0a080; font-size: 14px; font-family: var(--font-sans); outline: none; transition: 0.2s;
-  }
-  .bone-search input:focus { border-color: #8b4513; }
-  .bone-search input::placeholder { color: #4a3020; }
-  .bone-search button {
-    background: #3a2010; color: #c08050; border: 1px solid #5a3020; padding: 12px 24px;
-    border-radius: 6px; cursor: pointer; font-size: 13px; font-family: var(--font-sans); letter-spacing: 2px; transition: 0.15s;
-  }
-  .bone-search button:hover { background: #4a2a18; border-color: #8b4513; }
+  .login-bar { display:flex;align-items:center;gap:8px;padding:8px 40px;background:#140c08;border-bottom:1px solid #2a1a10;font-size:11px;font-family:'Noto Sans SC',sans-serif; }
+  .login-bar .lo { color:#6a4a30; }
+  .login-bar .li { color:#c08050;font-weight:600;display:none; }
+  .login-bar input { padding:4px 8px;background:#0a0604;border:1px solid #2a1a10;border-radius:4px;font-size:11px;width:90px;color:#c0a080;outline:none; }
+  .login-bar button { background:#3a2010;color:#c08050;border:none;padding:4px 12px;border-radius:4px;cursor:pointer;font-size:11px; }
+  .login-bar button:hover { background:#4a2a18; }
+  .login-bar .lout { background:#3a2020;display:none; }
 
-  .bone-post {
-    background: #1a1410; border: 1px solid #2a1a10; border-radius: 6px;
-    padding: 18px 22px; margin-bottom: 12px; transition: 0.2s;
-  }
-  .bone-post:hover { border-color: #4a2a18; }
-  .bone-post .ph { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #2a1a10; margin-bottom: 12px; }
-  .bone-post .pa { font-size: 13px; color: #c08050; font-weight: 600; }
-  .bone-post .pt { font-size: 11px; color: #4a3020; }
-  .bone-post .ptitle { font-size: 15px; font-weight: 600; color: #c0a080; margin-bottom: 8px; }
-  .bone-post .pbody { font-size: 14px; line-height: 1.9; color: #a09080; }
-  .bone-post .pbody p { margin-bottom: 8px; }
+  .content { padding:20px 40px; }
+  .search { display:flex;gap:10px;margin-bottom:16px; }
+  .search input { flex:1;background:#0d0806;border:2px solid #2a1a10;padding:12px 18px;border-radius:6px;color:#c0a080;font-size:14px;outline:none;font-family:'Noto Sans SC',sans-serif; }
+  .search input:focus { border-color:#8b4513; }
+  .search button { background:#3a2010;color:#c08050;border:1px solid #5a3020;padding:12px 24px;border-radius:6px;cursor:pointer;font-size:13px;letter-spacing:2px; }
+  .search button:hover { background:#4a2a18; }
 
-  .bone-post.hidden-result {
-    border-left: 3px solid #8b4513; 
-    animation: fadeUp 0.3s ease;
-  }
+  .post { background:#1a1410;border:1px solid #2a1a10;border-radius:6px;padding:18px 22px;margin-bottom:12px; }
+  .post .ph { display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #2a1a10;margin-bottom:12px; }
+  .post .pa { font-size:13px;color:#c08050;font-weight:600;cursor:pointer; }
+  .post .pa:hover { text-decoration:underline;color:#8b4513; }
+  .post .pt { font-size:11px;color:#4a3020; }
+  .post .pti { font-size:15px;font-weight:600;color:#c0a080;margin-bottom:8px; }
+  .post .pbd { font-size:14px;line-height:1.9;color:#a09080; }
+  .post .pbd p { margin-bottom:8px; }
 
-  .admin-entry {
-    background: #140a06; border: 1px solid #2a1a10; border-radius: 8px;
-    padding: 20px; margin-top: 16px; text-align: center;
-  }
-  .admin-entry input {
-    background: #0a0604; border: 1px solid #3a2010; padding: 10px 16px;
-    border-radius: 6px; color: #c08050; font-size: 15px; font-family: var(--font-sans);
-    outline: none; width: 280px; text-align: center; letter-spacing: 4px;
-  }
-  .admin-entry input:focus { border-color: #8b4513; }
-  .admin-entry button {
-    background: #3a2010; border: none; color: #c08050; padding: 10px 24px;
-    border-radius: 6px; cursor: pointer; font-family: var(--font-sans); font-size: 13px;
-    margin-left: 8px; letter-spacing: 2px;
-  }
-  .admin-entry button:hover { background: #4a2a18; }
+  .replies { margin-top:14px;padding-top:12px;border-top:1px dashed #2a1a10; }
+  .reply { padding:8px 0 8px 16px;border-left:2px solid #2a1a10;margin-bottom:8px;font-size:13px;color:#8a7a6a; }
+  .reply .ra { font-size:11px;color:#c08050;font-weight:600;cursor:pointer; }
+  .reply .ra:hover { text-decoration:underline;color:#8b4513; }
+  .reply .rt { font-size:10px;color:#4a3020; }
+  .reply .rb { margin-top:4px;line-height:1.7; }
 
-  .search-tag { display: inline-block; background: #1a1410; border:1px solid #2a1a10; padding:2px 10px; border-radius:10px; font-size:11px; color:#6a4a30; margin:2px; cursor:pointer; font-family:var(--font-sans); }
-  .search-tag:hover { border-color:#8b4513; color:#c08050; }
+  .admin { background:#140a06;border:1px solid #2a1a10;border-radius:8px;padding:20px;margin-top:16px;text-align:center; }
+  .admin input { background:#0a0604;border:1px solid #3a2010;padding:10px 16px;border-radius:6px;color:#c08050;font-size:15px;outline:none;width:280px;text-align:center;letter-spacing:4px; }
+  .admin button { background:#3a2010;border:none;color:#c08050;padding:10px 24px;border-radius:6px;cursor:pointer;font-size:13px;margin-left:8px;letter-spacing:2px; }
+  .death-link { display:none;text-align:center;margin-top:24px;padding:20px;background:#0a0604;border:1px solid #1a0a04;border-radius:8px; }
+  .death-link.show { display:block; }
+  .death-link a { color:#5a3a2a;font-size:15px;letter-spacing:4px;text-decoration:none; }
+  .death-link a:hover { color:#8b5a3a; }
 
-  .death-link {
-    display: none; text-align: center; margin-top: 24px; padding: 20px;
-    background: #0a0604; border: 1px solid #1a0a04; border-radius: 8px;
-  }
-  .death-link.show { display: block; }
-  .death-link a { color: #5a3a2a; font-size: 15px; letter-spacing: 4px; text-decoration: none; }
-  .death-link a:hover { color: #8b5a3a; }
+  .no-result { text-align:center;color:#4a3020;padding:40px;font-size:14px; }
+  .login-needed { text-align:center;padding:30px;color:#6a4a30;font-size:13px;background:#140a06;border:1px dashed #2a1a10;border-radius:8px; }
 
-  .browser-frame { background: #1a1210; border-color: #2a1a10; }
-  .browser-toolbar { background: #0d0806; border-bottom-color: #2a1a10; }
-  .url-bar { background: #0d0806 !important; border-color: #2a1a10 !important; color: #4a3020 !important; }
-  .browser-content { padding: 24px 40px; }
+  .prof-overlay { position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;display:none;align-items:center;justify-content:center; }
+  .prof-overlay.show { display:flex; }
+  .prof-card { background:#1a1410;border:1px solid #3a2010;border-radius:12px;padding:30px;max-width:420px;width:90%;color:#c0a080; }
+  .prof-card h3 { color:#c08050;margin-bottom:4px; }
+  .prof-card .ps { font-size:11px;color:#6a4a30;margin-bottom:16px; }
+  .prof-card .pi { font-size:13px;line-height:1.8; }
+  .prof-card .pi .sec { color:#8b4513;font-style:italic;border-left:2px solid #8b4513;padding-left:12px;margin:8px 0;display:none; }
+  .prof-card .pi .sec.show { display:block; }
+  .prof-card .cp { margin-top:16px;color:#6a4a30;cursor:pointer;font-size:12px;float:right; }
 </style>
 </head>
-<body class="bone-theme">
+<body>
+<div class="frame">
+  <div class="tb"><button class="nb" onclick="window.location.href='../desktop.html'">←</button><button class="nb" onclick="window.location.reload()">↻</button><div class="ub">https://chunchengxiaoji.cn/shengzhixing</div></div>
+  <div class="bh"><h1>生 之 型</h1><div class="sub">—— 长明不灭，乃为长生 ——</div></div>
 
-<div class="browser-frame">
-  <div class="browser-toolbar">
-    <button class="nav-btn" onclick="window.location.href='../desktop.html'" style="color:#6a4a30;">←</button>
-    <button class="nav-btn" onclick="window.location.reload()" style="color:#6a4a30;">↻</button>
-    <div class="url-bar">https://chunchengxiaoji.cn/shengzhixing</div>
+  <div class="login-bar">
+    <span class="lo" id="loBar">👤 未登录</span><span class="li" id="liBar">👤 已登录：温水青</span>
+    <span id="loginF"><input type="text" id="lu" placeholder="用户名" size="8"><input type="password" id="lp" placeholder="密码" size="10"><button onclick="doLogin()">登录</button></span>
+    <button class="lout" id="loBtn" onclick="doLogout()">退出</button>
   </div>
 
-  <div class="bone-header">
-    <h1>生 之 型</h1>
-    <div class="sub">—— 长明不灭，乃为长生 ——</div>
-  </div>
+  <div class="content">
+    <p style="color:#4a3020;font-size:11px;margin-bottom:16px;">🔒 隐藏板块 · 在线：47</p>
+    <div class="search"><input type="text" id="si" placeholder="输入完整关键词..." autocomplete="off"><button onclick="doSearch()">搜索</button></div>
+    <div id="posts"></div>
+    <div id="searchR" style="display:none;"></div>
 
-  <div class="browser-content">
-    <p style="color:#4a3020;font-size:11px;margin-bottom:20px;">🔒 隐藏板块 · 在线：47 · 总帖：89 · 今日新帖：3</p>
-
-    <div class="bone-search">
-      <input type="text" id="searchInput" placeholder="搜索修行相关内容..." autocomplete="off">
-      <button onclick="doSearch()">搜索</button>
-    </div>
-    <div style="margin-bottom:14px;">
-      <span class="search-tag" onclick="quickSearch('辟谷')">辟谷</span>
-      <span class="search-tag" onclick="quickSearch('守庚申')">守庚申</span>
-      <span class="search-tag" onclick="quickSearch('入道')">入道</span>
-      <span class="search-tag" onclick="quickSearch('长明师')">长明师</span>
-    </div>
-
-    <div id="postsContainer"></div>
-
-    <div class="admin-entry" id="adminEntry" style="display:none;">
+    <div class="admin" id="adminE">
       <p style="color:#c08050;font-size:13px;margin-bottom:10px;">🔑 —— 八字真言 ——</p>
-      <div style="display:flex;justify-content:center;align-items:center;gap:8px;">
-        <input type="text" id="adminPw" placeholder="念诵真言以进入..." autocomplete="off">
-        <button onclick="enterAdmin()">进入</button>
-      </div>
-      <p class="error-msg" id="adminErr" style="margin-top:8px;">真言有误</p>
+      <input type="text" id="ap" placeholder="念诵真言以进入..." autocomplete="off"><button onclick="enterAdmin()">进入</button>
+      <p style="color:#8b3a3a;font-size:11px;margin-top:8px;display:none;" id="ae">真言有误</p>
     </div>
-
-    <div class="death-link" id="deathEntry">
-      <p style="color:#4a3020;font-size:13px;">「生者往矣，死者来归。」</p>
-      <p style="margin-top:12px;"><a href="../forum-death/">→ 进入「死之寂」</a></p>
-    </div>
+    <div class="death-link" id="de"><p style="color:#4a3020;">「生者往矣，死者来归。」</p><p style="margin-top:12px;"><a href="../forum-death/">→ 「死之寂」</a></p></div>
   </div>
 </div>
+
+<div class="prof-overlay" id="po"><div class="prof-card" id="pc"></div></div>
 
 <script src="../js/state.js"></script>
 <script src="../js/audio.js"></script>
 <script>
-loadGame();
+loadGame();addClue('bone_visited');saveGame();
 
-const posts = [
-  {id:'b1',author:'守夜人',date:'2024-09-20',title:'辟谷七日实录——灵性的觉醒',
-   body:`<p>诸位同修安好。此次辟谷已满七日，特来记录体会。</p><p>前三日最难熬。但到第四日，忽然有一种奇异的感觉——仿佛身体不再属于自己。仿佛意识可以<span style="color:#c08050;">脱离这具皮囊</span>，飘浮在半空中俯瞰自己。</p><p>第七日，我在镜中看到了一个不是自己的倒影。但我没有害怕。我知道那是<span style="color:#8b5a3a;">另一个我</span>。是正在苏醒的我。</p><p>长明师说，我已过了第一关。</p>`},
-  {id:'b2',author:'渡生客',date:'2024-09-15',title:'守庚申一年——我听到了什么',
-   body:`<p>庚申夜守夜，至今已整整一年。最初只是困倦。三个月后，开始在夜里听到一些声音。很轻，像是很远的地方有人在念经。</p><p>六个月后，我在黑暗中第一次看到了那个东西。它就站在房间角落里，不靠近，也不离开。</p><p>一年后的今天，它终于开口了。它说的第一句话是：</p><p style="color:#c08050;text-align:center;margin:12px 0;">"你已经准备好了。来吧。"</p>`},
-  {id:'b3',author:'归元子',date:'2024-09-08',title:'（进阶必读）关于第二阶段',
-   body:`<p>此帖只给完成至少一次辟谷、一次守庚申的人。</p><p>修行最终目的只有一个——<span style="color:#c08050;">脱离肉身，精神永存</span>。</p><p>第一阶段是预备。第二阶段是真正的转化。进入第二阶段的人，我们称之为——<span style="color:#8b5a3a;">"入道者"</span>。</p><p>如果你已准备好，联系守夜人。<span style="color:#6a4a30;font-size:12px;">管理入口密码藏在真言中。仪式上反复念诵的那八个字。</span></p>`},
-  {id:'b4',author:'镜中花',date:'2024-09-01',title:'我的入道日记（持续更新）',
-   body:`<p>加入生之型三十天了。刚来的时候很害怕。但慢慢地，见了长明师，参加了几次仪式后，我开始理解了。</p><p>这世上有些人，生来就注定要走这条路。长明师说我是"百年一遇的灵媒体质"。每次仪式时，我确实能看到别人看不到的东西。有时是一些脸。有时是一道光。</p><p>新来的同修——不要怕。习惯了就好。</p>`},
+let loggedIn=false;
+const LU='温水青',LP='xuanfubohe';
+const ADMIN='寂灭归元永生长明';
+
+const posts=[
+  {id:'b1',author:'守夜人',date:'2024-09-20',title:'辟谷七日实录',
+   body:`<p>前三日最难熬。到第四日，忽然感觉意识可以<span style="color:#c08050;">脱离这具皮囊</span>。第七日镜中看到了不是自己的倒影。我知道那是<span style="color:#8b5a3a;">另一个我</span>。</p><p>长明师说已过了第一关。</p>`,
+   replies:[{author:'温水青',date:'2024-09-21',body:'前辈，第四天那个感觉我也有了。有点怕。'},
+            {author:'守夜人',date:'2024-09-21',body:'莫怕。那是好事。说明你资质不凡。'}]},
+  {id:'b2',author:'渡生客',date:'2024-09-15',title:'守庚申一年',
+   body:`<p>庚申夜守夜，至今一年。最初困倦。三月后听到夜里远处有人在念经。六月后在黑暗中看到了那个东西。它终于开口了：</p><p style="color:#c08050;text-align:center;">"你已经准备好了。来吧。"</p>`,replies:[]},
+  {id:'b3',author:'归元子',date:'2024-09-08',title:'（进阶）关于第二阶段',
+   body:`<p>修行最终目的——<span style="color:#c08050;">脱离肉身，精神永存</span>。第一阶段预备。第二阶段转化——<span style="color:#8b5a3a;">入道者</span>。</p><p>如果你已准备好，联系守夜人。<span style="color:#6a4a30;font-size:12px;">管理入口的密码——散布在下列四帖之中。仔细看每个帖子里的<span style="font-weight:600;">加粗或高亮</span>字。</span></p>`,replies:[]},
+  {id:'b4',author:'镜中花',date:'2024-09-01',title:'我的入道日记',
+   body:`<p>加入生之型三十天了。长明师说我是"百年一遇的灵媒体质"。每次仪式时确实能看到别人看不到的东西。</p><p>新来的同修——<span style="color:#8b5a3a;">不要怕</span>。习惯了就好。</p>`,replies:[]},
   {id:'b5',author:'守夜人',date:'2024-08-25',title:'（公告）下一批入道者名册',
-   body:`<p>经长明师审核，以下同修获准进入第二阶段：</p><p style="color:#c08050;text-align:center;margin:12px 0;">陈菲 · 张豪 · 宋青云 · <span style="color:#8b4000;">李玄福</span> · 镜中花</p><p>入道仪式定于十月十五，望日。地点另行通知。</p><p style="color:#6a4a30;font-size:12px;">长明不灭，永世长存。</p>`},
+   body:`<p>经长明师审核：</p><p style="color:#c08050;text-align:center;">陈菲·张豪·宋青云·<span style="color:#8b4000;">李玄福</span>·镜中花</p><p>仪式定于十月十五，望日。<span style="color:#6a4a30;font-size:12px;">长明不灭，永世长存。</span></p>`,replies:[]},
 ];
 
-// 隐藏搜索结果
-const hiddenBone = {
-  '消逝': [{author:'归元子',date:'2024-08-10',title:'关于那些已经离开的人',
-    body:`<p>有人问那些入了道之后不再出现的人去了哪里。</p><p>答案是——他们还在。只是换了一种形式。<span style="color:#8b5a3a;">你不必知道具体的形式是什么。</span>你只需要相信长明师，相信这条路。到了望日，一切都会明白。</p><p>记住：消逝不是结束。是起点。</p>`}],
-  '名册': [{author:'守夜人',date:'2024-08-05',title:'过往入道者名册（备份）',
-    body:`<p>以下为近两年已完成入道的人员记录：</p><p style="color:#6a4a30;">陈志远（2023.03）· 刘晓芳（2023.06）· 王建国（2023.09）· 张丽华（2023.12）</p><p style="color:#4a3020;font-size:11px;">以上人员均已圆满完成入道。无需再联系。</p>`}],
-  '白溪村': [{author:'渡生客',date:'2024-07-20',title:'望日仪式地点确认',
-    body:`<p>本次望日仪式地点已确认——<span style="color:#c08050;">青山县，雾隐岭，白溪村老宅</span>。</p><p>请所有入道者于望日前一天到达。长明师将在子时亲自接引。</p><p>注意事项：当天不要进食。穿素色衣服。不带任何金属物品（包括手机）。</p><p style="color:#8b5a3a;">仪式一旦开始，任何人不得中途离开。</p>`}],
-  '长明师': [{author:'守夜人',date:'2024-06-30',title:'关于长明师',
-    body:`<p>新来的同修常问：长明师是谁？</p><p>长明师不是一个人。是一个称号。每一代只有一人。上一代长明师在完成接引后，会将长明传给下一代。</p><p>现任长明师接任已十七年。这十七年间，他亲自接引了<span style="color:#8b5a3a;">四十七位入道者</span>。每一位都得到了圆满。</p><p>长明师说过：<span style="color:#c08050;">"灯不灭，路不断。"</span></p>`}],
+const hiddenBone={
+  '消逝':{login:true,posts:[{author:'归元子',date:'2024-08-10',title:'关于已经离开的人',
+    body:'<p>有人问入了道之后不再出现的人去了哪里。他们还在。只是换了形式。<span style="color:#8b5a3a;">不必知道具体形式。</span>只要相信长明师。到了望日，一切都会明白。<span style="color:#8b5a3a;">消逝不是结束。是起点。</span></p>',replies:[]}]},
+  '名册':{login:true,posts:[{author:'守夜人',date:'2024-08-05',title:'过往入道者名册（备份）',
+    body:'<p>近两年入道记录：</p><p style="color:#6a4a30;">陈志远（2023.03）·刘晓芳（2023.06）·王建国（2023.09）·张丽华（2023.12）</p><p style="color:#4a3020;font-size:11px;">以上均已完成入道。无需再联系。</p>',replies:[]}]},
+  '白溪村':{login:false,posts:[{author:'渡生客',date:'2024-07-20',title:'望日仪式地点',
+    body:'<p>本次望日仪式——<span style="color:#c08050;">青山县，雾隐岭，白溪村老宅</span>。请入道者望日前一天到达。不进食。穿素色。不带金属物品。</p><p style="color:#8b5a3a;">仪式一旦开始，任何人不得中途离开。</p>',replies:[]}]},
+  '长明师':{login:true,posts:[{author:'守夜人',date:'2024-06-30',title:'长明师',
+    body:'<p>长明师不是一个人——是一个称号。每代只有一人。现任长明师接任十七年，亲自接引了<span style="color:#8b5a3a;">四十七位入道者</span>。他说过：<span style="color:#c08050;">"灯不灭，路不断。"</span></p>',replies:[]}]},
 };
 
-const ADMIN_PW = '寂灭归元永生长明';
+const profs={
+  '守夜人':{posts:47,joined:'2022-03',bio:'修行三十载。辟谷、守庚申、通灵，皆有所得。',secret:null},
+  '渡生客':{posts:32,joined:'2022-08',bio:'守庚申者。',secret:null},
+  '归元子':{posts:28,joined:'2023-01',bio:'道法自然。',secret:'<p style="color:#8b4513;">此人个人简介中有一行小字："真言藏于四帖，第一帖取首字，依次类推。"</p>'},
+  '温水青':{posts:15,joined:'2024-08',bio:'养生者。寻路中。',secret:'<p style="color:#8b4513;">私密记录："如果我不再登录——去春城小记搜长明引。去吧。"</p>'},
+};
 
 function render(){
-  const c=document.getElementById('postsContainer');
-  c.innerHTML=posts.map(p=>`<div class="bone-post"><div class="ph"><span class="pa">${p.author}</span><span class="pt">${p.date}</span></div><div class="ptitle">${p.title}</div><div class="pbody">${p.body}</div></div>`).join('');
-  document.getElementById('adminEntry').style.display='block';
-  addClue('bone_visited');saveGame();
+  document.getElementById('posts').innerHTML=posts.map(p=>renderP(p)).join('');
 }
 
-function quickSearch(q){document.getElementById('searchInput').value=q;doSearch();}
+function renderP(p,showReplies=true){
+  let h=`<div class="post"><div class="ph"><span class="pa" onclick="showProf('${p.author}')">${p.author}</span><span class="pt">${p.date}</span></div><div class="pti">${p.title}</div><div class="pbd">${p.body}</div>`;
+  if(showReplies&&p.replies&&p.replies.length>0){
+    h+=`<div class="replies">${p.replies.map(r=>`<div class="reply"><span class="ra" onclick="showProf('${r.author}')">${r.author}</span> <span class="rt">${r.date}</span><div class="rb">${r.body}</div></div>`).join('')}</div>`;
+  }
+  h+=`</div>`;return h;
+}
 
 function doSearch(){
-  const q=document.getElementById('searchInput').value.trim();
-  if(!q)return;
+  const q=document.getElementById('si').value.trim();if(!q)return;
   AudioFX.keyPress();
-
-  let results=[];
-  for(const [kw,items] of Object.entries(hiddenBone)){
-    if(q.includes(kw)||kw.includes(q)){results=results.concat(items.map(i=>({...i,keyword:kw})));}
-  }
-
-  if(results.length>0){
-    // Show results in a special section
-    let d=document.getElementById('postsContainer');
-    d.innerHTML=`<h3 style="color:#c08050;margin-bottom:16px;">搜索结果：<span style="color:#b0a090;">${q}</span></h3>`+
-      results.map(p=>`<div class="bone-post hidden-result"><div class="ph"><span class="pa">${p.author}</span><span class="pt">${p.date}</span></div><div class="ptitle">${p.title}</div><div class="pbody">${p.body}</div></div>`).join('');
-    results.forEach(r=>addClue('bonesearch_'+r.keyword));
-    saveGame();
-    if(results.length>=3){setTimeout(()=>AudioFX.hum(),500);}
-  }else{
-    render();
-  }
+  const d=document.getElementById('searchR');d.style.display='block';
+  document.getElementById('posts').style.display='none';
+  const e=hiddenBone[q];
+  if(!e){d.innerHTML=`<div class="no-result">未找到 "<b>${q}</b>"。<br><span style="font-size:12px;">需要精确关键词。</span></div>`;return;}
+  if(e.login&&!loggedIn){d.innerHTML=`<div class="login-needed">🔒 登录后可见</div>`;return;}
+  e.posts.forEach(p=>addClue('bsearch_'+q));saveGame();
+  d.innerHTML=`<h3 style="color:#c08050;margin-bottom:16px;">${e.posts.length} 条结果</h3>`+e.posts.map(p=>renderP(p,true)).join('');
+  if(e.posts.length>=2)setTimeout(()=>AudioFX.hum(),500);
 }
 
 function enterAdmin(){
-  const pw=document.getElementById('adminPw').value.trim();
-  const err=document.getElementById('adminErr');
-  if(pw===ADMIN_PW){
-    err.style.display='none';AudioFX.unlock();
-    document.getElementById('deathEntry').classList.add('show');
+  if(document.getElementById('ap').value.trim()===ADMIN){
+    AudioFX.unlock();document.getElementById('de').classList.add('show');document.getElementById('ae').style.display='none';
     if(!GameState.forumDeathUnlocked){GameState.forumDeathUnlocked=true;addClue('death_unlocked');saveGame();}
     setTimeout(()=>AudioFX.ambientDrone(3),500);
-  }else{err.style.display='block';AudioFX.error();setTimeout(()=>err.style.display='none',2000);}
+  }else{document.getElementById('ae').style.display='block';AudioFX.error();setTimeout(()=>document.getElementById('ae').style.display='none',2000);}
 }
 
-document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
-document.getElementById('adminPw').addEventListener('keydown',e=>{if(e.key==='Enter')enterAdmin();});
+function doLogin(){
+  if(document.getElementById('lu').value.trim()===LU&&document.getElementById('lp').value.trim()===LP){
+    loggedIn=true;updateLogin();AudioFX.unlock();addClue('bone_login');saveGame();
+  }else{AudioFX.error();}
+}
+function doLogout(){loggedIn=false;updateLogin();}
+function updateLogin(){
+  document.getElementById('loBar').style.display=loggedIn?'none':'inline';
+  document.getElementById('liBar').style.display=loggedIn?'inline':'none';
+  document.getElementById('loginF').style.display=loggedIn?'none':'inline';
+  document.getElementById('loBtn').style.display=loggedIn?'inline-block':'none';
+}
 
-render();
+function showProf(a){
+  const p=profs[a];if(!p)return;
+  document.getElementById('pc').innerHTML=`<h3>👤 ${a}</h3><div class="ps">发帖 ${p.posts}·注册 ${p.joined}</div><div class="pi"><p>${p.bio}</p><div class="sec${p.secret?' show':''}">${p.secret||''}</div></div><span class="cp" onclick="closeProf()">[关闭]</span>`;
+  document.getElementById('po').classList.add('show');
+}
+function closeProf(){document.getElementById('po').classList.remove('show');}
+
+document.getElementById('si').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+document.getElementById('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('ap').addEventListener('keydown',e=>{if(e.key==='Enter')enterAdmin();});
+
+updateLogin();render();
 </script>
 </body>
 </html>
