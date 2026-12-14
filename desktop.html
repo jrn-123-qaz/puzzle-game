@@ -6,44 +6,61 @@
 <title>桌面 · 春城往事</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-  body { background: #0d1117; overflow: hidden; height: 100vh; user-select: none; font-family: var(--font-sans); }
-  .desktop { height: calc(100vh - 46px); position: relative; }
-  .desktop-icons { position: absolute; top: 20px; left: 20px; display: flex; flex-direction: column; gap: 8px; }
-  .desktop-icon { 
-    display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;
-    padding: 10px 14px; border-radius: 8px; transition: 0.15s; border: 1px solid transparent; width: 90px;
+  body { 
+    background: #008080; 
+    overflow: hidden; height: 100vh; user-select: none; font-family: 'SimSun','Microsoft YaHei',sans-serif;
+    background-image: linear-gradient(135deg, #008080 0%, #006060 50%, #004040 100%);
   }
-  .desktop-icon:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
-  .desktop-icon .icon-img { font-size: 36px; line-height: 1; }
-  .desktop-icon .icon-label { font-size: 11px; color: #d4d4d4; text-align: center; }
-  .desktop-icon.locked { opacity: 0.5; }
-  .desktop-icon.locked .icon-label { color: #666; }
-  .desktop-icon.new { animation: pulseIcon 2s ease-in-out infinite; }
-  @keyframes pulseIcon { 0%,100% { border-color: transparent; } 50% { border-color: rgba(196,149,106,0.4); } }
+  .desktop { height: calc(100vh - 38px); position: relative; }
+  .desktop-icons { position: absolute; top: 16px; left: 16px; display: flex; flex-direction: column; gap: 2px; }
+  .desktop-icon { 
+    display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+    padding: 6px 12px; border: 1px solid transparent; width: 76px; text-align: center;
+    font-family: 'SimSun','Microsoft YaHei',sans-serif; font-size: 11px;
+  }
+  .desktop-icon:hover { background: rgba(0,0,128,0.2); border: 1px dotted rgba(255,255,255,0.5); }
+  .desktop-icon .icon-img { 
+    width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .desktop-icon .icon-label { color: #fff; font-size: 11px; text-shadow: 1px 1px 0 rgba(0,0,0,0.6); }
+  .desktop-icon.locked { opacity: 0.6; }
+  .desktop-icon.locked .icon-label { color: #c0c0c0; }
+  .desktop-icon.new { }
   
   .taskbar {
-    position: fixed; bottom: 0; left: 0; right: 0; height: 46px;
-    background: rgba(18,22,30,0.95); backdrop-filter: blur(12px);
-    border-top: 1px solid #333; display: flex; align-items: center; padding: 0 10px; z-index: 1000;
+    position: fixed; bottom: 0; left: 0; right: 0; height: 38px;
+    background: #c0c0c0; border-top: 2px solid #fff; padding: 0 4px; z-index: 1000;
+    display: flex; align-items: center; box-shadow: inset 0 1px 0 #dfdfdf;
   }
-  .taskbar .start-btn { background: none; border: none; color: #d4d4d4; font-size: 18px; cursor: pointer; padding: 6px 12px; border-radius: 6px; }
-  .taskbar .start-btn:hover { background: rgba(255,255,255,0.08); }
-  .taskbar .clock { font-size: 12px; color: #999; margin-left: auto; }
-  .taskbar .clue-counter { font-size: 11px; color: var(--accent); margin-right: 16px; opacity: 0.7; }
+  .taskbar .start-btn {
+    background: #c0c0c0; border: 2px outset #fff; color: #000; font-size: 13px;
+    cursor: pointer; padding: 4px 12px; font-family: 'SimSun','Microsoft YaHei',sans-serif;
+    font-weight: bold; letter-spacing: 1px; display: flex; align-items: center; gap: 6px;
+  }
+  .taskbar .start-btn:active { border-style: inset; }
+  .taskbar .start-btn .win-icon { 
+    display: inline-block; width: 18px; height: 18px;
+    background: linear-gradient(135deg, #ff0000 25%, #00ff00 25%, #00ff00 50%, #0000ff 50%, #0000ff 75%, #ffff00 75%);
+  }
+  .taskbar .clock { font-size: 12px; color: #000; margin-left: auto; padding: 4px 10px; border: 1px inset #fff; background: #c0c0c0; }
+  .taskbar .clue-counter { font-size: 11px; color: #000; margin-right: 8px; }
   
   .start-menu {
-    position: fixed; bottom: 52px; left: 8px; width: 220px; background: #1e2330;
-    border: 1px solid #333; border-radius: 8px 8px 0 0; box-shadow: 0 8px 30px rgba(0,0,0,0.6);
-    z-index: 1100; display: none; overflow: hidden;
+    position: fixed; bottom: 42px; left: 4px; width: 190px;
+    background: #c0c0c0; border: 2px outset #fff; box-shadow: 2px 2px 0 #000;
+    z-index: 1100; display: none; padding: 2px;
   }
   .start-menu.show { display: block; }
   .start-menu .item {
-    padding: 12px 16px; font-size: 13px; color: #d4d4d4; cursor: pointer; display: flex; align-items: center; gap: 10px;
-    transition: 0.1s; border-bottom: 1px solid rgba(255,255,255,0.04);
+    padding: 8px 14px; font-size: 12px; color: #000; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    font-family: 'SimSun','Microsoft YaHei',sans-serif;
   }
-  .start-menu .item:hover { background: rgba(255,255,255,0.06); }
-  .start-menu .item.danger { color: #8b3a3a; }
-  .start-menu .item.dim { color: #666; font-size: 11px; }
+  .start-menu .item:hover { background: #000080; color: #fff; }
+  .start-menu .item.danger:hover { background: #800000; color: #fff; }
+  .start-menu .item.dim { color: #808080; font-size: 11px; cursor: default; }
+  .start-menu .item.dim:hover { background: transparent; color: #808080; }
+  .start-menu .sep { height: 2px; background: #808080; margin: 4px 8px; }
 </style>
 </head>
 <body>
@@ -95,7 +112,7 @@
 </div>
 
 <div class="taskbar">
-  <button class="start-btn" onclick="toggleStartMenu()" title="开始">⊞</button>
+  <button class="start-btn" onclick="toggleStartMenu()" title="开始"><span class="win-icon"></span> 开始</button>
   <span class="clue-counter" id="clueCounter"></span>
   <span class="clock" id="clockDisplay">2024年10月15日 23:47</span>
 </div>
