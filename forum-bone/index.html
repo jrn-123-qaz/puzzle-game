@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>生之型 · 论坛</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body.bone-theme { background: #161412; }
+  .bone-header {
+    background: linear-gradient(180deg, #1a1410 0%, #161412 100%);
+    padding: 20px 40px; border-bottom: 2px solid #3a2a1a; text-align: center;
+  }
+  .bone-header h1 { font-size: 20px; color: #a08060; letter-spacing: 8px; font-weight: 700; margin: 0; }
+  .bone-header .subtitle { font-size: 11px; color: #5a4a3a; margin-top: 4px; font-style: italic; }
+  .bone-post {
+    background: #1a1814; border: 1px solid #2a2218; border-radius: 6px;
+    padding: 16px 20px; margin-bottom: 12px; transition: 0.2s;
+  }
+  .bone-post:hover { border-color: #4a3a2a; }
+  .bone-post .post-header { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid #2a2218; margin-bottom: 10px; }
+  .bone-post .post-author { font-size: 13px; color: #a08060; font-weight: 500; }
+  .bone-post .post-time { font-size: 11px; color: #4a3a2a; }
+  .bone-post .post-content { font-size: 14px; line-height: 1.9; color: #b0a090; }
+  .bone-post .post-content p { margin-bottom: 8px; }
+
+  /* 管理员入口弹窗 */
+  .admin-entry {
+    background: #1a1410; border: 1px solid #3a2a1a; border-radius: 8px;
+    padding: 20px; margin-top: 16px; text-align: center;
+  }
+  .admin-entry input {
+    background: #0a0806; border: 1px solid #3a2a1a; padding: 10px 16px;
+    border-radius: 6px; color: #a08060; font-size: 15px; font-family: var(--font-sans);
+    outline: none; width: 280px; text-align: center; letter-spacing: 4px;
+  }
+  .admin-entry input:focus { border-color: #a08060; }
+  .admin-entry button {
+    background: #3a2a1a; border: none; color: #a08060; padding: 10px 24px;
+    border-radius: 6px; cursor: pointer; font-family: var(--font-sans); font-size: 13px;
+    margin-left: 8px; letter-spacing: 2px;
+  }
+  .admin-entry button:hover { background: #4a3a2a; }
+  
+  .bone-search { display: flex; gap: 8px; margin-bottom: 20px; }
+  .bone-search input {
+    flex: 1; background: #0a0806; border: 1px solid #2a2218; padding: 10px 16px;
+    border-radius: 6px; color: #b0a090; font-family: var(--font-sans); font-size: 14px; outline: none;
+  }
+  .bone-search input:focus { border-color: #a08060; }
+  .bone-search button {
+    background: #3a2a1a; border: none; color: #a08060; padding: 10px 20px;
+    border-radius: 6px; cursor: pointer; font-family: var(--font-sans); font-size: 13px;
+  }
+  .bone-search button:hover { background: #4a3a2a; }
+</style>
+</head>
+<body class="bone-theme">
+
+<div class="browser-frame">
+  <div class="browser-toolbar">
+    <button class="nav-btn" onclick="window.location.href='../desktop.html'">←</button>
+    <button class="nav-btn" onclick="window.location.reload()">↻</button>
+    <div class="url-bar">https://chunchengxiaoji.cn/shengzhixing</div>
+  </div>
+
+  <div class="bone-header">
+    <h1>生 之 型</h1>
+    <div class="subtitle">—— 生生不息，乃为长生 ——</div>
+  </div>
+
+  <div class="browser-content">
+    <p style="color:#5a4a3a;font-size:12px;margin-bottom:24px;">🔒 此为隐藏板块 · 当前在线：47 人 · 总帖数：89</p>
+
+    <div class="bone-search">
+      <input type="text" id="searchInput" placeholder="搜索修行相关内容..." autocomplete="off">
+      <button onclick="doSearch()">搜索</button>
+    </div>
+
+    <!-- 帖子列表 -->
+    <div id="postsContainer"></div>
+
+    <!-- 管理员入口 -->
+    <div class="admin-entry" id="adminEntry" style="display:none;">
+      <p style="color:#a08060;font-size:13px;margin-bottom:10px;">🔑 管理入口 — 请输入八字真言</p>
+      <div style="display:flex;justify-content:center;align-items:center;gap:8px;">
+        <input type="text" id="adminPassword" placeholder="八字真言" autocomplete="off">
+        <button onclick="enterAdmin()">进入</button>
+      </div>
+      <p class="error-msg" id="adminError" style="margin-top:8px;">真言错误</p>
+    </div>
+
+    <!-- 死之寂入口 -->
+    <div id="deathEntry" style="display:none;text-align:center;margin-top:24px;padding:20px;background:#0a0808;border:1px solid #1a1010;border-radius:8px;">
+      <p style="color:#666;font-size:14px;">「生者往矣，死者来归。」</p>
+      <p style="margin-top:12px;">
+        <a href="../forum-death/" style="color:#555;font-size:15px;letter-spacing:4px;text-decoration:none;">→ 进入「死之寂」</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="../js/state.js"></script>
+<script src="../js/audio.js"></script>
+<script>
+  loadGame();
+
+  const posts = [
+    { id:'b1', author:'知命山人', date:'2024-09-20', title:'辟谷七日实录——灵性的觉醒',
+      content:`<p>诸位同修安好。此次辟谷已满七日，特来记录体会。</p><p>前三日最难熬。腹中空虚、头晕目眩。但到第四日，忽然有一种奇异的感觉——仿佛身体不再属于自己。仿佛意识可以<span class="highlight">脱离这具皮囊</span>，飘浮在半空中俯瞰自己。</p><p>这就是古书上说的"元神出窍"吗？我不确定。</p><p>第七日，我在镜中看到了一个不是自己的倒影。但我没有害怕。我知道那是<span class="weird">另一个我</span>。是正在苏醒的我。</p><p>天尊说，我已经过了第一关。接下来——就可以进入更深层次了。</p>` },
+    { id:'b2', author:'常乐居士', date:'2024-09-15', title:'守庚申一年——我听到了什么',
+      content:`<p>庚申夜守夜，至今已整整一年。</p><p>最初只是困倦。三个月后，开始在夜里听到一些声音。很轻，像是很远的地方有人在念经。</p><p>六个月后，我在黑暗中第一次看到了那个东西。它就站在房间的角落里，不靠近，也不离开，只是一直在看着。</p><p>一年后的今天，它终于开口了。它说的第一句话是：</p><p style="color:#a08060;text-align:center;margin:12px 0;">"你已经准备好了。来吧。"</p><p>我会去的。但不是现在。</p>` },
+    { id:'b3', author:'明心见性', date:'2024-09-08', title:'（进阶必读）关于"第二阶段"',
+      content:`<p>各位同修。此帖只给那些已经完成了至少一次辟谷、一次守庚申的人看。</p><p>我们所说的修行，最终目的只有一个——<span class="highlight">脱离肉身，精神永存</span>。</p><p>第一阶段是预备。辟谷、守庚申、诵经、入会。</p><p>第二阶段是真正的转化。在这个阶段，你需要被"记录在案"。你需要一个名字，一个日期。</p><p>进入第二阶段的人，我们称之为——<span class="weird">"受洗者"</span>。</p><p>不需要担心。这不是结束。这是开始。</p><p>如果你已经准备好了，去联系知命山人。他会告诉你下一步该去哪里。</p><p style="color:#5a4a3a;font-size:12px;margin-top:12px;">管理入口的密码就藏在我们的经文之中。仔细读。八个字。反复出现的那八个字。</p>` },
+    { id:'b4', author:'清水芙蓉', date:'2024-09-01', title:'我的入会日记（持续更新）',
+      content:`<p>今天是加入生之型的第三十天。写下来记录一下。</p><p>刚来的时候很害怕。这里讨论的事情太奇怪了。但慢慢地，见过了天尊，参加了几次仪式之后，我开始理解了。</p><p>这世上有些人，生来就注定要走这条路。我们不是病了，我们只是比普通人更敏感。我们能感觉到那些别人感觉不到的东西。</p><p>天尊说我是"百年一遇的灵媒体质"。我不知道这是不是真的。但每次仪式的时候，我确实能看到别人看不到的画面。有时是一些脸。有时是一道光。</p><p>我不知道这条路通向哪里。但我已经无法回头了。</p><p>新来的同修们——不要怕。习惯了就好。真的。</p>` },
+    { id:'b5', author:'知命山人', date:'2024-08-25', title:'（公告）下一批受洗者名单公示',
+      content:`<p>经天尊审核，以下同修已通过第一阶段修行，获准进入第二阶段：</p><p style="color:#a08060;text-align:center;margin:12px 0;">
+        陈菲<br>张豪<br>宋青云<br><span style="color:#8b5a3a;">李玄福</span><br>清水芙蓉
+      </p><p>受洗仪式定于十月十五，望日。地点另行通知。</p><p>请以上同修做好准备。这将是你生命中最重要的一天。</p><p style="color:#5a4a3a;font-size:12px;">愿天尊保佑你们。普世广愿，惠慈长生。</p>` },
+  ];
+
+  const ADMIN_PASSWORD = '普世广愿惠慈长生';
+
+  function render() {
+    const container = document.getElementById('postsContainer');
+    container.innerHTML = posts.map(p => 
+      `<div class="bone-post">
+        <div class="post-header">
+          <span class="post-author">${p.author}</span>
+          <span class="post-time">${p.date}</span>
+        </div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:8px;color:#b0a090;">${p.title}</div>
+        <div class="post-content">${p.content}</div>
+      </div>`
+    ).join('');
+
+    // 显示管理入口
+    document.getElementById('adminEntry').style.display = 'block';
+    
+    addClue('bone_visited');
+    saveGame();
+  }
+
+  function doSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (!q) return;
+    AudioFX.keyPress();
+    // 暂无特殊搜索
+    alert('没有找到相关结果。');
+  }
+
+  function enterAdmin() {
+    const pw = document.getElementById('adminPassword').value.trim();
+    const err = document.getElementById('adminError');
+    
+    if (pw === ADMIN_PASSWORD) {
+      err.style.display = 'none';
+      AudioFX.unlock();
+      document.getElementById('deathEntry').style.display = 'block';
+      if (!GameState.forumDeathUnlocked) {
+        GameState.forumDeathUnlocked = true;
+        addClue('death_unlocked');
+        saveGame();
+      }
+      // 恐怖音效
+      setTimeout(() => AudioFX.ambientDrone(3), 500);
+    } else {
+      err.style.display = 'block';
+      AudioFX.error();
+      setTimeout(() => err.style.display = 'none', 2000);
+    }
+  }
+
+  document.getElementById('adminPassword').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') enterAdmin();
+  });
+
+  document.getElementById('searchInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  render();
+</script>
+
+</body>
+</html>
