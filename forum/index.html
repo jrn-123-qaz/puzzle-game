@@ -1,102 +1,86 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>春城小记 · 论坛</title>
 <link rel="stylesheet" href="../css/style.css">
 <style>
-  /* ===== 春城小记：明亮社区风 ===== */
-  body.cc-forum { 
-    background: #f5f0e8; color: #3a3028; font-family: var(--font-serif);
-    background-image: 
-      linear-gradient(180deg, #faf7f0 0%, #f0ebe0 40%, #e8e0d0 100%);
-  }
-  .cc-header {
-    background: linear-gradient(180deg, #4a7c59 0%, #3d6b4a 100%);
-    padding: 28px 40px; text-align: center; color: #fff;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
-    position: relative; overflow: hidden;
-  }
-  .cc-header::before {
-    content: ''; position: absolute; inset: 0;
-    background: 
-      radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 50%),
-      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
-  }
-  .cc-header h1 { font-size: 24px; letter-spacing: 6px; font-weight: 700; margin: 0; position: relative; color: #fff; }
-  .cc-header .sub { font-size: 12px; opacity: 0.7; margin-top: 4px; position: relative; letter-spacing: 2px; }
-  .cc-nav {
-    display: flex; gap: 0; padding: 0 40px; background: #fff;
-    border-bottom: 2px solid #e8e0d0; font-size: 13px; font-family: var(--font-sans);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-  }
-  .cc-nav span { 
-    color: #8a7a6a; cursor: pointer; padding: 12px 20px; border-bottom: 2px solid transparent;
-    margin-bottom: -2px; transition: 0.15s; 
-  }
-  .cc-nav span:hover { color: #4a7c59; }
-  .cc-nav span.active { color: #4a7c59; border-bottom-color: #4a7c59; font-weight: 600; }
-  .cc-online { 
-    font-size: 11px; color: #a09080; padding: 10px 40px; background: #faf8f4;
-    border-bottom: 1px solid #e8e0d0; font-family: var(--font-sans);
-  }
-  .cc-category {
-    background: #fff; border: 1px solid #e0d8cc; border-radius: 8px;
-    padding: 14px 20px; margin-bottom: 10px; cursor: pointer; transition: 0.2s;
-    display: flex; justify-content: space-between; align-items: center;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-  }
-  .cc-category:hover { border-color: #4a7c59; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transform: translateY(-1px); }
-  .cc-category.special { border-left: 3px solid #4a7c59; }
-  .cc-category .cat-name { font-size: 14px; color: #3a3028; font-weight: 600; }
-  .cc-category .cat-desc { font-size: 11px; color: #a09080; margin-top: 2px; }
-  .cc-category .cat-count { font-size: 11px; color: #b0a090; }
+  body { background: #f5f0e8; color: #3a3028; font-family: var(--font-serif); }
+  .browser-frame { background: #faf8f4; border-color:#e0d8cc; }
+  .browser-toolbar { background:#f0ebe0; border-bottom-color:#e0d8cc; }
+  .url-bar { background:#fff!important; border-color:#e0d8cc!important; color:#8a7a6a!important; }
+  .browser-content { padding:20px 40px; }
 
-  .cc-post {
-    background: #fff; border: 1px solid #e8e0d0; border-radius: 8px;
-    padding: 18px 22px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.03);
-  }
-  .cc-post .ph { display: flex; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid #f0ebe0; margin-bottom: 12px; }
-  .cc-post .ph .pa { font-size: 13px; color: #4a7c59; font-weight: 600; }
-  .cc-post .ph .pt { font-size: 11px; color: #b0a090; }
-  .cc-post .ptitle { font-size: 15px; font-weight: 600; color: #3a3028; margin-bottom: 8px; }
-  .cc-post .pbody { font-size: 14px; line-height: 1.9; color: #5a4a3a; }
-  .cc-post .pbody p { margin-bottom: 8px; }
+  .cc-header { background:linear-gradient(180deg,#4a7c59 0%,#3d6b4a 100%); padding:22px 40px; text-align:center; color:#fff; position:relative; }
+  .cc-header h1 { font-size:24px; letter-spacing:6px; font-weight:700; margin:0; color:#fff; }
+  .cc-header .sub { font-size:12px; opacity:0.7; margin-top:4px; letter-spacing:2px; }
 
-  .cc-post.hidden-result {
-    border-left: 3px solid #8b4513; background: #fdf8f2;
-    animation: fadeUp 0.3s ease; cursor: pointer;
-  }
-  .cc-post.hidden-result:hover { border-left-color: #4a7c59; background: #faf4e8; }
-  @keyframes fadeUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+  /* 登录栏 */
+  .login-bar { display:flex; align-items:center; gap:10px; padding:8px 40px; background:#fff; border-bottom:1px solid #e8e0d0; font-size:12px; font-family:var(--font-sans); }
+  .login-bar .logged-out { color:#a09080; }
+  .login-bar .logged-in { color:#4a7c59; font-weight:600; display:none; }
+  .login-bar input { padding:5px 10px; border:1px solid #e0d8cc; border-radius:4px; font-size:12px; width:100px; outline:none; }
+  .login-bar input:focus { border-color:#4a7c59; }
+  .login-bar button { background:#4a7c59; color:#fff; border:none; padding:5px 14px; border-radius:4px; cursor:pointer; font-size:11px; }
+  .login-bar button:hover { background:#3d6b4a; }
+  .login-bar .logout-btn { background:#a09080; display:none; }
+  .login-bar .logout-btn:hover { background:#8a7a6a; }
+  .login-bar .hint-text { color:#a09080; font-size:10px; margin-left:8px; }
 
-  .cc-search { display: flex; gap: 10px; margin-bottom: 20px; }
-  .cc-search input {
-    flex: 1; background: #fff; border: 2px solid #e0d8cc; padding: 12px 18px;
-    border-radius: 24px; color: #3a3028; font-size: 14px; font-family: var(--font-sans);
-    outline: none; transition: 0.2s;
-  }
-  .cc-search input:focus { border-color: #4a7c59; }
-  .cc-search input::placeholder { color: #c0b8a8; }
-  .cc-search button {
-    background: #4a7c59; color: #fff; border: none; padding: 12px 28px;
-    border-radius: 24px; cursor: pointer; font-size: 14px; font-family: var(--font-sans);
-    font-weight: 600; transition: 0.15s; letter-spacing: 1px;
-  }
-  .cc-search button:hover { background: #3d6b4a; }
+  .cc-nav { display:flex; gap:0; padding:0 40px; background:#fff; border-bottom:2px solid #e8e0d0; font-size:13px; font-family:var(--font-sans); }
+  .cc-nav span { color:#8a7a6a; cursor:pointer; padding:12px 20px; border-bottom:2px solid transparent; margin-bottom:-2px; transition:0.15s; }
+  .cc-nav span:hover { color:#4a7c59; }
+  .cc-nav span.active { color:#4a7c59; border-bottom-color:#4a7c59; font-weight:600; }
 
-  .no-result { text-align: center; color: #b0a090; padding: 40px; font-size: 14px; }
-  .search-tag { display: inline-block; background: #f0ebe0; padding: 2px 10px; border-radius: 10px; font-size: 11px; color: #8a7a6a; margin: 2px; cursor: pointer; font-family: var(--font-sans); }
-  .search-tag:hover { background: #e0d8cc; color: #4a7c59; }
+  .cc-search { display:flex; gap:10px; margin-bottom:16px; }
+  .cc-search input { flex:1; background:#fff; border:2px solid #e0d8cc; padding:12px 18px; border-radius:24px; color:#3a3028; font-size:14px; font-family:var(--font-sans); outline:none; transition:0.2s; }
+  .cc-search input:focus { border-color:#4a7c59; }
+  .cc-search button { background:#4a7c59; color:#fff; border:none; padding:12px 28px; border-radius:24px; cursor:pointer; font-size:14px; font-family:var(--font-sans); font-weight:600; letter-spacing:1px; }
+  .cc-search button:hover { background:#3d6b4a; }
 
-  .browser-frame { background: #faf8f4; }
-  .browser-toolbar { background: #f0ebe0; border-bottom-color: #e0d8cc; }
-  .url-bar { background: #fff !important; border-color: #e0d8cc !important; color: #8a7a6a !important; }
-  .browser-content { padding: 24px 40px; }
+  .cc-cat { background:#fff; border:1px solid #e0d8cc; border-radius:8px; padding:14px 20px; margin-bottom:10px; cursor:pointer; transition:0.2s; display:flex; justify-content:space-between; align-items:center; }
+  .cc-cat:hover { border-color:#4a7c59; transform:translateY(-1px); }
+  .cc-cat .cn { font-size:14px; color:#3a3028; font-weight:600; }
+  .cc-cat .cd { font-size:11px; color:#a09080; margin-top:2px; }
+  .cc-cat .cc { font-size:11px; color:#b0a090; }
+
+  .cc-post { background:#fff; border:1px solid #e8e0d0; border-radius:8px; padding:18px 22px; margin-bottom:12px; }
+  .cc-post .ph { display:flex; justify-content:space-between; padding-bottom:10px; margin-bottom:12px; border-bottom:1px solid #f0ebe0; }
+  .cc-post .ph .pa { font-size:13px; color:#4a7c59; font-weight:600; cursor:pointer; }
+  .cc-post .ph .pa:hover { text-decoration:underline; color:#8b4513; }
+  .cc-post .ph .pt { font-size:11px; color:#b0a090; }
+  .cc-post .ptitle { font-size:15px; font-weight:600; color:#3a3028; margin-bottom:8px; }
+  .cc-post .pbody { font-size:14px; line-height:1.9; color:#5a4a3a; }
+  .cc-post .pbody p { margin-bottom:8px; }
+
+  /* 回复 */
+  .replies { margin-top:14px; padding-top:12px; border-top:1px dashed #e0d8cc; }
+  .reply { padding:8px 0 8px 16px; border-left:2px solid #e8e0d0; margin-bottom:8px; font-size:13px; color:#6a5a4a; transition:0.15s; }
+  .reply:hover { border-left-color:#4a7c59; }
+  .reply .ra { font-size:11px; color:#4a7c59; font-weight:600; cursor:pointer; }
+  .reply .ra:hover { text-decoration:underline; color:#8b4513; }
+  .reply .rt { font-size:10px; color:#b0a090; }
+  .reply .rb { margin-top:4px; line-height:1.7; }
+
+  .no-result { text-align:center; color:#b0a090; padding:40px; font-size:14px; }
+  .login-needed { text-align:center; padding:30px; color:#a09080; font-size:13px; background:#fdf8f2; border:1px dashed #e0d8cc; border-radius:8px; }
+  .search-tag { display:inline-block; background:#f0ebe0; padding:2px 10px; border-radius:10px; font-size:11px; color:#8a7a6a; margin:2px; cursor:pointer; font-family:var(--font-sans); }
+  .search-tag:hover { background:#e0d8cc; color:#4a7c59; }
+
+  /* 用户主页弹窗 */
+  .profile-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:2000; display:none; align-items:center; justify-content:center; }
+  .profile-overlay.show { display:flex; }
+  .profile-card { background:#fff; border-radius:12px; padding:30px; max-width:420px; width:90%; box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+  .profile-card h3 { color:#3a3028; margin-bottom:4px; }
+  .profile-card .pstat { font-size:11px; color:#a09080; margin-bottom:16px; font-family:var(--font-sans); }
+  .profile-card .pinfo { font-size:13px; line-height:1.8; color:#5a4a3a; }
+  .profile-card .pinfo .secret { color:#8b4513; font-style:italic; border-left:2px solid #8b4513; padding-left:12px; margin:8px 0; display:none; }
+  .profile-card .pinfo .secret.show { display:block; }
+  .profile-card .close-prof { margin-top:16px; color:#a09080; cursor:pointer; font-size:12px; float:right; }
+  .profile-card .close-prof:hover { color:#3a3028; }
 </style>
 </head>
-<body class="cc-forum">
+<body>
 
 <div class="browser-frame">
   <div class="browser-toolbar">
@@ -104,34 +88,39 @@
     <button class="nav-btn" onclick="window.location.reload()" style="color:#6a5a4a;">↻</button>
     <div class="url-bar">https://chunchengxiaoji.cn/forum</div>
   </div>
+  <div class="cc-header"><h1>春 城 小 记</h1><div class="sub">—— 一座城市的生活笔记 ——</div></div>
 
-  <div class="cc-header">
-    <h1>春 城 小 记</h1>
-    <div class="sub">—— 一座城市的生活笔记 ——</div>
+  <!-- 登录栏 -->
+  <div class="login-bar">
+    <span class="logged-out" id="loBar">👤 未登录</span>
+    <span class="logged-in" id="liBar">👤 已登录：温水青</span>
+    <span id="loginFields">
+      <input type="text" id="loginUser" placeholder="用户名" size="8">
+      <input type="password" id="loginPw" placeholder="密码" size="10">
+      <button onclick="doLogin()">登录</button>
+      <span class="hint-text" id="loginHint"></span>
+    </span>
+    <button class="logout-btn" id="logoutBtn" onclick="doLogout()">退出</button>
   </div>
 
   <div class="cc-nav">
     <span class="active" onclick="showHome()">论坛首页</span>
     <span onclick="showCat('health')">养生交流</span>
     <span onclick="showCat('life')">日常生活</span>
-    <span onclick="showCat('other')">其他板块</span>
+    <span onclick="showCat('other')">站务</span>
   </div>
-
-  <div class="cc-online">🟢 当前在线：<span id="onlineCount">156</span> 人 · 今日发帖：23 · 总帖数：892</div>
 
   <div class="browser-content">
     <div class="cc-search">
-      <input type="text" id="searchInput" placeholder="搜索你感兴趣的内容..." autocomplete="off">
-      <button onclick="doSearch()">🔍 搜索</button>
+      <input type="text" id="searchInput" placeholder="输入完整关键词搜索..." autocomplete="off">
+      <button onclick="doSearch()">🔍</button>
     </div>
     <div style="margin-bottom:14px;">
-      <span style="font-size:11px;color:#b0a090;">大家都在搜：</span>
       <span class="search-tag" onclick="quickSearch('辟谷')">辟谷</span>
-      <span class="search-tag" onclick="quickSearch('养生')">养生</span>
       <span class="search-tag" onclick="quickSearch('八段锦')">八段锦</span>
+      <span class="search-tag" onclick="quickSearch('守庚申')">守庚申</span>
       <span class="search-tag" onclick="quickSearch('米线')">米线</span>
     </div>
-
     <div id="catList"></div>
     <div id="postList" style="display:none;"></div>
     <div id="searchResults" style="display:none;"></div>
@@ -139,16 +128,21 @@
   </div>
 </div>
 
+<!-- 用户主页 -->
+<div class="profile-overlay" id="profOverlay"><div class="profile-card" id="profCard"></div></div>
+
 <script src="../js/state.js"></script>
 <script src="../js/audio.js"></script>
 <script>
-loadGame();
-GameState.forumChunchengVisited = true;
-addClue('forum_visited');
-saveGame();
+loadGame();GameState.forumChunchengVisited=true;addClue('forum_visited');saveGame();
 
-const cats = [
-  {id:'health',name:'养生交流',desc:'养生、食疗、传统功法',posts:142,special:true},
+// 登录状态
+let isLoggedIn = false;
+const LOGIN_USER = '温水青';
+const LOGIN_PW = 'xuanfubohe';
+
+const cats=[
+  {id:'health',name:'养生交流',desc:'养生、食疗、传统功法',posts:142},
   {id:'life',name:'日常生活',desc:'衣食住行、柴米油盐',posts:89},
   {id:'plant',name:'花草园艺',desc:'养花种菜、阳台小院',posts:56},
   {id:'trade',name:'二手交易',desc:'闲置买卖、以物易物',posts:203},
@@ -156,60 +150,72 @@ const cats = [
   {id:'notice',name:'站务公告',desc:'论坛规则与通知',posts:12},
 ];
 
-const healthPosts = [
+const healthPosts=[
   {id:'h1',author:'守夜人',date:'2024-10-01',title:'古法辟谷——七日不食的体验分享',
-   body:`<p>各位同修好。贫道试过许多法门，辟谷一道，最为玄妙。</p><p>辟谷并非简单不食。真正的辟谷是以天地之气为食，以日月之光为引。初学者需在导师指导下进行。</p><p>辟谷真正的目的——是通过断绝五谷，使肉体逐渐<span style="color:#8b4513;font-weight:600;">脱离对世间的依赖</span>。此为古法，知者甚少。</p><p>若有同修想深入了解，可私信贫道。<span style="color:#a08060;font-style:italic;">但此路一旦踏上，便无回头之路。</span></p>`},
+   body:`<p>辟谷并非简单不食。真正的辟谷是以天地之气为食，以日月之光为引。</p><p>若有同修想深入了解，可私信贫道。<span style="color:#a08060;font-style:italic;">但此路一旦踏上，便无回头之路。</span></p>`,
+   replies:[{author:'温水青',date:'2024-10-02',body:'前辈好。我刚开始尝试辟谷，第三天开始头晕，这正常吗？'},
+            {author:'守夜人',date:'2024-10-02',body:'正常。前三日最难熬。坚持到第四日，你会感受到不一样的东西。若需要指导，私信我。'}]},
   {id:'h2',author:'渡生客',date:'2024-09-25',title:'守庚申之法——夜不眠以通灵',
-   body:`<p>庚申日之夜，不可眠。此为古训。守庚申时，体内三尸神趁人熟睡上天禀报罪过。若能在庚申夜保持清醒，即可阻止三尸神离体——久而久之，三尸神自灭。</p><p>贫道已守庚申三年。初时极难。但坚持下来后果然感应到了一些非同寻常的东西。</p><p>有时半夜三更，会听到有人在窗外轻声唤你的名字。<span style="color:#a08060;">不要应答。那不是人。</span></p>`},
+   body:`<p>庚申日之夜，不可眠。守庚申时体内三尸神趁人熟睡上天禀报罪过。若能在庚申夜保持清醒，即可阻止三尸神离体。</p><p>贫道已守庚申三年。有时半夜三更，会听到有人在窗外轻声唤你的名字。<span style="color:#a08060;">不要应答。那不是人。</span></p>`,
+   replies:[{author:'温水青',date:'2024-09-26',body:'守过一次，到凌晨四点实在撑不住了。听到窗外有声音，吓得开了灯。'},
+            {author:'渡生客',date:'2024-09-26',body:'初守确实困难。但切记——听到声音不要应答，不要开窗。继续守到天亮。'}]},
   {id:'h3',author:'归元子',date:'2024-09-18',title:'（新人必读）如何开始真正的修行',
-   body:`<p>近来论坛多了许多新面孔。欢迎。</p><p>但贫道有一言相劝——修行不是儿戏。不是读几本书、打几天坐就叫修行人。真正的修行需要<span style="color:#8b4513;font-weight:600;">引路人</span>。需要实修。需要经历一些常人无法理解的事。</p><p>如果你只是好奇，请止步于此。如果你准备好了——在论坛里寻找那些发帖量很少但回复很深的账号。他们会看到你。</p><p><span style="color:transparent;background:#f0ebe0;user-select:none;">长明引</span> ← 若你看到这一行，用这个词搜索。</p>`},
+   body:`<p>修行不是儿戏。不是读几本书、打几天坐就叫修行人。真正的修行需要引路人。</p><p>如果你只是好奇，请止步于此。如果你准备好了——在论坛里寻找那些发帖量很少但回复很深的账号。</p><p><span style="color:transparent;background:#f0ebe0;user-select:none;">长明引</span> ← 若你看到这一行。</p>`,
+   replies:[{author:'温水青',date:'2024-09-19',body:'请问前辈，什么是"长明"？我在论坛上看到过这个词，但不明白。'},
+            {author:'归元子',date:'2024-09-19',body:'长明——不是一盏灯。是一个人。一个走完了整条路的人。具体的等你入了门自然会知道。'}]},
 ];
 
-const lifePosts = [
-  {id:'l1',author:'花好月圆',date:'2024-10-05',title:'春城哪里买菜便宜？',body:`<p>如题。刚搬来，不知道哪里买菜划算。求推荐。</p>`},
-  {id:'l2',author:'大江东去',date:'2024-09-30',title:'春城哪家米线好吃？',body:`<p>老字号的那家不错，在人民路上。推荐过桥米线。另外南门那家卤鸡米线也好吃。</p>`},
-  {id:'l3',author:'老张头',date:'2024-09-20',title:'青山县那边听说风景不错',body:`<p>有老哥去过青山县吗？听说雾隐岭那边有个白溪村，风景很好，想去拍拍照。有没有去过的说说路况？</p>`},
+const lifePosts=[
+  {id:'l1',author:'花好月圆',date:'2024-10-05',title:'春城哪里买菜便宜？',body:`<p>如题。刚搬来，求推荐。</p>`,replies:[]},
+  {id:'l2',author:'大江东去',date:'2024-09-30',title:'哪家米线好吃？',body:`<p>老字号的那家不错，人民路上。南门卤鸡米线也好吃。</p>`,replies:[]},
 ];
 
-const otherPosts = [
-  {id:'o1',author:'管理员',date:'2024-01-01',title:'论坛规则（必读）',
-   body:`<p>欢迎来到春城小记。本论坛为地方生活交流平台，请遵守：</p><p>1. 文明发言，禁止人身攻击<br>2. 禁止发布违法信息<br>3. 广告发至指定板块<br>4. 有问题可私信管理员</p>`},
+const otherPosts=[
+  {id:'o1',author:'管理员',date:'2024-01-01',title:'论坛规则',
+   body:`<p>欢迎来到春城小记。请文明发言。有任何问题可私信管理员。</p>`,replies:[]},
 ];
 
-// ============ 隐藏搜索结果（通过搜索关键词触发） ============
-const hiddenResults = {
-  '陈菲': [{author:'寻人启事',date:'2024-08-20',title:'有没有人认识陈菲',
-    body:`<p>她是我朋友的朋友。两个月前突然联系不上了。手机停机。她家里人报了警但没有进展。我听说她之前常在这个论坛的养生板块发帖。<span style="color:#8b4513;">如果有人知道什么，请联系我。</span></p>`}],
-  '失踪': [
-    {author:'寻人启事',date:'2024-08-20',title:'有没有人认识陈菲',
-     body:`<p>她是我朋友的朋友。两个月前突然联系不上了。听说她常在这个论坛的养生板块发帖。<span style="color:#8b4513;">如果有人知道什么，请联系我。</span></p>`},
-    {author:'关心则乱',date:'2024-07-10',title:'最近春城失踪的人是不是有点多',
-     body:`<p>我是做社区工作的，最近半年注意到一个现象——光是春城这一片，年轻人无故失踪的案子就有<span style="color:#8b4513;">四五起</span>了。警方说是正常的人口流动，但我觉得不太对劲。这些失踪的人有几个共同点：都关注养生、都经常上网、都是二十出头的年轻人。</p><p>有没有人注意到同样的事？</p><p style="color:#a09080;font-size:11px;">（此帖被管理员下沉，但仍可通过搜索找到）</p>`}
-  ],
-  '李玄福': [{author:'温水青',date:'2024-09-07',title:'新人报到，请教养生入门',
-    body:`<p>大家好，我是新人。最近在研究养生，有很多不懂的地方，希望能向各位前辈请教。目前主要在看一些道家典籍，也试了八段锦和辟谷的基础方法。</p><p>如果有人愿意带我入门，非常感谢。</p>`}],
-  '仪式': [{author:'守夜人',date:'2024-09-05',title:'（仅限私信讨论）关于下一次集会',
-    body:`<p>此帖不公开讨论。请相关同修查看私信。</p><p style="color:#a09080;">帖子内容仅对特定用户可见。你看到这条说明你不在受邀名单中。</p>`}],
-  '长明': [
-    {author:'归元子',date:'2024-08-30',title:'什么是"长明"',
-     body:`<p>有人私信问我什么是"长明"。</p><p>长明——不是一盏灯。是一个人。<span style="color:#8b4513;">一个走完了整条路的人。</span></p><p>你们在养生板块讨论的那些东西——辟谷、守庚申、通灵——都只是准备。真正的修行在别处。长明师知道路在哪里。</p><p style="color:#a09080;">此帖将在24小时后自动删除。</p>`},
-    {author:'闲云野鹤',date:'2024-08-15',title:'青山县白溪村——那个点着长明灯的地方',
-     body:`<p>前阵子骑车路过青山县，误打误撞进了雾隐岭脚下的白溪村。村子基本荒了，但村尽头有座老宅——宅子里白天也点着一盏灯。当地人说是"<span style="color:#8b4513;">给不回来的那些人照路的</span>"。</p><p>我回来以后连续做了三天噩梦。梦里有人一直在我耳边念八个字，但我听不清是什么。</p><p>不建议一个人去。尤其不要在望日前后去。</p>`}
-  ],
-  '白溪村': [{author:'闲云野鹤',date:'2024-08-15',title:'青山县白溪村——那个点着长明灯的地方',
-    body:`<p>前阵子路过青山县，进了雾隐岭脚下的白溪村。村子基本荒了，村尽头有座老宅——宅子里白天也点着一盏灯。</p><p>当地人说是"<span style="color:#8b4513;">给不回来的那些人照路的</span>"。</p><p>不建议一个人去。</p>`}],
-  '守夜人': [{author:'守夜人',date:'2024-10-01',title:'古法辟谷',
-    body:`<p>该用户的大部分帖子设置了访问限制。你只能看到这个账号的公开内容。</p><p>发帖数：47 · 注册时间：2022年 · 最后活跃：2024年10月10日</p>`}],
+// 隐藏搜索结果（需精确关键词 + 部分需登录）
+const hiddenDB = {
+  '陈菲': {login:false, posts:[{author:'寻人启事',date:'2024-08-20',title:'有没有人认识陈菲',
+    body:'<p>她是我朋友的朋友。两个月前突然联系不上了。她家里人报了警但没有进展。听说她常在这个论坛的养生板块发帖。<span style="color:#8b4513;">如果有人知道什么，请联系我。</span></p>',replies:[]}]},
+  '失踪': {login:true, posts:[{author:'关心则乱',date:'2024-07-10',title:'最近春城失踪的人是不是有点多',
+    body:'<p>我是做社区工作的。最近半年光是春城这一片，年轻人无故失踪的案子就有<span style="color:#8b4513;">四五起</span>。警方说是正常人口流动，但我不太信。这些失踪的人有个共同点：都关注养生，都是二十出头的年轻人。</p><p>有人注意到同样的事吗？</p><p style="color:#a09080;font-size:11px;">（此帖被管理员下沉，登录后可见）</p>',replies:[]}]},
+  '长明': {login:false, posts:[{author:'归元子',date:'2024-08-30',title:'什么是"长明"',
+    body:'<p>有人私信问我什么是"长明"。长明——不是一盏灯。是一个人。<span style="color:#8b4513;">一个走完了整条路的人。</span>你们在养生板块讨论的辟谷、守庚申——都只是准备。真正的修行在别处。长明师知道路在哪里。</p><p style="color:#a09080;">此帖将在24小时后自动删除。</p>',replies:[]}]},
+  '白溪村': {login:false, posts:[{author:'闲云野鹤',date:'2024-08-15',title:'青山县白溪村——那个点着长明灯的地方',
+    body:'<p>前阵子骑车路过青山县，进了雾隐岭脚下的白溪村。村子基本荒了，但村尽头有座老宅——宅子里白天也点着一盏灯。当地人说是"<span style="color:#8b4513;">给不回来的那些人照路的</span>"。</p><p>不建议一个人去。尤其不要在望日前后去。</p>',replies:[]}]},
+  '仪式': {login:true, posts:[{author:'守夜人',date:'2024-09-05',title:'（仅限私信讨论）关于下一次集会',
+    body:'<p>此帖不公开讨论。请相关同修查看私信。</p><p style="color:#a09080;">登录后可查看部分内容——下一次集会的日期藏在生之型的管理公告中。</p>',replies:[]}]},
+  '李玄福': {login:true, posts:[{author:'温水青',date:'2024-09-14',title:'同学聚会有感',
+    body:'<p>昨天和老同学吃了顿饭。有个叫姜帅的朋友问我最近在忙什么。我说研究养生。他笑我。其实我没告诉他——我最近在论坛上看到的东西，已经远远超出了养生的范畴。</p>',replies:[]}]},
+};
+
+// 用户主页数据
+const profiles = {
+  '守夜人': {posts:47,joined:'2022-03',last:'2024-10-10',bio:'修行三十余载。辟谷、守庚申、通灵，皆有所得。有缘者自来，无缘者莫问。',secret:null},
+  '渡生客': {posts:32,joined:'2022-08',last:'2024-09-26',bio:'守庚申者。日复一日，夜复一夜。',secret:null},
+  '归元子': {posts:28,joined:'2023-01',last:'2024-10-05',bio:'道法自然。入门需引路人，进阶靠自己。',secret:'<p style="color:#8b4513;">此用户简介中隐藏了一行已被删除的文字："望日之前，务必联系长明师。白溪村老宅，灯不可灭。"</p>'},
+  '温水青': {posts:15,joined:'2024-08',last:'2024-10-08',bio:'养生爱好者。在寻找比养生更深刻的东西。',secret:'<p style="color:#8b4513;">此用户最后一条私密动态（仅自己可见）："我可能犯了一个很严重的错误。他们今晚要来找我。如果有人看到这个——去生之型。关键词就在某个帖子的隐藏文字里。搜它。然后往下挖。"</p>'},
 };
 
 function showHome(){hideAll();setNav(0);document.getElementById('catList').style.display='block';
-  document.getElementById('catList').innerHTML=cats.map(c=>`<div class="cc-category${c.special?' special':''}" onclick="showCat('${c.id}')"><div><div class="cat-name">${c.name}</div><div class="cat-desc">${c.desc}</div></div><div class="cat-count">${c.posts} 帖</div></div>`).join('');}
+  document.getElementById('catList').innerHTML=cats.map(c=>`<div class="cc-cat" onclick="showCat('${c.id}')"><div><div class="cn">${c.name}</div><div class="cd">${c.desc}</div></div><div class="cc">${c.posts} 帖</div></div>`).join('');}
 
 function showCat(cid){hideAll();setNav(cid==='health'?1:cid==='life'?2:3);
   const d=document.getElementById('postList');d.style.display='block';
   let ps=(cid==='health')?healthPosts:(cid==='life')?lifePosts:otherPosts;
-  d.innerHTML=`<h3 style="color:#4a7c59;margin-bottom:16px;">${cats.find(c=>c.id===cid).name}</h3>`+ps.map(p=>`<div class="cc-post"><div class="ph"><span class="pa">${p.author}</span><span class="pt">${p.date}</span></div><div class="ptitle">${p.title}</div><div class="pbody">${p.body}</div></div>`).join('');
-  window.scrollTo(0,0);
+  d.innerHTML=`<h3 style="color:#4a7c59;margin-bottom:16px;">${cats.find(c=>c.id===cid).name}</h3>`+
+    ps.map(p=>renderPost(p)).join('');
+}
+
+function renderPost(p,showReplies=true){
+  let h=`<div class="cc-post"><div class="ph"><span class="pa" onclick="showProfile('${p.author}')">${p.author}</span><span class="pt">${p.date}</span></div><div class="ptitle">${p.title}</div><div class="pbody">${p.body}</div>`;
+  if(showReplies&&p.replies&&p.replies.length>0){
+    h+=`<div class="replies">${p.replies.map(r=>`<div class="reply"><span class="ra" onclick="showProfile('${r.author}')">${r.author}</span> <span class="rt">${r.date}</span><div class="rb">${r.body}</div></div>`).join('')}</div>`;
+  }
+  h+=`</div>`;
+  return h;
 }
 
 function quickSearch(q){document.getElementById('searchInput').value=q;doSearch();}
@@ -217,76 +223,39 @@ function quickSearch(q){document.getElementById('searchInput').value=q;doSearch(
 function doSearch(){
   const q=document.getElementById('searchInput').value.trim();
   if(!q)return;
-  AudioFX.keyPress();
-  hideAll();
+  AudioFX.keyPress();hideAll();
 
-  // 关键字：长明引 → 生之型入口
   if(q==='长明引'){
     const d=document.getElementById('specialResult');d.style.display='block';
-    d.innerHTML=`<div style="background:#fdf8f2;border:2px solid #4a7c59;border-radius:10px;padding:24px;text-align:center;">
-      <div style="font-size:18px;color:#4a7c59;margin-bottom:8px;">🔑 你发现了一个隐藏的入口</div>
-      <p style="color:#5a4a3a;line-height:1.8;">这个入口通往一个叫做「生之型」的地方。<br>它不属于春城小记的公开板块。只有知道这个词的人才能找到它。</p>
-      <a href="../forum-bone/" style="display:inline-block;margin-top:14px;background:#4a7c59;color:#fff;padding:12px 30px;border-radius:24px;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:2px;">→ 进入「生之型」</a>
+    d.innerHTML=`<div style="background:#fdf8f2;border:2px solid #4a7c59;border-radius:10px;padding:28px;text-align:center;">
+      <div style="font-size:20px;color:#4a7c59;margin-bottom:8px;">🔑 隐藏入口</div>
+      <p style="color:#5a4a3a;line-height:1.8;">这个词通往「生之型」——春城小记之下的深层论坛。</p>
+      <a href="../forum-bone/" style="display:inline-block;margin-top:14px;background:#4a7c59;color:#fff;padding:12px 30px;border-radius:24px;text-decoration:none;font-size:15px;font-weight:600;letter-spacing:2px;">→「生之型」</a>
     </div>`;
-    if(!GameState.forumBoneUnlocked){GameState.forumBoneUnlocked=true;addClue('forum_bone_entry');saveGame();AudioFX.unlock();}
+    if(!GameState.forumBoneUnlocked){GameState.forumBoneUnlocked=true;addClue('bone_entry');saveGame();AudioFX.unlock();}
     return;
   }
 
-  // 搜索隐藏内容
-  let results=[];
-  for(const [kw,items] of Object.entries(hiddenResults)){
-    if(q.includes(kw)||kw.includes(q)){
-      results=results.concat(items.map(i=>({...i,keyword:kw})));
-    }
-  }
-
+  // 精确关键词搜索
+  const entry=hiddenDB[q];
   const d=document.getElementById('searchResults');d.style.display='block';
-  if(results.length===0){
-    d.innerHTML=`<div class="no-result">没有找到与 "<b style="color:#5a4a3a;">${q}</b>" 相关的结果。<br><span style="font-size:12px;">换个关键词试试？</span></div>`;
-  }else{
-    // Notify of found clues
-    results.forEach(r=>{addClue('search_'+r.keyword);});
-    saveGame();
-    
-    d.innerHTML=`<h3 style="color:#3a3028;margin-bottom:16px;">找到 <span style="color:#4a7c59;">${results.length}</span> 条结果</h3>`+
-      results.map((p,i)=>`<div class="cc-post hidden-result" onclick="expandResult(this,'${p.keyword}','${p.author}','${p.date}','${p.title.replace(/'/g,"\\'")}')" style="cursor:pointer;" title="点击查看详情">
-        <div class="ph"><span class="pa">${p.author}</span><span class="pt">${p.date}</span></div>
-        <div class="ptitle">${p.title}</div>
-        <div class="pbody" style="max-height:80px;overflow:hidden;position:relative;" id="resBody${i}">
-          ${p.body}
-          <div style="position:absolute;bottom:0;left:0;right:0;height:30px;background:linear-gradient(transparent,#fdf8f2);" id="resGrad${i}"></div>
-        </div>
-        <div style="font-size:10px;color:#a09080;margin-top:6px;display:block;" id="resMore${i}">▼ 点击展开更多</div>
-      </div>`).join('');
-    
-    // 李玄福 额外提示
-    if(q.includes('李玄福')){
-      d.innerHTML+=`<div style="margin-top:12px;padding:10px 16px;background:#fdf6ed;border:1px solid #e8d0b0;border-radius:6px;font-size:12px;color:#8a6a4a;">💡 提示：「温水青」是李玄福在春城小记论坛上使用的用户名。</div>`;
-    }
 
-    // 绑定展开事件
-    setTimeout(()=>{
-      document.querySelectorAll('.cc-post.hidden-result').forEach((el,i)=>{
-        el.onclick=function(){
-          const body=document.getElementById('resBody'+i);
-          const grad=document.getElementById('resGrad'+i);
-          const more=document.getElementById('resMore'+i);
-          if(body.style.maxHeight==='80px'){
-            body.style.maxHeight='none';
-            if(grad)grad.style.display='none';
-            if(more)more.textContent='▲ 收起';
-            AudioFX.click();
-          }else{
-            body.style.maxHeight='80px';
-            if(grad)grad.style.display='block';
-            if(more)more.textContent='▼ 点击展开更多';
-          }
-        };
-      });
-    },100);
-    
-    if(results.length>=3){setTimeout(()=>AudioFX.hum(),500);}
+  if(!entry){
+    d.innerHTML=`<div class="no-result">没有找到与 "<b>${q}</b>" 相关的结果。<br><span style="font-size:12px;">试试其他完整的关键词。搜索需要精确匹配。</span></div>`;
+    return;
   }
+
+  if(entry.login && !isLoggedIn){
+    d.innerHTML=`<div class="login-needed">🔒 此内容仅对登录用户可见。<br><span style="font-size:12px;">当前论坛账号：温水青 —— 你知道密码吗？</span></div>`;
+    document.getElementById('loginHint').textContent='提示：与他最爱的东西有关';
+    return;
+  }
+
+  const results=entry.posts;
+  results.forEach(r=>addClue('search_'+q));saveGame();
+  d.innerHTML=`<h3 style="color:#3a3028;margin-bottom:16px;">找到 <span style="color:#4a7c59;">${results.length}</span> 条结果</h3>`+
+    results.map(p=>renderPost(p,true)).join('');
+  if(results.length>=2)setTimeout(()=>AudioFX.hum(),500);
 }
 
 function hideAll(){
@@ -296,12 +265,48 @@ function hideAll(){
   document.getElementById('specialResult').style.display='none';
 }
 
-function setNav(i){
-  document.querySelectorAll('.cc-nav span').forEach((s,j)=>s.classList.toggle('active',j===i));
+function setNav(i){document.querySelectorAll('.cc-nav span').forEach((s,j)=>s.classList.toggle('active',j===i));}
+
+// 登录
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPw').value.trim();
+  if(u===LOGIN_USER&&p===LOGIN_PW){
+    isLoggedIn=true;updateLoginUI();AudioFX.unlock();addClue('logged_in');saveGame();
+    document.getElementById('loginHint').textContent='';
+  }else{
+    AudioFX.error();document.getElementById('loginHint').textContent='用户名或密码错误';
+  }
 }
 
+function doLogout(){isLoggedIn=false;updateLoginUI();AudioFX.click();}
+
+function updateLoginUI(){
+  document.getElementById('loBar').style.display=isLoggedIn?'none':'inline';
+  document.getElementById('liBar').style.display=isLoggedIn?'inline':'none';
+  document.getElementById('loginFields').style.display=isLoggedIn?'none':'inline';
+  document.getElementById('logoutBtn').style.display=isLoggedIn?'inline-block':'none';
+  document.getElementById('loginUser').value='';document.getElementById('loginPw').value='';
+}
+
+// 用户主页
+function showProfile(author){
+  const prof=profiles[author];
+  if(!prof)return;
+  AudioFX.click();
+  document.getElementById('profCard').innerHTML=`
+    <h3>👤 ${author}</h3><div class="pstat">发帖 ${prof.posts} · 注册 ${prof.joined} · 最后活跃 ${prof.last}</div>
+    <div class="pinfo"><p>${prof.bio}</p><div class="secret${prof.secret?' show':''}">${prof.secret||''}</div></div>
+    <span class="close-prof" onclick="closeProfile()">[关闭]</span>`;
+  document.getElementById('profOverlay').classList.add('show');
+}
+
+function closeProfile(){document.getElementById('profOverlay').classList.remove('show');}
+
 document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
-showHome();
+document.getElementById('loginPw').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+
+updateLoginUI();showHome();
 </script>
 </body>
 </html>
