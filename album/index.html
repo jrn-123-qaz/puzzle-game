@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>相册 · 春城往事</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: #1a1c1a; }
+  .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 10px; }
+  .album-item {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+    overflow: hidden; cursor: pointer; transition: 0.2s;
+  }
+  .album-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .album-item .thumb {
+    height: 160px; display: flex; align-items: center; justify-content: center;
+    font-size: 48px; background: var(--bg-input);
+  }
+  .album-item .info { padding: 12px 14px; }
+  .album-item .info .name { font-size: 13px; color: var(--text-primary); margin-bottom: 2px; }
+  .album-item .info .meta { font-size: 11px; color: var(--text-dim); }
+  .album-item.locked { opacity: 0.5; cursor: pointer; }
+  .album-item.locked .thumb { background: #1a1010; }
+  .album-item.locked .info .name { color: #8b6b4a; }
+  .album-item.deleted { opacity: 0.6; border-style: dashed; }
+  
+  /* 照片查看器 */
+  .photo-viewer {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 2000;
+    display: none; align-items: center; justify-content: center; flex-direction: column;
+  }
+  .photo-viewer.show { display: flex; }
+  .photo-viewer .photo-frame {
+    max-width: 80vw; max-height: 70vh; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: 10px; padding: 40px;
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    font-size: 80px;
+  }
+  .photo-viewer .photo-title { color: var(--text-primary); font-size: 18px; margin-top: 12px; }
+  .photo-viewer .photo-exif {
+    color: var(--text-dim); font-size: 12px; margin-top: 8px; font-family: var(--font-mono);
+    max-width: 500px; text-align: center; line-height: 1.8;
+  }
+  .photo-viewer .close-btn {
+    margin-top: 20px; color: var(--text-dim); cursor: pointer; font-size: 14px; font-family: var(--font-sans);
+  }
+  .photo-viewer .close-btn:hover { color: var(--text-primary); }
+  
+  .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<div class="browser-frame">
+  <div class="browser-toolbar">
+    <button class="nav-btn" onclick="window.location.href='../desktop.html'">←</button>
+    <button class="nav-btn" onclick="window.location.reload()">↻</button>
+    <div class="url-bar">https://xuanfudaily.blog/albums</div>
+  </div>
+
+  <div class="browser-content">
+    <h2 class="page-title">相册</h2>
+    <p class="page-subtitle">李玄福的摄影记录 · 共 <span id="photoCount">3</span> 个相册</p>
+
+    <!-- 公开相册 -->
+    <div class="section-title">📷 公开相册</div>
+    <div class="album-grid" id="publicAlbum"></div>
+
+    <!-- 加密相册 -->
+    <div class="section-header">
+      <div class="section-title">🔒 加密相册</div>
+      <span style="font-size:11px;color:var(--text-dim);">（需要密码）</span>
+    </div>
+    <div class="album-grid" id="lockedAlbum"></div>
+
+    <!-- 最近删除 -->
+    <div class="section-title" id="deletedSection" style="display:none;">🗑️ 最近删除</div>
+    <div class="album-grid" id="deletedAlbum"></div>
+  </div>
+</div>
+
+<!-- 照片查看器 -->
+<div class="photo-viewer" id="photoViewer">
+  <div class="photo-frame" id="photoFrame"></div>
+  <div class="photo-title" id="photoTitle"></div>
+  <div class="photo-exif" id="photoExif"></div>
+  <span class="close-btn" onclick="closePhoto()">[ 关闭 ]</span>
+</div>
+
+<!-- 密码弹窗 -->
+<div class="modal-overlay" id="passwordModal" style="display:none;">
+  <div class="modal">
+    <h3>加密相册密码</h3>
+    <div class="hint">提示：密码是草稿中提到的那条路——春城往南三十公里的地方。</div>
+    <input type="text" id="pwInput" placeholder="输入地名..." autocomplete="off">
+    <div class="error-msg" id="pwError">密码错误</div>
+    <div class="btn-row">
+      <button onclick="closePassword()">取消</button>
+      <button class="primary" id="pwSubmit">确认</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/state.js"></script>
+<script src="../js/audio.js"></script>
+<script>
+  loadGame();
+
+  // 照片数据
+  const publicPhotos = [
+    { id:1, name:'植物园温室', icon:'🌿', desc:'春城植物园温室区', 
+      exif:'📷 2024-09-28 14:32<br>iPhone 14 Pro<br>f/1.8 · 1/120s · ISO 80<br><span style="color:var(--accent);">📍 GPS: 24°58\'12"N, 102°40\'30"E</span><br><span style="color:var(--text-dim);">（春城植物园）</span>' },
+    { id:2, name:'阳台薄荷', icon:'🪴', desc:'发芽的薄荷盆栽', 
+      exif:'📷 2024-09-18 08:15<br>iPhone 14 Pro<br>f/1.8 · 1/60s · ISO 200<br>📍 未记录GPS' },
+    { id:3, name:'同学聚会合影', icon:'👥', desc:'大学同学聚餐', 
+      exif:'📷 2024-09-14 19:45<br>iPhone 14 Pro<br>f/1.8 · 1/30s · ISO 400<br>📍 GPS: 25°02\'N, 102°43\'E<br><span style="color:var(--text-dim);">（春城市中心某餐厅）</span>' },
+  ];
+
+  const lockedPhotos = [
+    { id:4, name:'山脚下的村庄', icon:'🏘️', desc:'拍于某个不知名的小镇',
+      exif:'📷 2024-09-20 16:10<br>iPhone 14 Pro<br>f/2.2 · 1/250s · ISO 100<br><span style="color:var(--accent);font-weight:600;">📍 GPS: 24°52\'30"N, 102°42\'00"E</span><br><span style="color:var(--danger);">（距春城正南方向约30公里——安宁镇）</span>' },
+    { id:5, name:'庙宇内部', icon:'⛩️', desc:'不允许拍照的地方，偷拍了一张',
+      exif:'📷 2024-10-01 23:12<br>iPhone 14 Pro<br>f/1.8 · 1/4s · ISO 3200<br>📍 无GPS信号<br><span style="color:var(--danger);">（室内·无窗户·位置未知）</span>' },
+  ];
+
+  const deletedPhotos = [
+    { id:6, name:'已删除的照片', icon:'💔', desc:'文件已损坏，只能看到碎片',
+      exif:'📷 2024-10-03<br><span style="color:var(--danger);">⚠ 文件部分恢复：</span><br>图片中可见一个穿黑袍的人影<br>背景是一座石头牌坊<br>牌坊上隐约刻着一行字——<br><span style="color:var(--accent);">...愿...慈...生...</span>' },
+  ];
+
+  // 渲染
+  function render() {
+    const pubDiv = document.getElementById('publicAlbum');
+    pubDiv.innerHTML = '';
+    publicPhotos.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'album-item';
+      div.innerHTML = `<div class="thumb">${p.icon}</div><div class="info"><div class="name">${p.name}</div><div class="meta">${p.desc}</div></div>`;
+      div.onclick = () => showPhoto(p);
+      pubDiv.appendChild(div);
+    });
+
+    const lockedDiv = document.getElementById('lockedAlbum');
+    lockedDiv.innerHTML = '';
+    lockedPhotos.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'album-item';
+      if (!GameState.albumLockedUnlocked) div.classList.add('locked');
+      div.innerHTML = `<div class="thumb">${GameState.albumLockedUnlocked ? p.icon : '🔒'}</div>
+        <div class="info"><div class="name">${GameState.albumLockedUnlocked ? p.name : '加密相册'}</div>
+        <div class="meta">${GameState.albumLockedUnlocked ? p.desc : '点击解锁'}</div></div>`;
+      div.onclick = () => {
+        if (!GameState.albumLockedUnlocked) {
+          openPassword();
+        } else {
+          showPhoto(p);
+        }
+      };
+      lockedDiv.appendChild(div);
+    });
+
+    // 最近删除
+    document.getElementById('deletedSection').style.display = 
+      GameState.albumLockedUnlocked ? 'block' : 'none';
+    const delDiv = document.getElementById('deletedAlbum');
+    delDiv.innerHTML = '';
+    if (GameState.albumLockedUnlocked) {
+      deletedPhotos.forEach(p => {
+        const div = document.createElement('div');
+        div.className = 'album-item deleted';
+        div.innerHTML = `<div class="thumb">${p.icon}</div><div class="info"><div class="name">${p.name}</div><div class="meta">${p.desc}</div></div>`;
+        div.onclick = () => showPhoto(p);
+        delDiv.appendChild(div);
+      });
+      GameState.albumDeletedFound = true;
+      addClue('deleted_photo');
+      saveGame();
+    }
+
+    document.getElementById('photoCount').textContent = 
+      3 + (GameState.albumLockedUnlocked ? 2 + 1 : 0);
+  }
+
+  // 照片查看
+  function showPhoto(photo) {
+    document.getElementById('photoFrame').innerHTML = photo.icon;
+    document.getElementById('photoTitle').textContent = photo.name;
+    document.getElementById('photoExif').innerHTML = photo.exif;
+    document.getElementById('photoViewer').classList.add('show');
+    addClue('photo_' + photo.id);
+    
+    // 给加密照片的GPS坐标线索
+    if (photo.id === 4) {
+      addClue('gps_coords');
+    }
+    if (photo.id === 6) {
+      addClue('cult_clue');
+      AudioFX.hum();
+    }
+  }
+
+  function closePhoto() {
+    document.getElementById('photoViewer').classList.remove('show');
+    AudioFX.click();
+  }
+
+  // 密码
+  function openPassword() {
+    AudioFX.click();
+    document.getElementById('passwordModal').style.display = 'flex';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwError').classList.remove('show');
+    setTimeout(() => document.getElementById('pwInput').focus(), 100);
+  }
+
+  function closePassword() {
+    document.getElementById('passwordModal').style.display = 'none';
+  }
+
+  document.getElementById('pwSubmit').addEventListener('click', () => {
+    const input = document.getElementById('pwInput').value.trim();
+    if (input === '安宁镇') {
+      GameState.albumLockedUnlocked = true;
+      addClue('album_unlocked');
+      saveGame();
+      AudioFX.unlock();
+      closePassword();
+      render();
+      showToast('🔓 加密相册已解锁！');
+      // 同时解锁私密博文
+      if (!GameState.blogPrivateUnlocked) {
+        setTimeout(() => showToast('💡 提示：私密博文密码可能也是这个地名，去博客看看？'), 2000);
+      }
+    } else {
+      document.getElementById('pwError').classList.add('show');
+      AudioFX.error();
+      setTimeout(() => document.getElementById('pwError').classList.remove('show'), 2000);
+    }
+  });
+
+  document.getElementById('pwInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('pwSubmit').click();
+  });
+
+  // Toast
+  function showToast(msg) {
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; t.style.transition = '0.5s'; }, 2500);
+    setTimeout(() => t.remove(), 3000);
+  }
+
+  render();
+</script>
+
+</body>
+</html>
