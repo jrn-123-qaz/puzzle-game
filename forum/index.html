@@ -77,6 +77,20 @@ body{background:#e8ecf1;font-family:'PingFang SC','Microsoft YaHei','Noto Sans S
 .tag:hover{background:#e0e8f0;color:#2b7bd6}
 .hidden-thread{border-left:3px solid #8b0000;animation:fadeIn 0.4s}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+/* ===== Jumpscare: 血红眼睛 ===== */
+.jumpscare-overlay{position:fixed;inset:0;background:#0a0000;z-index:9999;display:none;align-items:center;justify-content:center}
+.jumpscare-overlay.active{display:flex}
+.eyes-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:20px;max-width:700px}
+.eye{width:60px;height:40px;background:#1a0000;border-radius:50%;position:relative;overflow:hidden}
+.eye .pupil{position:absolute;width:20px;height:30px;background:#cc0000;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 20px 5px rgba(200,0,0,0.8)}
+.eye .pupil::after{content:'';position:absolute;width:8px;height:12px;background:#000;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+@keyframes blinkEye{0%,90%,100%{transform:translate(-50%,-50%) scaleY(1)}93%{transform:translate(-50%,-50%) scaleY(0.1)}}
+.eye .pupil{animation:blinkEye 0.4s ease-in-out infinite}
+.eye:nth-child(odd) .pupil{animation-delay:0.1s}
+.eye:nth-child(3n) .pupil{animation-delay:0.2s}
+@keyframes jumpscareFade{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.jumpscare-overlay.active{animation:jumpscareFade 2.5s forwards}
+.jumpscare-overlay.active .eye .pupil{animation:blinkEye 0.15s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -94,7 +108,7 @@ body{background:#e8ecf1;font-family:'PingFang SC','Microsoft YaHei','Noto Sans S
 
   <div class="login-row">
     <span class="lo" id="loBar">未登录</span>
-    <span class="li" id="liBar">已登录：温水青</span>
+    <span class="li" id="liBar">已登录：生生不息</span>
     <span id="lf"><input type="text" id="lu" placeholder="用户名" size="8"><input type="password" id="lp" placeholder="密码" size="10"><button onclick="doLogin()">登录</button></span>
     <button class="lo-btn" id="lobtn" onclick="doLogout()">退出</button>
   </div>
@@ -126,7 +140,7 @@ body{background:#e8ecf1;font-family:'PingFang SC','Microsoft YaHei','Noto Sans S
 <script>
 loadGame();GameState.forumChunchengVisited=true;addClue('forum_visited');saveGame();
 let loggedIn=false;
-const LU='温水青',LP='xuanfubohe';
+const LU='生生不息',LP='xuanfubohe';
 let avatarColors={};
 
 function ac(name){if(!avatarColors[name])avatarColors[name]='#'+Math.floor(Math.random()*0xFFFFFF).toString(16).padStart(6,'0');return avatarColors[name]}
@@ -158,11 +172,11 @@ const threads=[
      {floor:4,author:'养生小白',date:'09-28 15:00',body:'回复3楼：什么意思？后半段是什么？'},
      {floor:5,author:'归元子',date:'09-28 15:10',body:'不可说。你若真想知道，在吧里多看看。有些东西——<span style="color:transparent;background:#f0f0f0;user-select:none;">藏在字的背后</span>。'},
    ]},
-  {id:'t4',author:'温水青',date:'09-20 15:40',title:'有没有人听过一个叫"长明"的东西？',replies:6,
+  {id:'t4',author:'生生不息',date:'09-20 15:40',title:'有没有人听过一个叫"长明"的东西？',replies:6,
    content:'<p>不是在开玩笑。我最近在好几个地方看到这个词了。有个论坛的前辈说长明不是灯——是一个人。具体是谁他也不说。有没有懂的老哥出来讲讲？</p>',
    replyList:[
      {floor:2,author:'路人甲',date:'09-20 16:00',body:'没听过。楼主你是不是武侠小说看多了。'},
-     {floor:3,author:'温水青',date:'09-20 16:10',body:'不是小说。是真的有人跟我说的。说长明是走完了整条路的人。我也没太明白。'},
+     {floor:3,author:'生生不息',date:'09-20 16:10',body:'不是小说。是真的有人跟我说的。说长明是走完了整条路的人。我也没太明白。'},
      {floor:4,author:'归元子',date:'09-20 18:20',body:'楼主，有些问题不适合在公开场合讨论。私信我。'},
      {floor:5,author:'热心网友',date:'09-21 08:00',body:'楼主我搜了一下这个词——在"养身交流"那个板块的帖子里，有些东西提到了。<span class="dim">但你得仔细看。有人把关键的字藏起来了。</span>'},
    ]},
@@ -198,7 +212,7 @@ const hiddenDB={
 const profs={
   '归元子':{posts:87,joined:'2022-05',bio:'道法自然。不可说。不可说。',secret:'<p style="color:#8b0000;">该用户的个人简介栏有一行被隐藏的文字：<br>"如果你在找路——搜长明引。这是我能留的唯一的东西。"</p>'},
   '守夜人':{posts:156,joined:'2021-03',bio:'夜行者。守庚申。辟谷。',secret:'<p style="color:#8b0000;">该用户的收藏夹中有三个被屏蔽的帖子。其中一个标题是："<br>「白溪村老宅·望日仪式·入道者须知」"</p>'},
-  '温水青':{posts:23,joined:'2024-08',bio:'养生爱好者。最近睡得不太好。',secret:'<p style="color:#8b0000;">该用户最后一条草稿帖：<br>"守夜人说的那些话我一开始不信。但今天在镜子里看到了不该看到的东西。如果我不再发帖——搜长明引。去生之型。找答案。"</p>'},
+  '生生不息':{posts:23,joined:'2024-08',bio:'养生爱好者。最近睡得不太好。',secret:'<p style="color:#8b0000;">该用户最后一条草稿帖：<br>"守夜人说的那些话我一开始不信。但今天在镜子里看到了不该看到的东西。如果我不再发帖——搜长明引。去生之型。找答案。"</p>'},
 };
 
 // ========== 渲染 ==========
@@ -249,13 +263,40 @@ function doSearch(){
   document.getElementById('threadView').style.display='none';
   const sv=document.getElementById('searchView');sv.style.display='block';
 
+  // === Jumpscare: 搜索 李玄福 ===
+  if(q==='李玄福'){
+    if(!GameState.triggeredScares.includes('xuanfu_search')){
+      GameState.triggeredScares.push('xuanfu_search');
+      addClue('jumpscare_eyes');saveGame();
+      // 创建jumpscare层
+      const jdiv=document.createElement('div');jdiv.className='jumpscare-overlay active';
+      let eyes='';
+      for(let i=0;i<48;i++){
+        const sz=40+Math.random()*40;
+        eyes+='<div class="eye" style="width:'+sz+'px;height:'+(sz*0.6)+'px"><div class="pupil"></div></div>';
+      }
+      jdiv.innerHTML='<div class="eyes-grid">'+eyes+'</div>';
+      document.body.appendChild(jdiv);
+      try{AudioFX.screech()}catch(e){}
+      // 2.5秒后移除并显示主页
+      setTimeout(()=>{
+        jdiv.remove();
+        showProf('生生不息');
+      },2500);
+      return;
+    }
+    // 第二次搜索直接显示主页
+    showProf('生生不息');
+    return;
+  }
+
   const entry=hiddenDB[q];
   if(!entry){sv.innerHTML=`<div class="no-result">没有找到与 "<b>${q}</b>" 相关的帖子。<br><span style="font-size:12px;">试试换个完整的关键词。</span></div>`;return;}
 
   if(entry.special){sv.innerHTML=entry.html;
     if(q==='长明引'&&!GameState.forumBoneUnlocked){GameState.forumBoneUnlocked=true;addClue('bone_entry');saveGame();try{AudioFX.unlock()}catch(e){}}return;}
 
-  if(entry.login&&!loggedIn){sv.innerHTML=`<div class="login-needed">🔒 此内容仅登录用户可见<br><span style="font-size:12px;">登录账号：温水青</span></div>`;return;}
+  if(entry.login&&!loggedIn){sv.innerHTML=`<div class="login-needed">🔒 此内容仅登录用户可见<br><span style="font-size:12px;">登录账号：生生不息</span></div>`;return;}
 
   const ts=entry.threads;
   ts.forEach(t=>addClue('search_'+q));saveGame();
