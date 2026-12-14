@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>死之寂 · 论坛</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body.death-theme { 
+    background: #050505; color: #555; 
+    transition: background-color 0.8s;
+  }
+  .death-header {
+    background: #050505; padding: 30px 40px; text-align: center;
+    border-bottom: 1px solid #111;
+  }
+  .death-header h1 { 
+    font-size: 18px; color: #444; letter-spacing: 12px; font-weight: 400; margin: 0;
+    transition: color 0.5s;
+  }
+  .death-header .subtitle { font-size: 10px; color: #333; margin-top: 6px; letter-spacing: 4px; }
+  
+  .name-list { max-width: 500px; margin: 0 auto; }
+  .name-item {
+    padding: 14px 18px; border-bottom: 1px solid #0d0d0d; cursor: pointer;
+    transition: 0.2s; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; font-family: var(--font-serif);
+  }
+  .name-item:hover { background: #080808; color: #888; }
+  .name-item .name { letter-spacing: 2px; }
+  .name-item .date { font-size: 11px; color: #444; }
+  .name-item.highlight { border-left: 2px solid #3a1a1a; }
+  .name-item.highlight .name { color: #7a4a4a; }
+  .name-item.highlight .date { color: #5a3a3a; }
+  
+  .name-detail {
+    display: none; background: #080808; border: 1px solid #111; border-radius: 6px;
+    padding: 20px; margin: 10px 0; font-size: 13px; line-height: 1.9; color: #777;
+    animation: fadeIn 0.3s;
+  }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .name-detail.show { display: block; }
+  .name-detail .field { color: #555; font-size: 11px; margin-bottom: 2px; }
+  .name-detail .value { color: #888; margin-bottom: 10px; }
+  
+  /* 特殊效果 */
+  body.shock { animation: screenShake 0.5s ease-in-out; }
+  @keyframes screenShake {
+    0%,100% { transform: translate(0); }
+    10% { transform: translate(-4px, 2px); }
+    20% { transform: translate(4px, -2px); }
+    30% { transform: translate(-2px, -2px); }
+    40% { transform: translate(2px, 2px); }
+    50% { transform: translate(-3px, 1px); }
+    60% { transform: translate(3px, -1px); }
+    70% { transform: translate(-1px, 1px); }
+    80% { transform: translate(1px, -1px); }
+  }
+  
+  .whisper-text {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-size: 28px; color: #3a1a1a; pointer-events: none; z-index: 100;
+    animation: whisperAnim 1.5s ease-in-out forwards;
+    font-family: var(--font-serif); letter-spacing: 6px;
+  }
+  @keyframes whisperAnim {
+    0% { opacity: 0; font-size: 10px; }
+    20% { opacity: 1; font-size: 28px; }
+    80% { opacity: 1; }
+    100% { opacity: 0; font-size: 40px; }
+  }
+  
+  .bottom-text {
+    text-align: center; margin-top: 40px; padding: 20px;
+    font-size: 11px; color: #333; letter-spacing: 2px;
+  }
+</style>
+</head>
+<body class="death-theme">
+
+<div class="browser-frame">
+  <div class="browser-toolbar">
+    <button class="nav-btn" onclick="window.location.href='../desktop.html'">←</button>
+    <button class="nav-btn" onclick="window.location.reload()">↻</button>
+    <div class="url-bar">about:blank</div>
+  </div>
+
+  <div class="death-header">
+    <h1>死 之 寂</h1>
+    <div class="subtitle">—— 逝者如斯，来者可追 ——</div>
+  </div>
+
+  <div class="browser-content">
+    <p style="text-align:center;color:#333;font-size:12px;margin-bottom:28px;letter-spacing:2px;">
+      以下为已通过第二阶段之受洗者名录<br>
+      <span style="color:#2a2a2a;">共 47 人</span>
+    </p>
+
+    <div class="name-list" id="nameList"></div>
+
+    <!-- 详细信息面板 -->
+    <div class="name-detail" id="nameDetail"></div>
+
+    <!-- 李玄福的特殊信息 -->
+    <div id="xuanfuWarning" style="display:none;text-align:center;margin-top:30px;padding:20px;background:rgba(139,58,58,0.05);border:1px solid rgba(139,58,58,0.15);border-radius:8px;">
+      <p style="color:#8b5a4a;font-size:14px;">李玄福的记录下方有一行小字：</p>
+      <p style="color:#6a4a3a;font-size:12px;font-style:italic;margin-top:8px;">
+        「此人尚未归位。已派人前往接引。预计归位日期：十月十五，望日。」
+      </p>
+    </div>
+
+    <div class="bottom-text" id="whisperTrigger" style="cursor:default;">
+      —— 愿天尊与你同在 ——
+    </div>
+  </div>
+</div>
+
+<script src="../js/state.js"></script>
+<script src="../js/audio.js"></script>
+<script>
+  loadGame();
+
+  // 名单数据
+  const names = [
+    { name:'陈志远', date:'2023-03-15', status:'已归位', detail:'受洗日期：2022-11-03 · 归位日期：2023-03-15 · 接引人：知命山人 · 备注：自愿献祭，仪式顺利。' },
+    { name:'刘晓芳', date:'2023-06-22', status:'已归位', detail:'受洗日期：2023-01-10 · 归位日期：2023-06-22 · 接引人：常乐居士 · 备注：初期抗拒，经三次仪式后自愿皈依。' },
+    { name:'王建国', date:'2023-09-08', status:'已归位', detail:'受洗日期：2023-04-15 · 归位日期：2023-09-08 · 接引人：明心见性 · 备注：家属报警后被驳回。遗书称"去往更好的地方"。' },
+    { name:'张丽华', date:'2023-12-31', status:'已归位', detail:'受洗日期：2023-08-20 · 归位日期：2023-12-31 · 接引人：知命山人 · 备注：除夕夜失踪。家人以为她回娘家了。' },
+    { name:'陈菲', date:'2024-07-15', status:'已归位', detail:'受洗日期：2024-02-28 · 归位日期：2024-07-15 · 接引人：清水芙蓉 · 备注：朋友在论坛发帖询问其下落。帖已删除。' },
+    { name:'宋青云', date:'2024-08-20', status:'已归位', detail:'受洗日期：2024-04-10 · 归位日期：2024-08-20 · 接引人：知命山人 · 备注：生前最后一条朋友圈："我终于找到了真正的答案。"' },
+    { name:'张豪', date:'2024-09-10', status:'已归位', detail:'受洗日期：2024-05-05 · 归位日期：2024-09-10 · 接引人：常乐居士 · 备注：无。' },
+    { name:'李玄福', date:'2024-10-15', status:'待归位', detail:'受洗日期：2024-08-01 · 预计归位日期：2024-10-15 · 接引人：知命山人 · 备注：此人已察觉真相并试图逃离。当前状态：失踪。已派人前往接引。天尊有令：务必在望日之前完成。' },
+    { name:'清水芙蓉', date:'2024-11-01', status:'待归位', detail:'受洗日期：2024-09-01 · 预计归位日期：2024-11-01 · 接引人：知命山人 · 备注：灵媒体质。天尊特别关注。不可失。' },
+  ];
+
+  function render() {
+    const container = document.getElementById('nameList');
+    container.innerHTML = names.map((n, i) => 
+      `<div class="name-item${n.name==='李玄福'?' highlight':''}" onclick="showDetail(${i})" id="name${i}">
+        <span class="name">${n.name}</span>
+        <span class="date">${n.date} · ${n.status}</span>
+      </div>`
+    ).join('');
+
+    addClue('death_visited');
+    saveGame();
+
+    // 首次进入的低频轰鸣
+    setTimeout(() => AudioFX.ambientDrone(4), 1000);
+  }
+
+  function showDetail(index) {
+    const n = names[index];
+    const detail = document.getElementById('nameDetail');
+    detail.innerHTML = `
+      <div class="field">姓名</div><div class="value">${n.name}</div>
+      <div class="field">${n.status === '待归位' ? '预计归位日期' : '归位日期'}</div><div class="value">${n.date}</div>
+      <div class="field">详细记录</div><div class="value">${n.detail}</div>
+    `;
+    detail.classList.add('show');
+    AudioFX.click();
+    
+    // 点击李玄福条目触发特殊效果
+    if (n.name === '李玄福' && !GameState.triggeredScares.includes('death_xuanfu')) {
+      GameState.triggeredScares.push('death_xuanfu');
+      addClue('xuanfu_death_list');
+      saveGame();
+      
+      // 延迟触发恐怖效果
+      setTimeout(() => {
+        // 屏幕抖动
+        document.body.classList.add('shock');
+        setTimeout(() => document.body.classList.remove('shock'), 500);
+        
+        // 屏幕变暗闪过
+        AudioFX.screech();
+        
+        // 显示警告信息
+        setTimeout(() => {
+          document.getElementById('xuanfuWarning').style.display = 'block';
+          AudioFX.heartbeat(4);
+        }, 800);
+      }, 1500);
+    }
+  }
+
+  // 底部文字点击触发
+  document.getElementById('whisperTrigger').addEventListener('click', function() {
+    if (!GameState.triggeredScares.includes('whisper')) {
+      GameState.triggeredScares.push('whisper');
+      addClue('whisper_event');
+      saveGame();
+      
+      // 屏幕上浮现文字
+      const whisper = document.createElement('div');
+      whisper.className = 'whisper-text';
+      whisper.textContent = '它们看见你了';
+      document.body.appendChild(whisper);
+      
+      AudioFX.screech();
+      
+      setTimeout(() => whisper.remove(), 2000);
+    }
+  });
+
+  render();
+</script>
+
+</body>
+</html>
