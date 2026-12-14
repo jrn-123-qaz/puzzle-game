@@ -62,6 +62,12 @@
       <div class="icon-label">相册</div>
     </div>
 
+    <!-- 备忘录 -->
+    <div class="desktop-icon" onclick="openMemo()" id="iconMemo">
+      <div class="icon-img">📝</div>
+      <div class="icon-label">备忘录</div>
+    </div>
+
     <!-- 春城小记论坛 -->
     <div class="desktop-icon" onclick="openForum()" id="iconForum">
       <div class="icon-img">🌐</div>
@@ -95,7 +101,8 @@
 </div>
 
 <div class="start-menu" id="startMenu">
-  <div class="item" onclick="openBlog()">📝 玄福的日常（博客）</div>
+  <div class="item" onclick="openMemo()">📝 备忘录</div>
+      <div class="item" onclick="openBlog()">📝 玄福的日常（博客）</div>
   <div class="item" onclick="openAlbum()">🖼️ 相册</div>
   <div class="item" onclick="openForum()">🌐 春城小记论坛</div>
   <div class="item" id="startBone" style="display:none" onclick="openBone()">🦴 生之型</div>
@@ -163,6 +170,7 @@
   });
 
   // 导航函数
+  function openMemo() { window.location.href = 'memo.html'; }
   function openBlog() { window.location.href = 'blog/'; }
   function openAlbum() { window.location.href = 'album/'; }
   function openForum() { window.location.href = 'forum/'; }
