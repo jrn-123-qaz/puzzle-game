@@ -184,8 +184,8 @@ function updateLogin(){
 }
 
 function showProf(a){
-  const p=profs[a];if(!p)return;
-  document.getElementById('pc').innerHTML=`<h3>👤 ${a}</h3><div class="ps">发帖 ${p.posts}·注册 ${p.joined}</div><div class="pi"><p>${p.bio}</p><div class="sec${p.secret?' show':''}">${p.secret||''}</div></div><span class="cp" onclick="closeProf()">[关闭]</span>`;
+  const p=profs[a]||{posts:Math.floor(Math.random()*30)+5,joined:'2023',bio:'该用户未填写简介。'};
+  document.getElementById('pc').innerHTML='<h3>👤 '+a+'</h3><div class="ps">发帖 '+p.posts+'·注册 '+p.joined+'</div><div class="pi"><p>'+p.bio+'</p><div class="sec'+(p.secret?' show':'')+'">'+(p.secret||'')+'</div></div><span class="cp" onclick="closeProf()">[关闭]</span>';
   document.getElementById('po').classList.add('show');
 }
 function closeProf(){document.getElementById('po').classList.remove('show');}
