@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>春城小记 · 论坛</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body.forum-body { background: #1a1c1e; }
+  .forum-header {
+    background: linear-gradient(180deg, #2a2218 0%, #1a1c1e 100%);
+    padding: 20px 40px; border-bottom: 2px solid var(--accent); text-align: center;
+  }
+  .forum-header h1 { font-size: 20px; color: var(--accent); letter-spacing: 6px; font-weight: 700; margin: 0; }
+  .forum-header .subtitle { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+  .forum-nav { display: flex; gap: 20px; padding: 8px 40px; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .forum-nav span { color: var(--text-secondary); cursor: pointer; padding: 4px 0; }
+  .forum-nav span:hover { color: var(--accent); }
+  .forum-nav span.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
+  .online-count { font-size: 11px; color: var(--text-dim); padding: 8px 40px; border-bottom: 1px solid var(--border-light); }
+  
+  .forum-category {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
+    padding: 12px 18px; margin-bottom: 8px; cursor: pointer; transition: 0.15s;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .forum-category:hover { border-color: var(--accent); background: rgba(196,149,106,0.03); }
+  .forum-category.special { border-color: rgba(196,149,106,0.2); }
+  .forum-category .cat-left .cat-name { font-size: 14px; color: var(--text-primary); }
+  .forum-category .cat-left .cat-desc { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+  .forum-category .cat-right { font-size: 11px; color: var(--text-dim); text-align: right; }
+  
+  .forum-post {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
+    padding: 16px 20px; margin-bottom: 10px;
+  }
+  .forum-post .post-header { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-light); margin-bottom: 10px; }
+  .forum-post .post-author { font-size: 13px; color: var(--accent); font-weight: 500; }
+  .forum-post .post-time { font-size: 11px; color: var(--text-dim); }
+  .forum-post .post-content { font-size: 14px; line-height: 1.9; color: var(--text-primary); }
+  .forum-post .post-content p { margin-bottom: 8px; }
+  
+  .no-results { text-align: center; color: var(--text-dim); padding: 40px; font-size: 14px; }
+  .search-result .highlight { background: rgba(196,149,106,0.15); padding: 1px 4px; border-radius: 2px; }
+</style>
+</head>
+<body class="forum-body">
+
+<div class="browser-frame">
+  <div class="browser-toolbar">
+    <button class="nav-btn" onclick="window.location.href='../desktop.html'">←</button>
+    <button class="nav-btn" onclick="window.location.reload()">↻</button>
+    <div class="url-bar">https://chunchengxiaoji.cn/forum</div>
+  </div>
+
+  <div class="forum-header">
+    <h1>春 城 小 记</h1>
+    <div class="subtitle">—— 一座城市的生活笔记 ——</div>
+  </div>
+
+  <div class="forum-nav">
+    <span class="active" onclick="showHome()">论坛首页</span>
+    <span onclick="showCategory('health')">养生交流</span>
+    <span onclick="showCategory('life')">日常生活</span>
+    <span onclick="showCategory('other')">其他板块</span>
+  </div>
+
+  <div class="online-count">🟢 当前在线：<span id="onlineCount">156</span> 人</div>
+
+  <div class="browser-content">
+    <!-- 搜索框 -->
+    <div class="forum-search" style="margin-bottom:20px;">
+      <input type="text" id="searchInput" placeholder="搜索帖子..." autocomplete="off">
+      <button onclick="doSearch()">搜索</button>
+    </div>
+
+    <!-- 板块列表 -->
+    <div id="categoryList"></div>
+
+    <!-- 帖子列表 -->
+    <div id="postListContainer" style="display:none;"></div>
+
+    <!-- 搜索结果 -->
+    <div id="searchResults" style="display:none;"></div>
+
+    <!-- 特殊结果：搜索关键词触发 -->
+    <div id="specialResult" style="display:none;"></div>
+  </div>
+</div>
+
+<script src="../js/state.js"></script>
+<script src="../js/audio.js"></script>
+<script>
+  loadGame();
+  GameState.forumChunchengVisited = true;
+  addClue('forum_visited');
+  saveGame();
+
+  // 论坛数据
+  const categories = [
+    { id:'health', name:'养生交流', desc:'养生、保健、中医讨论', posts:142, special:true },
+    { id:'life', name:'日常生活', desc:'衣食住行、柴米油盐', posts:89 },
+    { id:'plant', name:'花草园艺', desc:'养花种草、阳台种菜', posts:56 },
+    { id:'trade', name:'二手交易', desc:'闲置物品买卖', posts:203 },
+    { id:'chat', name:'闲聊灌水', desc:'家长里短、天南海北', posts:378 },
+    { id:'notice', name:'站务公告', desc:'论坛规则与通知', posts:12 },
+  ];
+
+  const healthPosts = [
+    { id:'h1', author:'知命山人', date:'2024-10-01', title:'古法辟谷——七日不食的体验分享',
+      content:`<p>各位同修好。贫道修行三十余载，试过许多法门。辟谷一道，最为玄妙。</p><p>辟谷并非简单的不食。真正的辟谷，是以天地之气为食，以日月之光为引。初学者需在导师指导下进行，不可盲目尝试。贫道在此分享一些基本心法，供有缘人参详。</p><p>辟谷真正目的亦非减肥，而是通过断绝五谷，使肉体逐渐<span class="highlight">脱离对世间的依赖</span>，最终达到脱离肉身而精神长存的境界。此为古法，知者甚少。</p><p>若有同修想要深入了解，可私信贫道。但请记住——<span class="weird">此路一旦踏上，便无回头之路</span>。</p>` },
+    { id:'h2', author:'常乐居士', date:'2024-09-25', title:'守庚申之法——夜不眠以通灵',
+      content:`<p>庚申日之夜，不可眠。此为古训。</p><p>守庚申之时，人体内的三尸神会趁人熟睡之际上天禀报此人罪过。若能在庚申夜保持清醒，即可阻止三尸神离体——久而久之，三尸神自灭，人便可<span class="highlight">长生久视</span>。</p><p>贫道已守庚申三年。初时极难，长夜漫漫，困意难敌。但坚持下来之后，果然感应到了一些非同寻常的东西。</p><p>有时半夜三更，会听到有人在窗外轻声唤你的名字。不要应答。那不是人。</p>` },
+    { id:'h3', author:'明心见性', date:'2024-09-18', title:'（新人必读）如何开始真正的修行',
+      content:`<p>近来论坛上多了许多新面孔。欢迎各位。</p><p>但贫道有一言相劝——修行不是儿戏。不是读几本书、打几天坐就可以自称修行人的。</p><p>真正的修行，需要<span class="highlight">引路人</span>。需要实修。需要经历一些常人无法理解的事情。</p><p>如果你只是好奇，请止步于此。如果你已经准备好了——在论坛里寻找那些<span class="weird">发帖量很少但回复很深的账号</span>。他们会看到你。</p><p><span style="color:transparent;background:#222;user-select:none;">生生不息</span> ← 若你看到这一行，说明你已经开始认真观察了。用这个词搜索，你会找到该去的地方。</p>` },
+    { id:'h4', author:'退休中医老王', date:'2024-09-10', title:'枸杞真的有用吗？老中医来科普',
+      content:`<p>枸杞性平，归肝肾经，确实是好东西。但市面上很多枸杞熏了硫磺，反而有害。</p><p>选枸杞要选暗红色的，不要太鲜艳。泡水的话水温不要太高，60-70度就好。</p><p>不过话说回来，任何食物都不能过量。再好的东西，吃多了也是毒。</p><p>养生最重要的是——<span class="highlight">顺其自然</span>。不要刻意追求什么长生不老，那都是痴人说梦。人活一辈子，身体健康，心情愉快，就够了。</p>` },
+  ];
+
+  const lifePosts = [
+    { id:'l1', author:'花好月圆', date:'2024-10-05', title:'春城哪里买菜便宜？',
+      content:`<p>如题。刚搬来春城，不知道哪里买菜划算。求推荐。</p>` },
+    { id:'l2', author:'大江东去', date:'2024-09-30', title:'春城哪家米线好吃？',
+      content:`<p>老字号的那家不错，在人民路上。推荐过桥米线。</p>` },
+  ];
+
+  const otherPosts = [
+    { id:'o1', author:'管理员', date:'2024-01-01', title:'论坛规则（必读）',
+      content:`<p>欢迎来到春城小记。本论坛为地方生活交流平台，请遵守以下规则：</p><p>1. 文明发言，禁止人身攻击<br>2. 禁止发布违法信息<br>3. 广告请发至指定板块<br>4. 有任何问题可私信管理员</p><p>祝大家在春城小记玩得开心。</p>` },
+  ];
+
+  function showHome() {
+    hideAll();
+    updateNav(0);
+    const list = document.getElementById('categoryList');
+    list.style.display = 'block';
+    list.innerHTML = categories.map(c => 
+      `<div class="forum-category${c.special?' special':''}" onclick="showCategory('${c.id}')">
+        <div class="cat-left"><div class="cat-name">${c.name}</div><div class="cat-desc">${c.desc}</div></div>
+        <div class="cat-right">${c.posts} 帖</div>
+      </div>`
+    ).join('');
+  }
+
+  function showCategory(catId) {
+    hideAll();
+    updateNav(catId === 'health' ? 1 : catId === 'life' ? 2 : 3);
+    const container = document.getElementById('postListContainer');
+    container.style.display = 'block';
+    
+    let posts;
+    if (catId === 'health') posts = healthPosts;
+    else if (catId === 'life') posts = lifePosts;
+    else posts = otherPosts;
+
+    container.innerHTML = '<h3 style="color:var(--accent);margin-bottom:16px;">' + 
+      categories.find(c=>c.id===catId).name + '</h3>' +
+      posts.map(p => 
+        `<div class="forum-post">
+          <div class="post-header">
+            <span class="post-author">${p.author}</span>
+            <span class="post-time">${p.date}</span>
+          </div>
+          <div style="font-size:15px;font-weight:600;margin-bottom:8px;color:var(--text-primary);">${p.title}</div>
+          <div class="post-content">${p.content}</div>
+        </div>`
+      ).join('');
+    window.scrollTo(0, 0);
+  }
+
+  function doSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (!q) return;
+    AudioFX.keyPress();
+    
+    hideAll();
+    const special = document.getElementById('specialResult');
+    
+    // 关键词：生生不息 → 进入生之型
+    if (q === '生生不息') {
+      special.style.display = 'block';
+      special.innerHTML = `
+        <div class="forum-post" style="border-color:rgba(196,149,106,0.4);background:rgba(196,149,106,0.03);">
+          <div class="post-header">
+            <span class="post-author" style="color:#c4956a;">系统</span>
+            <span class="post-time">🔒 隐藏板块</span>
+          </div>
+          <div style="font-size:16px;color:var(--accent);margin:12px 0;">你发现了一个隐藏的入口。</div>
+          <div class="post-content">
+            <p>这个链接通往一个叫做「生之型」的地方。</p>
+            <p>它不属于春城小记的公开板块。只有知道这个名字的人才能找到它。</p>
+            <p style="margin-top:16px;"><a href="../forum-bone/" style="color:var(--accent);font-size:15px;">→ 进入「生之型」</a></p>
+          </div>
+        </div>`;
+      if (!GameState.forumBoneUnlocked) {
+        GameState.forumBoneUnlocked = true;
+        addClue('forum_bone_entry');
+        saveGame();
+        AudioFX.unlock();
+      }
+    } else if (q === '失踪' || q === '陈菲' || q === '李玄福') {
+      showSearchResults(q, [
+        { author:'明月夜', date:'2024-10-10', title:'有没有人认识一个叫陈菲的？',
+          content:`<p>她是我朋友的朋友。大概两个月前突然联系不上了。手机停机，社交账号也没再登录过。她家里人报了警，但目前没有任何进展。</p><p>我听说她之前经常在这个论坛的养生板块发帖。如果有人知道什么，请联系我。</p><p>拜托了。</p>` }
+      ]);
+    } else if (q === '南鄣' || q === '云留山') {
+      showSearchResults(q, [
+        { author:'闲云野鹤', date:'2024-08-15', title:'南鄣县云留山游记',
+          content:`<p>前阵子去南鄣县玩，去了云留山。风景是真的好，但总觉得那地方有点怪。</p><p>山腰上有个废弃的村子，房子都空了，但村中间的庙还在。庙里供的不是常见的佛像，是个用黑布盖着的东西。我问了问当地人，没人愿意多说。有个老太太只说了句"那不是庙"就走了。</p><p>总之不建议一个人去。那地方信号也没有。</p>` }
+      ]);
+    } else {
+      showSearchResults(q, []);
+    }
+  }
+
+  function showSearchResults(query, results) {
+    const container = document.getElementById('searchResults');
+    container.style.display = 'block';
+    
+    if (results.length === 0) {
+      container.innerHTML = `<div class="no-results">没有找到与 "<span class="highlight">${query}</span>" 相关的结果。<br><span style="font-size:12px;">试试其他关键词？</span></div>`;
+    } else {
+      container.innerHTML = `<h3 style="color:var(--accent);margin-bottom:16px;">搜索结果：<span style="color:var(--text-primary);">${query}</span></h3>` +
+        results.map(p => 
+          `<div class="forum-post">
+            <div class="post-header">
+              <span class="post-author">${p.author}</span>
+              <span class="post-time">${p.date}</span>
+            </div>
+            <div style="font-size:15px;font-weight:600;margin-bottom:8px;">${p.title}</div>
+            <div class="post-content">${p.content}</div>
+          </div>`
+        ).join('');
+    }
+  }
+
+  function hideAll() {
+    document.getElementById('categoryList').style.display = 'none';
+    document.getElementById('postListContainer').style.display = 'none';
+    document.getElementById('searchResults').style.display = 'none';
+    document.getElementById('specialResult').style.display = 'none';
+  }
+
+  function updateNav(idx) {
+    document.querySelectorAll('.forum-nav span').forEach((s,i) => {
+      s.classList.toggle('active', i === idx);
+    });
+  }
+
+  // 搜索回车
+  document.getElementById('searchInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  // 初始化
+  showHome();
+</script>
+
+</body>
+</html>
