@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>备忘录 · 春城往事</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: #f5f0e8; color: #3a3028; }
+  .browser-frame { background: #faf8f4; border-color: #e0d8cc; }
+  .browser-toolbar { background: #f0ebe0; border-bottom-color: #e0d8cc; }
+  .url-bar { background: #fff !important; border-color: #e0d8cc !important; color: #8a7a6a !important; }
+  .browser-content { padding: 24px 40px; }
+  .page-title { color: #3a3028; }
+  
+  .memo-container { max-width: 680px; margin: 0 auto; }
+  .memo-textarea {
+    width: 100%; min-height: 400px; background: #fffef8;
+    border: 2px solid #e0d8cc; border-radius: 8px; padding: 20px;
+    font-family: var(--font-serif); font-size: 15px; line-height: 2;
+    color: #3a3028; resize: vertical; outline: none; transition: 0.2s;
+    box-shadow: inset 0 1px 4px rgba(0,0,0,0.03);
+  }
+  .memo-textarea:focus { border-color: #4a7c59; box-shadow: inset 0 1px 4px rgba(0,0,0,0.03), 0 0 0 3px rgba(74,124,89,0.08); }
+  .memo-textarea::placeholder { color: #c0b8a8; }
+  
+  .memo-hint {
+    font-size: 12px; color: #a09080; margin-bottom: 12px; font-family: var(--font-sans);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .memo-saved { color: #4a7c59; font-size: 12px; opacity: 0; transition: 0.3s; font-family: var(--font-sans); }
+  .memo-saved.show { opacity: 1; }
+  
+  .memo-footer { margin-top: 16px; font-size: 11px; color: #c0b8a8; text-align: center; font-family: var(--font-sans); }
+</style>
+</head>
+<body>
+
+<div class="browser-frame">
+  <div class="browser-toolbar">
+    <button class="nav-btn" onclick="window.location.href='../desktop.html'" style="color:#6a5a4a;">←</button>
+    <button class="nav-btn" onclick="window.location.reload()" style="color:#6a5a4a;">↻</button>
+    <div class="url-bar">memo://notes</div>
+  </div>
+  <div class="browser-content">
+    <div class="memo-container">
+      <h2 class="page-title">📝 备忘录</h2>
+      <div class="memo-hint">
+        <span>在这里记录你发现的线索和密码。内容会自动保存。</span>
+        <span class="memo-saved" id="savedHint">✓ 已保存</span>
+      </div>
+      <textarea class="memo-textarea" id="memoText" placeholder="开始记录你的发现...&#10;&#10;例如：&#10;· 草稿箱密码：0715&#10;· 相册GPS坐标 → 清河镇&#10;· 春城小记搜索「长明引」→ 生之型&#10;· 生之型后台密码：八字真言&#10;· 大本营：青山县雾隐岭白溪村&#10;· 仪式日期：十月十五望日&#10;..."></textarea>
+      <div class="memo-footer">内容存储在本地浏览器中，不会上传到任何服务器。</div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/state.js"></script>
+<script>
+  const textarea = document.getElementById('memoText');
+  const savedHint = document.getElementById('savedHint');
+
+  // 读取之前保存的笔记
+  const saved = localStorage.getItem('springcity_memo');
+  if (saved) { textarea.value = saved; }
+
+  // 自动保存（输入后 1 秒）
+  let saveTimer;
+  textarea.addEventListener('input', () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      localStorage.setItem('springcity_memo', textarea.value);
+      savedHint.classList.add('show');
+      setTimeout(() => savedHint.classList.remove('show'), 2000);
+    }, 1000);
+  });
+
+  // Ctrl+S 手动保存
+  textarea.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+      e.preventDefault();
+      localStorage.setItem('springcity_memo', textarea.value);
+      savedHint.classList.add('show');
+      setTimeout(() => savedHint.classList.remove('show'), 2000);
+    }
+  });
+</script>
+
+</body>
+</html>
