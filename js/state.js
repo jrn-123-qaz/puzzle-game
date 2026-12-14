@@ -70,7 +70,8 @@ function clearSave() {
 
 // 检查是否有存档
 function hasSave() {
-  return localStorage.getItem('springcity_save') !== null;
+  try { return localStorage.getItem('springcity_save') !== null; }
+  catch(e) { return false; }
 }
 
 // 更新状态并自动保存
