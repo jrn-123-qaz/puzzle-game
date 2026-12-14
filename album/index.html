@@ -51,23 +51,25 @@ loadGame();
 
 const photos=[
   {name:'青龙湖植物园温室',desc:'温室里的热带植物',exif:'📷 2024-09-28 · 青龙湖植物园',
-   img:'https://picsum.photos/seed/greenhouse/600/400'},
+   style:'background:linear-gradient(135deg,#87CEEB,#7a9a5a);'},
   {name:'阳台上的薄荷',desc:'刚发芽的盆栽',exif:'📷 2024-09-18 · 家中阳台',
-   img:'https://picsum.photos/seed/pottedplant/600/400'},
+   style:'background:linear-gradient(135deg,#c8d8c0,#8a9a6a);'},
   {name:'同学聚会合影',desc:'老友聚餐',exif:'📷 2024-09-14 · 春城市中心',
-   img:'https://picsum.photos/seed/restaurant/600/400'},
+   style:'background:linear-gradient(135deg,#4a3a2a,#6a5a3a);'},
   {name:'白溪村远眺',desc:'青山县途中拍摄',exif:'📷 2024-09-20 · 青山县方向',
-   img:'https://picsum.photos/seed/mountainvillage/600/400'},
+   style:'background:linear-gradient(135deg,#8a9aaa,#5a6a4a);'},
   {name:'老宅内部',desc:'不允许拍照的地方',exif:'📷 2024-10-01 深夜 · 无GPS',
-   img:'https://picsum.photos/seed/darkness/600/400?grayscale'},
+   style:'background:linear-gradient(135deg,#0a0a14,#1a1010);'},
 ];
 
+const emojis = ['🌿🏛️','🪴☀️','👥🍽️','🏘️⛰️','🕯️🚪'];
+
 document.getElementById('grid').innerHTML=photos.map((p,i)=>
-  `<div class="card" onclick="showV(${i})"><div class="thumb"><img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f0ebe0;color:#a09080;font-size:14px;\\'>🖼️ 图片加载中...</div>'"></div><div class="info"><div class="n">${p.name}</div><div class="m">${p.desc}</div></div></div>`).join('');
+  `<div class="card" onclick="showV(${i})"><div class="thumb" style="${p.style};display:flex;align-items:center;justify-content:center;font-size:60px;">${emojis[i]}</div><div class="info"><div class="n">${p.name}</div><div class="m">${p.desc}</div></div></div>`).join('');
 
 function showV(i){
   const p=photos[i];
-  document.getElementById('vf').innerHTML=`<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.innerHTML='<div style=\\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#333;color:#999;\\'>🖼️ 图片无法加载</div>'">`;
+  document.getElementById('vf').innerHTML=`<div style="width:100%;height:100%;${p.style};display:flex;align-items:center;justify-content:center;font-size:100px;">${emojis[i]}</div>`;
   document.getElementById('vt').textContent=p.name;
   document.getElementById('ve').textContent=p.exif;
   document.getElementById('v').classList.add('show');
