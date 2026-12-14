@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>暗室回响 · 网页解密游戏</title>
+<style>
+  :root{
+    --bg:#07080d; --gold:#e8b04b; --amber:#ffcf6e; --text:#e9e6df;
+    --dim:#8b8f9c; --glow:rgba(232,176,75,.55); --danger:#e0524a; --ok:#57c785;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;background:radial-gradient(circle at 50% 15%,#141a30 0%,#07080d 62%);
+    color:var(--text);font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden;
+    user-select:none;
+  }
+
+  /* ===== 舞台 ===== */
+  .wrapper{position:relative;width:min(1120px,95vw);}
+  .stage{
+    position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;
+    background:
+      radial-gradient(ellipse at 30% 0%,rgba(232,176,75,.10),transparent 55%),
+      linear-gradient(180deg,#111726 0%,#0b0f1a 55%,#07080d 100%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.05),0 30px 70px rgba(0,0,0,.7);
+  }
+  /* 地板线 */
+  .stage::after{
+    content:"";position:absolute;left:0;right:0;bottom:24%;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  }
+  .vignette{
+    position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%,transparent 40%,rgba(0,0,0,.55) 100%);
+  }
+  .dust{position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.35),transparent),
+    radial-gradient(1px 1px at 70% 60%,rgba(255,255,255,.25),transparent),
+    radial-gradient(1px 1px at 45% 80%,rgba(255,255,255,.2),transparent),
+    radial-gradient(1px 1px at 85% 25%,rgba(255,255,255,.3),transparent);}
+
+  /* ===== 可交互物件 ===== */
+  .obj{
+    position:absolute;background:none;border:0;color:var(--text);cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;border-radius:12px;
+    font-family:inherit;transition:transform .18s ease,filter .18s ease;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6));
+    animation:floaty 4.5s ease-in-out infinite;
+  }
+  .obj .emoji{font-size:clamp(34px,5vw,60px);line-height:1;transition:filter .2s;}
+  .obj .label{
+    font-size:clamp(10px,1.1vw,13px);color:var(--dim);
+    background:rgba(8,10,16,.65);padding:2px 9px;border-radius:99px;
+    border:1px solid rgba(255,255,255,.07);white-space:nowrap;
+  }
+  .obj:hover{transform:scale(1.08) translateY(-3px);filter:drop-shadow(0 0 18px var(--glow));}
+  .obj:hover .emoji{filter:brightness(1.18) saturate(1.1);}
+  .obj:active{transform:scale(1.02);}
+  .obj.hidden{display:none;}
+  .obj.pulse .label{border-color:var(--gold);color:var(--amber);box-shadow:0 0 12px var(--glow);}
+
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+  /* 门特别处理 */
+  #objDoor .emoji{font-size:clamp(60px,9vw,110px);}
+  #objDoor{right:5%;bottom:10%;}
+  #objPhoto{left:9%;top:12%;}
+  #objLamp{left:55%;top:14%;}
+  #objDesk{left:26%;top:56%;}
+  #objDiary{left:38%;top:47%;}
+  .obj:hover{animation-play-state:paused;}
+
+  /* ===== 顶部 HUD ===== */
+  .hud{
+    position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;
+    align-items:center;pointer-events:none;z-index:5;
+  }
+  .hud .title{font-size:13px;letter-spacing:3px;color:var(--gold);opacity:.85;}
+  .hud .btns{pointer-events:auto;display:flex;gap:8px;}
+  .hud button{
+    background:rgba(18,22,34,.8);color:var(--text);border:1px solid rgba(255,255,255,.12);
+    padding:6px 13px;border-radius:9px;cursor:pointer;font-size:12.5px;font-family:inherit;
+    transition:.15s;
+  }
+  .hud button:hover{border-color:var(--gold);color:var(--amber);box-shadow:0 0 10px var(--glow);}
+
+  /* ===== 对话框 ===== */
+  .dialog{
+    position:absolute;left:50%;top:16%;transform:translateX(-50%) translateY(-8px);
+    width:min(520px,82%);background:rgba(14,18,28,.92);backdrop-filter:blur(8px);
+    border:1px solid rgba(232,176,75,.35);border-radius:14px;padding:16px 18px;z-index:20;
+    box-shadow:0 16px 50px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:.22s;
+  }
+  .dialog.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+  .dialog h3{margin:0 0 8px;font-size:15px;color:var(--gold);letter-spacing:1px;}
+  .dialog p{margin:0;font-size:14px;line-height:1.65;color:#d9d5cc;}
+  .dialog .close{margin-top:12px;display:inline-block;font-size:12px;color:var(--dim);cursor:pointer;}
+  .dialog .close:hover{color:var(--amber);}
+
+  /* ===== 密码键盘 ===== */
+  .keypad{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.96);
+    width:min(320px,86%);background:rgba(12,16,26,.97);backdrop-filter:blur(10px);
+    border:1px solid rgba(232,176,75,.4);border-radius:18px;padding:18px;z-index:30;
+    box-shadow:0 20px 70px rgba(0,0,0,.85),0 0 40px rgba(232,176,75,.12);
+    opacity:0;pointer-events:none;transition:.2s;
+  }
+  .keypad.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;}
+  .keypad h3{margin:0 0 4px;text-align:center;font-size:15px;color:var(--gold);letter-spacing:2px;}
+  .keypad .sub{margin:0 0 14px;text-align:center;font-size:11.5px;color:var(--dim);}
+  .slots{display:flex;gap:10px;justify-content:center;margin-bottom:16px;}
+  .slot{
+    width:44px;height:52px;border-radius:10px;border:1px solid rgba(255,255,255,.14);
+    background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;
+    font-size:24px;color:var(--amber);font-family:Consolas,monospace;transition:.12s;
+  }
+  .slot.filled{border-color:rgba(232,176,75,.6);box-shadow:inset 0 0 16px rgba(232,176,75,.15);}
+  .slot.err{animation:shake .32s;border-color:var(--danger);color:var(--danger);}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+  .pad button{
+    background:rgba(30,36,54,.9);border:1px solid rgba(255,255,255,.08);color:var(--text);
+    font-size:20px;font-family:Consolas,monospace;padding:13px 0;border-radius:11px;cursor:pointer;
+    transition:.12s;
+  }
+  .pad button:hover{background:rgba(44,52,78,.95);border-color:rgba(232,176,75,.4);}
+  .pad button:active{transform:scale(.95);}
+  .pad .fn{font-size:13px;font-family:inherit;color:var(--dim);}
+  .pad .ok{color:var(--ok);border-color:rgba(87,199,133,.35);}
+  .pad .ok:hover{background:rgba(87,199,133,.15);}
+  .keypad .quit{display:block;margin:12px auto 0;background:none;border:0;color:var(--dim);
+    font-size:12px;cursor:pointer;font-family:inherit;}
+  .keypad .quit:hover{color:var(--amber);}
+
+  /* ===== 全屏遮罩:开场 / 结局 ===== */
+  .cover{
+    position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:30px;
+    background:rgba(5,6,10,.96);backdrop-filter:blur(6px);transition:.35s;
+  }
+  .cover.hide{opacity:0;pointer-events:none;}
+  .cover h1{font-size:clamp(22px,3.4vw,34px);letter-spacing:6px;color:var(--gold);margin:0 0 10px;
+    text-shadow:0 0 30px var(--glow);}
+  .cover .tag{letter-spacing:4px;font-size:12px;color:var(--dim);margin-bottom:22px;}
+  .cover p{max-width:560px;line-height:1.9;font-size:14.5px;color:#cfcac0;margin:0 0 26px;}
+  .cover button{
+    background:linear-gradient(180deg,#2a3147,#1c2233);border:1px solid rgba(232,176,75,.5);
+    color:var(--amber);font-size:15px;letter-spacing:2px;padding:13px 38px;border-radius:12px;
+    cursor:pointer;font-family:inherit;transition:.18s;box-shadow:0 0 22px rgba(232,176,75,.18);
+  }
+  .cover button:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(232,176,75,.4);}
+  .ending .big{font-size:clamp(26px,4vw,40px);color:var(--ok);letter-spacing:4px;
+    text-shadow:0 0 30px rgba(87,199,133,.5);margin-bottom:14px;}
+
+  .footnote{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10.5px;
+    color:rgba(139,143,156,.45);letter-spacing:1px;pointer-events:none;}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="stage" id="stage">
+    <div class="dust"></div>
+    <div class="vignette"></div>
+
+    <!-- HUD -->
+    <div class="hud">
+      <div class="title">暗 室 回 响</div>
+      <div class="btns">
+        <button id="btnHint">💡 提示</button>
+        <button id="btnReset">↻ 重来</button>
+      </div>
+    </div>
+
+    <!-- 物件 -->
+    <button class="obj" id="objPhoto"><span class="emoji">🖼️</span><span class="label">墙上的照片</span></button>
+    <button class="obj" id="objLamp"><span class="emoji">💡</span><span class="label">台灯</span></button>
+    <button class="obj" id="objDesk"><span class="emoji">🗄️</span><span class="label">书桌抽屉</span></button>
+    <button class="obj hidden" id="objDiary"><span class="emoji">📔</span><span class="label">一本日记</span></button>
+    <button class="obj" id="objDoor"><span class="emoji">🚪</span><span class="label">铁门 · 密码锁</span></button>
+
+    <!-- 对话框 -->
+    <div class="dialog" id="dialog">
+      <h3 id="dlgTitle"></h3>
+      <p id="dlgBody"></p>
+      <span class="close" id="dlgClose">[ 点击关闭 ]</span>
+    </div>
+
+    <!-- 密码键盘 -->
+    <div class="keypad" id="keypad">
+      <h3 id="kpTitle">密码锁</h3>
+      <p class="sub" id="kpSub">输入 4 位数字</p>
+      <div class="slots" id="slots"></div>
+      <div class="pad" id="pad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button class="fn" data-k="clear">清除</button>
+        <button data-k="0">0</button>
+        <button class="fn ok" data-k="enter">确认</button>
+      </div>
+      <button class="quit" id="kpQuit">离开</button>
+    </div>
+
+    <!-- 开场 -->
+    <div class="cover" id="coverStart">
+      <h1>暗 室 回 响</h1>
+      <div class="tag">ECHOES　IN　THE　DARK</div>
+      <p>午夜零点，你在一间陌生的上锁档案室里醒来。<br>
+         没有手机信号，门上有电子密码锁，桌上摆着一盏快要熄灭的台灯。<br>
+         墙上似乎有什么……找出线索，解开密码，逃出去。</p>
+      <button id="btnStart">进 入 档 案 室</button>
+    </div>
+
+    <!-- 结局 -->
+    <div class="cover hide" id="coverWin">
+      <div class="ending"><div class="big">🔓 你逃出来了</div></div>
+      <p>铁门"咔哒"一声弹开。走廊尽头透进清晨的微光。<br>
+         你回头看了一眼——那张照片背面，还写着一个人的名字。</p>
+      <button id="btnAgain">再 玩 一 次</button>
+    </div>
+
+    <div class="footnote">DECRYPTION GAME　·　单文件网页版</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ========== 状态 ========== */
+  const state = {
+    started:false,
+    viewedPhoto:false,
+    viewedLamp:false,
+    drawerOpen:false,
+    readDiary:false,
+    solved:false
+  };
+
+  const DRAWER_CODE = "1987";   // 抽屉密码：照片年份
+  const DOOR_CODE   = "0512";   // 门禁密码：照片上的月与日
+
+  /* ========== 元素 ========== */
+  const $ = id => document.getElementById(id);
+  const dialog = $("dialog"), dlgTitle = $("dlgTitle"), dlgBody = $("dlgBody");
+  const keypad = $("keypad"), kpTitle = $("kpTitle"), kpSub = $("kpSub");
+  const slots = $("slots"), pad = $("pad");
+  const objDiary = $("objDiary");
+
+  /* ========== 对话框 ========== */
+  function showDialog(title, body){
+    dlgTitle.textContent = title;
+    dlgBody.innerHTML = body;
+    dialog.classList.add("show");
+  }
+  function closeDialog(){ dialog.classList.remove("show"); }
+  $("dlgClose").onclick = closeDialog;
+
+  /* ========== 键盘输入 ========== */
+  let kpKind = null;   // 'drawer' | 'door'
+  let kpVal = "";
+
+  function renderSlots(){
+    slots.innerHTML = "";
+    for(let i=0;i<4;i++){
+      const s = document.createElement("div");
+      s.className = "slot" + (i < kpVal.length ? " filled" : "");
+      s.textContent = kpVal[i] || "";
+      slots.appendChild(s);
+    }
+  }
+
+  function openKeypad(kind){
+    kpKind = kind;
+    kpVal = "";
+    if(kind === "drawer"){
+      kpTitle.textContent = "抽屉 · 四位密码锁";
+      kpSub.textContent = "沿着锁孔的划痕，需要四个数字";
+    }else{
+      kpTitle.textContent = "铁门 · 电子密码锁";
+      kpSub.textContent = "输入四位门禁密码";
+    }
+    renderSlots();
+    keypad.classList.add("show");
+    closeDialog();
+  }
+  function closeKeypad(){ keypad.classList.remove("show"); }
+  $("kpQuit").onclick = closeKeypad;
+
+  function flashError(){
+    [...slots.children].forEach(s => {
+      s.classList.add("err");
+      setTimeout(()=>s.classList.remove("err"), 360);
+    });
+    kpVal = "";
+    setTimeout(renderSlots, 60);
+  }
+
+  function pressKey(k){
+    if(k === "clear"){ kpVal=""; renderSlots(); return; }
+    if(k === "enter"){ submit(); return; }
+    if(kpVal.length >= 4 || !/^\d$/.test(k)) return;
+    kpVal += k;
+    renderSlots();
+  }
+
+  pad.addEventListener("click", e=>{
+    const btn = e.target.closest("button");
+    if(!btn) return;
+    pressKey(btn.dataset.k);
+  });
+
+  function submit(){
+    if(kpVal.length < 4){ flashError(); return; }
+
+    if(kpKind === "drawer"){
+      if(kpVal === DRAWER_CODE){
+        state.drawerOpen = true;
+        closeKeypad();
+        objDiary.classList.remove("hidden");
+        objDiary.classList.add("pulse");
+        document.getElementById("objDesk").querySelector(".label").textContent = "书桌抽屉（已开）";
+        showDialog("咔哒……", "抽屉开了。里面静静躺着一本<b>旧日记</b>，上面落了薄薄一层灰。<br><br>（点击桌上的日记查看）");
+      }else{
+        flashError();
+      }
+    }
+    else if(kpKind === "door"){
+      if(kpVal === DOOR_CODE){
+        state.solved = true;
+        closeKeypad();
+        setTimeout(()=>{ $("coverWin").classList.remove("hide"); }, 200);
+      }else{
+        flashError();
+      }
+    }
+  }
+
+  /* ========== 物件交互 ========== */
+  $("objPhoto").onclick = ()=>{
+    state.viewedPhoto = true;
+    showDialog("墙上的照片",
+      "你摘下相框，翻到背面。背面用钢笔写着一行小字：<br><br>" +
+      "<span style='color:#ffcf6e;font-size:16px;letter-spacing:1px'>「1987 年 5 月 12 日 —— 我们相遇的那天」</span><br><br>" +
+      "照片正面是两个人的合影，笑容模糊在泛黄的相纸里。");
+    $("objPhoto").classList.remove("pulse");
+  };
+
+  $("objLamp").onclick = ()=>{
+    state.viewedLamp = true;
+    showDialog("台灯",
+      "老式台灯忽明忽暗，灯罩上有一小块焦痕。<br>灯座下压着一张便利贴，但字迹已经被热气烤得看不清了……<br><br>（这似乎只是环境线索）");
+  };
+
+  $("objDesk").onclick = ()=>{
+    if(state.drawerOpen){
+      showDialog("书桌抽屉", "抽屉已经打开了。里面除了那本日记，只剩一些没用的旧报纸。");
+    }else{
+      openKeypad("drawer");
+    }
+  };
+
+  objDiary.onclick = ()=>{
+    if(!state.drawerOpen){ showDialog("一本日记", "抽屉还锁着，你打不开它。"); return; }
+    state.readDiary = true;
+    objDiary.classList.remove("pulse");
+    showDialog("旧日记 · 最后一页",
+      "日记的最后一页，字迹急促：<br><br>" +
+      "<span style='color:#ffcf6e'>「如果有一天我被困在这里——记住，真正的密码不是年份，而是<b>那一天的月份和日子</b>，连起来读。」</span><br><br>" +
+      "（月份在前，日子在后，一共四位数字）");
+  };
+
+  $("objDoor").onclick = ()=>{
+    if(state.solved){
+      $("coverWin").classList.remove("hide");
+      return;
+    }
+    openKeypad("door");
+  };
+
+  /* ========== 提示 ========== */
+  $("btnHint").onclick = ()=>{
+    let t;
+    if(!state.viewedPhoto){
+      t = "房间里有些东西可以仔细看看。比如墙上那张照片？";
+    }else if(!state.drawerOpen){
+      t = "照片背面记着「1987 年 5 月 12 日」。书桌抽屉是四位数字锁——锁上常年摩擦的位置，会不会就是<b>那个年份</b>？";
+    }else if(!state.readDiary){
+      t = "抽屉已经打开了，里面那本日记值得翻开看看。";
+    }else if(!state.solved){
+      t = "日记说：真正的密码是<b>那一天的月份和日子</b>，连起来，一共四位。想想照片上的日期……";
+    }else{
+      t = "你已经逃出去了。";
+    }
+    showDialog("💡 提示", t);
+  };
+
+  /* ========== 重来 ========== */
+  function resetGame(){
+    Object.assign(state, {started:true,viewedPhoto:false,viewedLamp:false,drawerOpen:false,readDiary:false,solved:false});
+    kpKind=null; kpVal="";
+    closeKeypad(); closeDialog();
+    objDiary.classList.add("hidden");
+    objDiary.classList.remove("pulse");
+    document.getElementById("objDesk").querySelector(".label").textContent = "书桌抽屉";
+    $("coverWin").classList.add("hide");
+    $("coverStart").classList.add("hide");
+    $("objPhoto").classList.add("pulse");
+  }
+  $("btnReset").onclick = ()=>{ if(confirm("确定要重新开始吗？")) resetGame(); };
+  $("btnAgain").onclick = resetGame;
+
+  /* ========== 开场 ========== */
+  $("btnStart").onclick = ()=>{
+    state.started = true;
+    $("coverStart").classList.add("hide");
+    $("objPhoto").classList.add("pulse");
+    setTimeout(()=>{
+      showDialog("午夜 · 零点零七分",
+        "你在档案室的椅子上醒来，头很痛。<br>门锁着，窗户钉死。桌上有一盏台灯，墙上挂着一张照片。<br><br>先看看四周有什么线索吧。");
+    }, 500);
+  };
+
+  // 点击背景关闭对话框
+  $("stage").addEventListener("click", e=>{
+    if(e.target.id === "stage" || e.target.classList.contains("vignette") || e.target.classList.contains("dust")){
+      closeDialog();
+    }
+  });
+
+})();
+</script>
+</body>
+</html>
