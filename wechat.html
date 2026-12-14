@@ -172,7 +172,8 @@ function renderList() {
   
   chats.forEach(c => {
     const isUnlocked = !c.unlockCond || 
-      (c.unlockCond === 'bone' && GameState.forumBoneUnlocked);
+      (c.unlockCond === 'bone' && GameState.forumBoneUnlocked) ||
+      (c.unlockCond === 'death' && GameState.forumDeathUnlocked);
     
     const div = document.createElement('div');
     div.className = 'chat-item' + (activeChat === c.id ? ' active' : '');
