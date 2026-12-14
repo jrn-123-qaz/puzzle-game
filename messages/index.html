@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>未发出的消息 · 春城往事</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: #1a1c1e; }
+  .email-container { max-width: 680px; margin: 0 auto; }
+  .email-header {
+    border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px;
+  }
+  .email-header .field { font-size: 12px; color: var(--text-dim); margin-bottom: 4px; font-family: var(--font-sans); }
+  .email-header .field span { color: var(--text-secondary); }
+  
+  .email-body { font-size: 15px; line-height: 2.1; color: var(--text-primary); }
+  .email-body p { margin-bottom: 16px; }
+  
+  .email-draft { 
+    background: rgba(139,58,58,0.06); border: 1px dashed rgba(139,58,58,0.25);
+    border-radius: 8px; padding: 16px 20px; margin: 20px 0;
+    font-size: 12px; color: var(--text-dim); font-family: var(--font-sans);
+  }
+  
+  .forum-pm {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 16px 20px; margin-bottom: 12px;
+  }
+  .forum-pm .pm-header { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border-light); margin-bottom: 10px; }
+  .forum-pm .pm-from { font-size: 13px; color: var(--accent); }
+  .forum-pm .pm-time { font-size: 11px; color: var(--text-dim); }
+  .forum-pm .pm-body { font-size: 14px; line-height: 1.8; color: var(--text-primary); }
+  
+  .action-btn {
+    display: block; margin: 30px auto; padding: 14px 36px;
+    background: var(--accent); color: #1a1a1a; border: none; border-radius: 8px;
+    font-size: 15px; font-family: var(--font-sans); cursor: pointer; letter-spacing: 2px;
+    font-weight: 600; transition: 0.2s; text-align: center; text-decoration: none;
+  }
+  .action-btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+  
+  .tabs { display: flex; gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border); }
+  .tab { padding: 8px 16px; cursor: pointer; font-size: 13px; color: var(--text-dim); border-bottom: 2px solid transparent; font-family: var(--font-sans); transition: 0.15s; }
+  .tab:hover { color: var(--text-primary); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="browser-frame">
+  <div class="browser-toolbar">
+    <button class="nav-btn" onclick="window.location.href='../desktop.html'">←</button>
+    <button class="nav-btn" onclick="window.location.reload()">↻</button>
+    <div class="url-bar">mail://drafts/</div>
+  </div>
+
+  <div class="browser-content">
+    <h2 class="page-title">未发出的消息</h2>
+    <p class="page-subtitle">李玄福的草稿箱 · 最后一封邮件 · 论坛私信记录</p>
+
+    <div class="tabs">
+      <span class="tab active" onclick="switchTab('email', this)">📧 草稿邮件</span>
+      <span class="tab" onclick="switchTab('pm', this)">💬 论坛私信</span>
+    </div>
+
+    <div class="email-container">
+      <!-- 草稿邮件 -->
+      <div id="tabEmail">
+        <div class="email-header">
+          <div class="field">发件人：<span>李玄福 &lt;xuanfu.li@mail.com&gt;</span></div>
+          <div class="field">收件人：<span>姜帅 &lt;jiangshuai@mail.com&gt;</span></div>
+          <div class="field">主题：<span>（无主题）</span></div>
+          <div class="field">日期：<span>2024年10月7日 03:42</span></div>
+        </div>
+
+        <div class="email-draft">⚠ 此邮件保存于草稿箱，从未发出。</div>
+
+        <div class="email-body">
+          <p>姜帅：</p>
+
+          <p>我不知道这封邮件你能不能看到。现在是凌晨三点多，我坐在电脑前面，刚才发现博客后台有异常登录记录。不是我的IP。是他们。</p>
+
+          <p>我应该早点跟你说的。但我一直觉得这些事情太荒唐，说出来没人会信。而且——我怕把你也卷进来。</p>
+
+          <p>但现在我没有别的选择了。</p>
+
+          <p>我再说一遍，虽然你在博客里应该已经看到了：</p>
+
+          <p style="color:var(--accent);margin:20px 0;padding-left:20px;border-left:2px solid var(--accent);">
+            春城小记 → 搜索「生生不息」→ 生之型 → 管理后台 → 八字真言「普世广愿惠慈长生」→ 死之寂
+          </p>
+
+          <p>这一切的终点是一个地方——<span style="color:#c4956a;font-weight:600;">南鄣县，云留山</span>。山腰上有一个废弃的村子。村里有一座不是庙的庙。那里就是他们的大本营。</p>
+
+          <p>十月十五，望日。那天他们要举行仪式。名单上有五个人——我、陈菲、宋青云、张豪，还有一个叫清水芙蓉的女孩。</p>
+
+          <p>我不知道陈菲、宋青云和张豪现在怎么样了。但我知道，如果我们什么都不做，十月十五之后，死之寂的名单上又会多五个名字。</p>
+
+          <p>姜帅，现在你有两个选择。</p>
+
+          <p><span style="color:var(--accent);font-weight:600;">选择一：报警。</span>把你找到的所有证据——博客、相册、论坛——交给警察。让他们去云留山。</p>
+
+          <p><span style="color:var(--danger);font-weight:600;">选择二：不要来找我。</span>忘了这些事，忘了春城小记，忘了生之型和死之寂。忘了我。继续过你的生活。如果你来了，我怕你在云留山的森林里迷路——或者更糟。</p>
+
+          <p>选择权在你手里。</p>
+
+          <p>最后一件事——如果你看到了这封邮件，去了云留山，在庙的后面有一棵老槐树。树下埋着我搜集的所有证据原件。我把它们藏在那里，他们找不到。</p>
+
+          <p>姜帅，保重。</p>
+
+          <p style="text-align:right;color:var(--text-dim);">—— 玄福</p>
+          <p style="text-align:right;color:var(--text-dim);">2024年10月7日，凌晨三点四十七分</p>
+        </div>
+
+        <a class="action-btn" href="../endings/" id="btnEndings" style="display:none;">
+          ✉️ 做出你的选择
+        </a>
+      </div>
+
+      <!-- 论坛私信 -->
+      <div id="tabPM" style="display:none;">
+        <div class="forum-pm">
+          <div class="pm-header">
+            <span class="pm-from">知命山人 → 温水青（李玄福）</span>
+            <span class="pm-time">2024-08-05</span>
+          </div>
+          <div class="pm-body">
+            <p>同修你好。看了你在养生板块发的帖子，感到你的资质非同一般。请问你是否愿意深入了解真正的修行之道？</p>
+            <p>如果感兴趣，请回复此消息。我会引导你进入更高层次的学习。</p>
+            <p>记住——<span style="color:#a08060;">此路一旦踏上，便无回头之路。</span></p>
+          </div>
+        </div>
+
+        <div class="forum-pm">
+          <div class="pm-header">
+            <span class="pm-from">温水青（李玄福） → 知命山人</span>
+            <span class="pm-time">2024-08-06</span>
+          </div>
+          <div class="pm-body">
+            <p>你好。我确实对修行很感兴趣。但是你说的"更高层次"是指什么？我之前接触的都是一些基础的养生知识，不知道能不能跟上。</p>
+          </div>
+        </div>
+
+        <div class="forum-pm">
+          <div class="pm-header">
+            <span class="pm-from">知命山人 → 温水青</span>
+            <span class="pm-time">2024-08-07</span>
+          </div>
+          <div class="pm-body">
+            <p>基础的养生只是入门。真正的修行关乎生命的本质——关于如何超越肉身的限制。天尊说过，人的寿命上限远不止百年。关键在于找到正确的法门。</p>
+            <p>如果你准备好了，下次我会告诉你如何进入更深次的修行圈子。那里的人和你一样，都是被选中的人。</p>
+            <p>对了——用"生生不息"这个关键词可以找到入口。但不要告诉别人。这是给有缘人的。</p>
+          </div>
+        </div>
+
+        <div class="forum-pm" style="border-color:rgba(139,58,58,0.3);">
+          <div class="pm-header">
+            <span class="pm-from" style="color:#8b5a4a;">温水青（李玄福） → 知命山人（未发出）</span>
+            <span class="pm-time">2024-10-04 · 草稿</span>
+          </div>
+          <div class="pm-body" style="color:#8b6a5a;">
+            <p>知命山人。我今天看到了死之寂的名单。</p>
+            <p>那些人——陈志远、刘晓芳、王建国——他们不是"归位"了对吗？他们死了。</p>
+            <p>你一直在骗我。</p>
+            <p>我不会再回复你了。如果你看到这条消息——离我远点。离我家人远点。</p>
+            <p>我已经把所有证据都留下了。如果我出了什么事，会有人知道的。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/state.js"></script>
+<script src="../js/audio.js"></script>
+<script>
+  loadGame();
+  
+  GameState.messagesRead = true;
+  GameState.draftEmailFound = true;
+  addClue('draft_email');
+  addClue('location_revealed');
+  saveGame();
+
+  // 显示结局按钮（解锁条件：已访问死之寂）
+  if (GameState.forumDeathUnlocked) {
+    document.getElementById('btnEndings').style.display = 'block';
+  }
+
+  function switchTab(tab, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('tabEmail').style.display = tab === 'email' ? 'block' : 'none';
+    document.getElementById('tabPM').style.display = tab === 'pm' ? 'block' : 'none';
+    AudioFX.click();
+  }
+</script>
+
+</body>
+</html>
