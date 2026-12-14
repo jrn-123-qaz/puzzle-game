@@ -12,101 +12,92 @@
   .browser-content { padding: 24px 40px; }
   .page-title { color: #3a3028; }
   .page-subtitle { color: #a09080; }
-  .section-title { color: #4a7c59; border-bottom-color: #e0d8cc; }
   
-  .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+  .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
   .album-item {
     background: #fff; border: 1px solid #e0d8cc; border-radius: 10px;
     overflow: hidden; cursor: pointer; transition: 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.04);
   }
   .album-item:hover { border-color: #4a7c59; transform: translateY(-3px); box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
-  .album-item .thumb { height: 180px; position: relative; overflow: hidden; }
+  .album-item .thumb { height: 200px; position: relative; overflow: hidden; }
   .album-item .info { padding: 12px 16px; }
   .album-item .info .name { font-size: 13px; color: #3a3028; font-weight: 600; }
   .album-item .info .meta { font-size: 11px; color: #a09080; margin-top: 2px; }
-  .album-item.locked { opacity: 0.7; }
-  .album-item.locked .thumb::after { content: '🔒'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 40px; background: rgba(0,0,0,0.6); color: #fff; }
-  .album-item.deleted { opacity: 0.5; border-style: dashed; }
-  .album-item.deleted .thumb { filter: grayscale(0.8) blur(2px); }
-
-  /* ===== CSS 插图 ===== */
+  
+  /* CSS 插画 */
   .img-greenhouse {
-    background: linear-gradient(180deg, #87CEEB 0%, #b8d8e8 40%, #7a9a5a 60%, #5a7a3a 100%);
-    position: relative;
+    background: linear-gradient(180deg, #87CEEB 0%, #b0d4e8 35%, #c8d8c0 55%, #6a8a4a 65%, #4a6a2a 100%); position: relative;
   }
   .img-greenhouse::before {
-    content: ''; position: absolute; inset: 0;
-    background: 
-      radial-gradient(ellipse at 30% 70%, #4a7a2a 0%, transparent 40%),
-      radial-gradient(ellipse at 60% 65%, #3a6a1a 0%, transparent 35%),
-      radial-gradient(ellipse at 80% 75%, #5a8a3a 0%, transparent 30%),
-      radial-gradient(ellipse at 15% 55%, #6a9a4a 0%, transparent 25%);
-  }
-  .img-greenhouse::after {
-    content: '🌿'; position: absolute; bottom: 15px; left: 30%; font-size: 50px; opacity: 0.8;
+    content:'';position:absolute;inset:0;
+    background:radial-gradient(ellipse 80px 120px at 25% 80%,#3a6a1a 0%,transparent 70%),
+    radial-gradient(ellipse 60px 100px at 45% 75%,#4a7a2a 0%,transparent 65%),
+    radial-gradient(ellipse 90px 140px at 70% 82%,#3a5a18 0%,transparent 70%),
+    radial-gradient(ellipse 50px 80px at 55% 70%,#5a8a3a 0%,transparent 60%),
+    radial-gradient(circle 8px at 28% 68%,#ff6699 0%,transparent 70%),
+    radial-gradient(circle 6px at 42% 65%,#ff9966 0%,transparent 70%),
+    radial-gradient(circle 7px at 65% 72%,#ff6699 0%,transparent 70%);
   }
   .img-plant {
-    background: linear-gradient(180deg, #d4c8a0 0%, #c8b890 30%, #8a7a5a 70%, #6a5a3a 100%);
+    background: linear-gradient(180deg, #e8dcc0 0%, #d4c8a0 25%, #c8b890 40%, #b0a080 60%, #8a7a5a 100%); position: relative;
   }
   .img-plant::before {
-    content: '🪴'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-size: 70px;
+    content:'';position:absolute;bottom:0;left:30%;width:40%;height:70%;
+    background:linear-gradient(180deg,#c87040 0%,#a05830 100%) 50% 85%/80px 40px no-repeat,
+    linear-gradient(90deg,#4a8a2a 0%,#5a9a3a 100%) 48% 55%/4px 100px no-repeat;
+  }
+  .img-plant::after {
+    content:'';position:absolute;top:15%;left:25%;width:50%;height:55%;
+    background:radial-gradient(ellipse 30px 20px at 35% 20%,#5a9a3a 0%,transparent 70%),
+    radial-gradient(ellipse 35px 25px at 50% 15%,#4a8a2a 0%,transparent 70%);
   }
   .img-group {
-    background: linear-gradient(180deg, #4a3a2a 0%, #5a4a3a 40%, #6a5a3a 100%);
-    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, #5a4a3a 0%, #4a3a2a 40%, #3a2a1a 100%); position: relative;
   }
-  .img-group::before { content: '👥'; font-size: 60px; }
-  
+  .img-group::before {
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,#8a6a4a 0%,#6a4a2a 100%) 0 70%/100% 30% no-repeat,
+    radial-gradient(circle at 50% 20%,rgba(255,200,100,0.15) 0%,transparent 60%);
+  }
   .img-village {
-    background: linear-gradient(180deg, #8a9ab0 0%, #9ab0c0 30%, #6a7a4a 55%, #4a5a2a 70%, #3a4a1a 100%);
-    position: relative;
+    background: linear-gradient(180deg, #7a8a9a 0%, #9aaa9a 45%, #5a6a3a 60%, #3a4a1a 100%); position: relative;
   }
   .img-village::before {
-    content: ''; position: absolute; inset: 0;
-    background:
-      /* mountains */
-      linear-gradient(135deg, transparent 45%, #5a6a7a 45%, #5a6a7a 55%, transparent 55%) 0 30% / 100% 40% no-repeat,
-      linear-gradient(225deg, transparent 45%, #4a5a6a 45%, #4a5a6a 55%, transparent 55%) 0 30% / 100% 40% no-repeat;
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(190deg,transparent 38%,#6a7a8a 38%,#6a7a8a 42%,transparent 42%) 0 20%/100% 35% no-repeat,
+    linear-gradient(180deg,#6a5a4a 0%,#5a4a3a 100%) 30% 58%/25px 40px no-repeat,
+    linear-gradient(180deg,#7a6a5a 0%,#6a5a3a 100%) 55% 55%/20px 50px no-repeat;
   }
-  .img-village::after { content: '🏘️'; position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); font-size: 40px; }
-  
   .img-temple {
-    background: linear-gradient(180deg, #1a1a2a 0%, #0a0a1a 100%);
-    display: flex; align-items: center; justify-content: center; position: relative;
+    background: #0a0a14; position: relative;
   }
-  .img-temple::before { content: '⛩️'; font-size: 60px; }
+  .img-temple::before {
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(180deg,#1a1a2a 0%,#151520 100%) 30% 30%/40% 50% no-repeat,
+    radial-gradient(ellipse at 50% 60%,#080810 0%,#0a0a14 100%) 35% 35%/30% 40% no-repeat;
+  }
   .img-temple::after {
-    content: ''; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-    width: 10px; height: 10px; background: #ff6600; border-radius: 50%;
-    box-shadow: 0 0 20px 5px rgba(255,100,0,0.6), 0 0 40px 10px rgba(255,60,0,0.3);
-    animation: flickerLight 2s ease-in-out infinite;
+    content:'';position:absolute;bottom:38%;left:50%;transform:translateX(-50%);
+    width:14px;height:14px;background:#ff6600;border-radius:50%;
+    box-shadow:0 0 25px 8px rgba(255,80,0,0.5),0 0 50px 15px rgba(255,40,0,0.25);
+    animation:flickerLight 2.5s ease-in-out infinite;
   }
-  @keyframes flickerLight { 0%,100%{opacity:1} 50%{opacity:0.5} }
-  
-  .img-broken {
-    background: #1a1a1a;
-    background-image: 
-      repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(255,255,255,0.02) 5px, rgba(255,255,255,0.02) 10px);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .img-broken::before { content: '💔'; font-size: 50px; filter: grayscale(1); opacity: 0.5; }
+  @keyframes flickerLight { 0%,100%{opacity:1;box-shadow:0 0 25px 8px rgba(255,80,0,0.5)} 40%{opacity:0.3;box-shadow:0 0 10px 3px rgba(255,80,0,0.2)} 60%{opacity:0.9} }
 
-  /* 照片查看器 */
   .photo-viewer {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 2000;
-    display: none; align-items: center; justify-content: center; flex-direction: column;
+    position:fixed;inset:0;background:rgba(0,0,0,0.94);z-index:2000;
+    display:none;align-items:center;justify-content:center;flex-direction:column;
   }
-  .photo-viewer.show { display: flex; }
+  .photo-viewer.show { display:flex; }
   .photo-frame {
-    width: 500px; max-width: 80vw; height: 350px; max-height: 50vh;
-    border-radius: 12px; overflow: hidden; border: 4px solid #3a3028;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    width:600px;max-width:90vw;height:400px;max-height:55vh;
+    border-radius:12px;overflow:hidden;border:4px solid #5a4a3a;
+    box-shadow:0 20px 80px rgba(0,0,0,0.7);position:relative;
   }
-  .photo-viewer .photo-title { color: #fff; font-size: 18px; margin-top: 16px; }
-  .photo-viewer .photo-exif { color: #a09080; font-size: 12px; margin-top: 8px; font-family: var(--font-mono); max-width: 500px; text-align: center; line-height: 1.8; }
-  .photo-viewer .close-btn { margin-top: 20px; color: #a09080; cursor: pointer; font-size: 14px; font-family: var(--font-sans); }
-  .photo-viewer .close-btn:hover { color: #fff; }
+  .photo-viewer .photo-title { color:#fff;font-size:18px;margin-top:16px; }
+  .photo-viewer .photo-exif { color:#a09080;font-size:12px;margin-top:8px;font-family:var(--font-mono);max-width:600px;text-align:center;line-height:1.8; }
+  .photo-viewer .close-btn { margin-top:20px;color:#a09080;cursor:pointer;font-size:14px;font-family:var(--font-sans); }
+  .photo-viewer .close-btn:hover { color:#fff; }
 </style>
 </head>
 <body>
@@ -119,19 +110,8 @@
   </div>
   <div class="browser-content">
     <h2 class="page-title">相册</h2>
-    <p class="page-subtitle">李玄福的摄影记录 · 青龙湖 · 白溪村 · 春城日常</p>
-
-    <div class="section-title">📷 公开相册</div>
-    <div class="album-grid" id="publicAlbum"></div>
-
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:24px;">
-      <div class="section-title" style="margin:0;">🔒 加密相册</div>
-      <span style="font-size:11px;color:#a09080;">需要密码解锁</span>
-    </div>
-    <div class="album-grid" id="lockedAlbum" style="margin-top:12px;"></div>
-
-    <div class="section-title" id="delTitle" style="display:none;margin-top:24px;">🗑️ 最近删除</div>
-    <div class="album-grid" id="deletedAlbum"></div>
+    <p class="page-subtitle">李玄福的摄影记录 · 青龙湖 · 日常 · 旅途</p>
+    <div class="album-grid" id="albumGrid"></div>
   </div>
 </div>
 
@@ -139,16 +119,7 @@
   <div class="photo-frame" id="pf"></div>
   <div class="photo-title" id="pt"></div>
   <div class="photo-exif" id="pe"></div>
-  <span class="close-btn" onclick="closePhoto()">[ 关闭 ]</span>
-</div>
-
-<div class="modal-overlay" id="pwModal" style="display:none;">
-  <div class="modal"><h3>加密相册密码</h3>
-    <div class="hint">提示：「密码是一条路。春城往西二十公里。」——去查看某张照片的拍摄坐标</div>
-    <input type="text" id="pwIn" placeholder="输入地名..." autocomplete="off">
-    <div class="error-msg" id="pwErr">密码错误</div>
-    <div class="btn-row"><button onclick="closePw()">取消</button><button class="primary" id="pwSub">确认</button></div>
-  </div>
+  <span class="close-btn" onclick="closePv()">[ 关闭 ]</span>
 </div>
 
 <script src="../js/state.js"></script>
@@ -156,63 +127,27 @@
 <script>
 loadGame();
 
-const pubPhotos=[
-  {id:1,name:'青龙湖植物园温室',cssClass:'img-greenhouse',desc:'温室里的热带植物',
-   exif:'📷 2024-09-28 14:32 · iPhone 14 Pro · f/1.8 · ISO 80<br><span style="color:#4a7c59;">📍 GPS: 24°58\'12"N, 102°40\'30"E</span><br>（青龙湖植物园）'},
-  {id:2,name:'阳台上的薄荷',cssClass:'img-plant',desc:'刚发芽的薄荷盆栽',
-   exif:'📷 2024-09-18 08:15 · iPhone 14 Pro<br>📍 未记录GPS'},
-  {id:3,name:'同学聚会合影',cssClass:'img-group',desc:'大学老友聚餐',
-   exif:'📷 2024-09-14 19:45 · iPhone 14 Pro<br>📍 春城市中心某餐厅'},
+const photos=[
+  {name:'青龙湖植物园温室',css:'img-greenhouse',desc:'温室里的热带植物',exif:'📷 2024-09-28 14:32 · 青龙湖植物园'},
+  {name:'阳台上的薄荷',css:'img-plant',desc:'刚发芽的薄荷盆栽',exif:'📷 2024-09-18 08:15'},
+  {name:'同学聚会合影',css:'img-group',desc:'大学老友聚餐',exif:'📷 2024-09-14 19:45 · 春城市中心'},
+  {name:'白溪村远眺',css:'img-village',desc:'拍于青山县途中',exif:'📷 2024-09-20 16:10 · 青山县方向'},
+  {name:'老宅内部',css:'img-temple',desc:'不允许拍照的地方',exif:'📷 2024-10-01 深夜 · 无GPS信号'},
 ];
 
-const lockedPhotos=[
-  {id:4,name:'山脚下的村庄',cssClass:'img-village',desc:'拍于去青山县的路上',
-   exif:'📷 2024-09-20 16:10 · iPhone 14 Pro · f/2.2 · ISO 100<br><span style="color:#4a7c59;font-weight:600;">📍 GPS: 24°55\'30"N, 102°36\'00"E</span><br><span style="color:#8b4513;">（春城正西约20公里——清河镇附近）</span>'},
-  {id:5,name:'老宅内部',cssClass:'img-temple',desc:'不允许拍照的地方，偷拍了一张',
-   exif:'📷 2024-10-01 23:12 · iPhone 14 Pro · f/1.8 · ISO 3200<br>📍 无GPS信号<br><span style="color:#8b4513;">（室内·无窗户·那盏长明灯是唯一光源）</span>'},
-];
+document.getElementById('albumGrid').innerHTML=photos.map((p,i)=>
+  `<div class="album-item" onclick="showPv(${i})"><div class="thumb ${p.css}"></div><div class="info"><div class="name">${p.name}</div><div class="meta">${p.desc}</div></div></div>`).join('');
 
-const delPhotos=[
-  {id:6,name:'已损坏的照片',cssClass:'img-broken',desc:'文件部分恢复',
-   exif:'📷 2024-10-03<br><span style="color:#8b4513;">⚠ 恢复片段：</span><br>可见一个穿藏青色袍子的人影<br>背景是一座老宅的正面<br>门楣上刻着一行字——<br><span style="color:#4a7c59;">...归元...长明...</span>'},
-];
-
-function render(){
-  document.getElementById('publicAlbum').innerHTML=pubPhotos.map(p=>
-    `<div class="album-item" onclick="showPhoto(pubPhotos[${p.id-1}])"><div class="thumb ${p.cssClass}"></div><div class="info"><div class="name">${p.name}</div><div class="meta">${p.desc}</div></div></div>`).join('');
-
-  document.getElementById('lockedAlbum').innerHTML=lockedPhotos.map(p=>
-    `<div class="album-item${GameState.albumLockedUnlocked?'':' locked'}" onclick="${GameState.albumLockedUnlocked?'showPhoto(lockedPhotos['+(p.id-4)+'])':'openPw()'}">
-      <div class="thumb ${p.cssClass}"></div><div class="info"><div class="name">${GameState.albumLockedUnlocked?p.name:'加密相册'}</div><div class="meta">${GameState.albumLockedUnlocked?p.desc:'点击解锁'}</div></div></div>`).join('');
-
-  document.getElementById('delTitle').style.display=GameState.albumLockedUnlocked?'block':'none';
-  document.getElementById('deletedAlbum').innerHTML=GameState.albumLockedUnlocked?delPhotos.map(p=>
-    `<div class="album-item deleted" onclick="showPhoto(delPhotos[${p.id-6}])"><div class="thumb ${p.cssClass}"></div><div class="info"><div class="name">${p.name}</div><div class="meta">${p.desc}</div></div></div>`).join('') : '';
-  if(GameState.albumLockedUnlocked){GameState.albumDeletedFound=true;addClue('deleted_photo');saveGame();}
-}
-
-function showPhoto(p){
-  document.getElementById('pf').className='photo-frame '+p.cssClass;
+function showPv(i){
+  const p=photos[i];
+  document.getElementById('pf').className='photo-frame '+p.css;
   document.getElementById('pt').textContent=p.name;
-  document.getElementById('pe').innerHTML=p.exif;
+  document.getElementById('pe').textContent=p.exif;
   document.getElementById('pv').classList.add('show');
-  addClue('photo_'+p.id);
-  if(p.id===4)addClue('gps_coords');
-  if(p.id===6){addClue('cult_clue');AudioFX.hum();}
+  addClue('photo_'+i);saveGame();
+  if(i===4)AudioFX.hum();
 }
-function closePhoto(){document.getElementById('pv').classList.remove('show');AudioFX.click();}
-function openPw(){AudioFX.click();document.getElementById('pwModal').style.display='flex';document.getElementById('pwIn').value='';document.getElementById('pwErr').classList.remove('show');setTimeout(()=>document.getElementById('pwIn').focus(),100);}
-function closePw(){document.getElementById('pwModal').style.display='none';}
-document.getElementById('pwSub').addEventListener('click',()=>{
-  if(document.getElementById('pwIn').value.trim()==='清河镇'){
-    GameState.albumLockedUnlocked=true;addClue('album_unlocked');saveGame();AudioFX.unlock();closePw();render();
-    showToast('🔓 加密相册已解锁！');
-    if(!GameState.blogPrivateUnlocked)setTimeout(()=>showToast('💡 私密博文密码可能也是这个地名？'),2000);
-  }else{document.getElementById('pwErr').classList.add('show');AudioFX.error();setTimeout(()=>document.getElementById('pwErr').classList.remove('show'),2000);}
-});
-document.getElementById('pwIn').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('pwSub').click();});
-function showToast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transition='0.5s'},2500);setTimeout(()=>t.remove(),3000);}
-render();
+function closePv(){document.getElementById('pv').classList.remove('show');AudioFX.click();}
 </script>
 </body>
 </html>
