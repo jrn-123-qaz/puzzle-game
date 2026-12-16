@@ -3,113 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>春城往事</title>
-<link rel="stylesheet" href="css/style.css">
+<title>春城</title>
 <style>
-  body { background: radial-gradient(ellipse at 50% 30%, #1a1f14 0%, #0a0a08 70%); }
-  .start-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px; }
-  .start-card { text-align: center; max-width: 620px; }
-  .start-card h1 { 
-    font-size: 48px; font-weight: 700; color: var(--accent); letter-spacing: 10px; margin-bottom: 6px;
-    text-shadow: 0 0 40px rgba(196,149,106,0.15);
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px;
+    background:radial-gradient(ellipse at 50% 30%, #14161a 0%, #08090b 70%);
+    font-family:'SimSun','Microsoft YaHei',sans-serif; color:#cfc6b8;
   }
-  .start-card .en-title { font-size: 12px; color: var(--text-dim); letter-spacing: 5px; margin-bottom: 36px; font-family: var(--font-sans); }
-  .start-card .intro { font-size: 15px; line-height: 2.1; color: var(--text-secondary); margin-bottom: 36px; text-align: left; }
-  .start-card .intro .name { color: var(--accent); font-weight: 600; }
-  .start-card .intro .highlight { color: #c5a06a; }
-  .start-card .warn { font-size: 11px; color: #6b3a3a; margin-bottom: 32px; font-family: var(--font-sans); letter-spacing: 1px; }
-  .start-card .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .start-card .btns button {
-    padding: 14px 36px; border-radius: 8px; cursor: pointer;
-    font-family: var(--font-sans); font-size: 15px; letter-spacing: 2px;
-    transition: 0.2s; border: 1px solid var(--accent);
-    background: transparent; color: var(--accent);
+  .card{max-width:600px; text-align:center}
+  .card h1{font-size:44px; font-weight:700; letter-spacing:14px; color:#c4956a; margin-bottom:8px; text-shadow:0 0 40px rgba(196,149,106,.15)}
+  .card .en{font-size:11px; letter-spacing:6px; color:#5a5248; margin-bottom:40px}
+  .card .intro{font-size:15px; line-height:2.2; color:#9a938a; text-align:left; margin-bottom:34px}
+  .card .intro p{margin-bottom:10px}
+  .card .intro .hl{color:#c4956a}
+  .card .warn{font-size:11px; color:#6b4a4a; letter-spacing:1px; margin-bottom:30px; line-height:1.9}
+  .btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap}
+  .btns button{
+    padding:13px 34px; border-radius:6px; cursor:pointer; font-family:'SimSun','Microsoft YaHei',sans-serif;
+    font-size:14px; letter-spacing:3px; border:1px solid #c4956a; background:transparent; color:#c4956a;
+    transition:.2s;
   }
-  .start-card .btns button:hover { background: rgba(196,149,106,0.1); transform: translateY(-1px); }
-  .start-card .btns button.primary { background: var(--accent); color: #1a1a1a; font-weight: 600; }
-  .start-card .btns button.primary:hover { background: var(--accent-hover); }
-  .start-card .btns button.dim { border-color: #444; color: #777; }
-  .start-card .btns button.dim:hover { border-color: #666; color: #999; }
-  .save-notice { display: none; font-size: 11px; color: var(--text-dim); margin-top: 20px; font-family: var(--font-sans); }
-  .save-notice.show { display: block; }
+  .btns button:hover{background:rgba(196,149,106,.1); transform:translateY(-1px)}
+  .btns button.primary{background:#c4956a; color:#14161a; font-weight:600}
+  .btns button.primary:hover{background:#d8a97c}
+  .btns button.dim{border-color:#3e3e3e; color:#6a6a6a}
+  .btns button.dim:hover{border-color:#555; color:#8a8a8a}
+  .save-notice{font-size:11px; color:#5a5248; margin-top:18px; display:none}
+  .save-notice.show{display:block}
 </style>
 </head>
 <body>
+<div class="card">
+  <h1>春 城</h1>
+  <div class="en">SPRING CITY</div>
 
-<div class="start-screen">
-  <div class="start-card">
-    <h1>春 城 往 事</h1>
-    <div class="en-title">SPRING CITY MEMORIES</div>
-
-    <div class="intro">
-      <p>你是<span class="name">姜帅</span>。</p>
-      <p>你的大学同学<span class="name">李玄福</span>已经失踪整整一周了。</p>
-      <p>他最后给你发的消息只有一句话：</p>
-      <p style="text-align:center;margin:18px 0;color:#c5a06a;font-style:italic;">「姜帅，如果我哪天突然不更新了，打开我的电脑看看。」</p>
-      <p>那时你没在意。直到他的室友打来电话——李玄福的床铺空了，手机留在桌上，最后一个通话记录是三天前打给你的未接来电。</p>
-      <p>警察做了笔录，没有什么进展。</p>
-      <p>你想起他那句话，借来他的旧笔记本电脑，按下了开机键。</p>
-      <p>屏幕上跳出的第一个页面，是李玄福的博客——<span class="highlight">「玄福的日常」</span>。</p>
-      <p>表面上是养生心得和生活琐事。但你比任何人都清楚，李玄福写东西的习惯——<br>他喜欢把最重要的东西藏在最不起眼的地方。</p>
-      <p class="highlight">这台电脑里，一定还留着什么。</p>
-    </div>
-
-    <div class="warn">
-      ⚠ 本游戏包含令人不安的文本内容与音效设计，请确保在安静的环境中游玩。<br>
-      建议使用电脑端，佩戴耳机以获得完整体验。
-    </div>
-
-    <div class="btns">
-      <button class="primary" id="btnNewGame">开始新游戏</button>
-      <button class="dim" id="btnContinue" style="display:none">继续游戏</button>
-    </div>
-    <div class="save-notice" id="saveNotice"></div>
+  <div class="intro">
+    <p>林晓的电脑在桌上，风扇转得很响。</p>
+    <p>房东说，人走了快两个月，房租也没交。东西都在，人不在了。</p>
+    <p>去年夏天，她收拾一个箱子，说了句“我们分开吧”，然后就走了。我以为是自己的问题——那阵子总加班，话越来越少。</p>
+    <p>后来也没联系上。直到前几周，听说她不见了。</p>
+    <p>房东问我电脑要不要，不要就当废品卖了。</p>
+    <p>我说要。</p>
   </div>
+
+  <div class="warn">
+    ⚠ 本游戏包含令人不安的文本内容，请在安静的环境中游玩。<br>
+    建议使用电脑端，并戴上耳机。
+  </div>
+
+  <div class="btns">
+    <button class="primary" id="btnNew">开始</button>
+    <button class="dim" id="btnCont" style="display:none">继续</button>
+  </div>
+  <div class="save-notice" id="notice"></div>
 </div>
 
 <script src="js/state.js"></script>
+<script src="js/pagenum.js"></script>
 <script>
-  // 检查存档
-  if (hasSave()) {
-    loadGame();
-    document.getElementById('btnContinue').style.display = 'inline-block';
-    const time = getPlayTime();
-    document.getElementById('saveNotice').textContent = '有存档 · 已玩 ' + time;
-    document.getElementById('saveNotice').classList.add('show');
-  }
+setPage(1);
+if (hasSave()) {
+  loadGame();
+  document.getElementById('btnCont').style.display = 'inline-block';
+  var n = document.getElementById('notice');
+  n.textContent = '有存档 · 已玩 ' + getPlayTime();
+  n.classList.add('show');
+}
 
-  document.getElementById('btnNewGame').addEventListener('click', () => {
-    clearSave();
-    Object.assign(GameState, {
-      started: true,
-      computerOpened: false,
-      blogDraftsUnlocked: false,
-      blogPrivateUnlocked: false,
-      blogAdminUnlocked: false,
-      viewedPosts: [],
-      albumLockedUnlocked: false,
-      albumDeletedFound: false,
-      forumChunchengVisited: false,
-      forumBoneUnlocked: false,
-      forumDeathUnlocked: false,
-      messagesRead: false,
-      draftEmailFound: false,
-      endingReached: null,
-      foundClues: [],
-      unlockedPasswords: {},
-      triggeredScares: [],
-      startTime: Date.now(),
-      gameDate: '2024-10-15'
-    });
-    saveGame();
-    window.location.href = 'desktop.html';
-  });
+document.getElementById('btnNew').onclick = function () {
+  clearSave();
+  GameState.started = true;
+  GameState.forumUnlocked = false;
+  GameState.forumLoggedIn = false;
+  GameState.privateUnlocked = false;
+  GameState.viewedPosts = [];
+  GameState.foundClues = [];
+  GameState.startTime = Date.now();
+  saveGame();
+  location.href = 'desktop.html';
+};
 
-  document.getElementById('btnContinue').addEventListener('click', () => {
-    loadGame();
-    window.location.href = 'desktop.html';
-  });
+document.getElementById('btnCont').onclick = function () {
+  loadGame();
+  location.href = 'desktop.html';
+};
 </script>
-
 </body>
 </html>

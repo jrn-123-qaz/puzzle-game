@@ -1,189 +1,204 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>玄福的日常 · 博客</title>
-<link rel="stylesheet" href="../css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>林晓的博客</title>
 <style>
-  .blog-theme { background: #faf7f0; }
-  .blog-header { padding:32px 40px; border-bottom:1px solid #e0d8cc; background:linear-gradient(180deg,#f8f4e8 0%,#f0ebe0 100%); position:relative; overflow:hidden; }
-  .blog-header::after { content:''; position:absolute; right:30px; top:10px; width:120px; height:120px; opacity:0.06; background:radial-gradient(circle at 40% 60%,#4a7c59 0%,transparent 40%),radial-gradient(circle at 70% 50%,#4a7c59 0%,transparent 35%),radial-gradient(circle at 50% 30%,#4a7c59 0%,transparent 30%); border-radius:50%; }
-  .blog-header h1 { font-size:24px; color:#3a3028; letter-spacing:3px; margin-bottom:4px; position:relative; }
-  .blog-header .desc { font-size:12px; color:#a09080; position:relative; }
-  .post-list li { cursor:pointer; padding:14px 0; border-bottom:1px solid #e8e0d0; transition:0.15s; }
-  .post-list li:hover { background:rgba(74,124,89,0.03); padding-left:8px; }
-  .post-list li.new { animation:highlight 3s ease-in-out; }
-  @keyframes highlight { 0%{background:rgba(74,124,89,0.08)} 100%{background:transparent} }
-  .post-list .post-date { font-size:11px; color:#a09080; margin-bottom:2px; }
-  .post-list .post-title { font-size:15px; color:#3a3028; }
-  .post-list .post-excerpt { font-size:12px; color:#8a7a6a; margin-top:2px; }
-  
-  .post-viewer { display:none; }
-  .post-viewer.show { display:block; }
-  .back-link { display:inline-block; color:#4a7c59; font-size:13px; cursor:pointer; margin-bottom:20px; font-family:var(--font-sans); }
-  .back-link:hover { text-decoration:underline; }
-  .post-nav { display:flex; gap:10px; margin-top:24px; flex-wrap:wrap; }
-  
-  .section-divider { margin:28px 0 12px; padding-bottom:8px; border-bottom:2px solid #e0d8cc; font-size:17px; font-weight:600; color:#4a7c59; }
-  
-  .unlock-notice { text-align:center; padding:30px; color:#a09080; font-size:13px; font-style:italic; background:#fdf8f2; border:1px dashed #e0d8cc; border-radius:8px; margin:16px 0; }
-  .unlock-notice.unlocked { border-color:#4a7c59; color:#4a7c59; background:#f4faf6; font-style:normal; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#f4efe6;
+    background-image:radial-gradient(circle at 20% 10%, rgba(210,190,160,.25), transparent 55%),
+                     radial-gradient(circle at 85% 80%, rgba(190,170,150,.2), transparent 50%);
+    font-family:'Songti SC','SimSun','宋体',serif; color:#3b3630; line-height:1.95;
+  }
+  .wrap{max-width:790px;margin:0 auto;background:#fdfbf6;min-height:100vh;box-shadow:0 0 24px rgba(90,70,50,.10)}
+  .bar{background:#f6f1e7;border-bottom:1px solid #e6ddcd;padding:9px 30px;font-size:12px;color:#9a8f7e;display:flex;justify-content:space-between;font-family:'Microsoft YaHei',sans-serif}
+  .bar a{color:#8a7f6e;text-decoration:none;cursor:pointer}
+  .bar a:hover{color:#6b5f4e}
+
+  /* 头部 */
+  .hd{padding:44px 42px 30px;border-bottom:1px solid #ece4d6;display:flex;align-items:center;gap:22px}
+  .hd .ava{width:70px;height:70px;border-radius:50%;background:linear-gradient(145deg,#c9b79c,#a89476);flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;letter-spacing:1px;box-shadow:inset 0 -3px 8px rgba(0,0,0,.12)}
+  .hd .info h1{font-size:26px;font-weight:normal;letter-spacing:4px;color:#3f3931;margin-bottom:6px}
+  .hd .info .desc{font-size:12.5px;color:#9a9082;letter-spacing:1px;font-family:'Microsoft YaHei',sans-serif}
+  .hd .info .meta{font-size:11px;color:#bcb3a4;margin-top:7px;font-family:'Microsoft YaHei',sans-serif}
+
+  /* 内容 */
+  .list{padding:14px 42px 0}
+  .item{padding:30px 0 26px;border-bottom:1px dashed #ece4d6;position:relative}
+  .item:last-child{border-bottom:none}
+  .item .dt{font-size:11px;color:#c3b8a6;letter-spacing:2px;margin-bottom:9px;font-family:'Microsoft YaHei',sans-serif}
+  .item h2{font-size:20px;font-weight:normal;color:#3d362d;letter-spacing:2.5px;margin-bottom:16px;display:inline-block;border-bottom:1px solid transparent;cursor:default}
+  .item h2:hover{color:#6b5a42}
+  .item p{font-size:15px;color:#4a443b;margin-bottom:11px;text-align:justify;letter-spacing:.4px}
+  .item .line{height:1px;background:linear-gradient(90deg,#e8dfd0,transparent);margin-top:20px}
+  .item .luo{font-size:11px;color:#cbc0ae;margin-top:12px;font-family:'Microsoft YaHei',sans-serif;letter-spacing:1px}
+
+  /* 页脚 */
+  .ft{padding:40px 42px 46px;text-align:center;font-size:11px;color:#c3b8a6;font-family:'Microsoft YaHei',sans-serif;letter-spacing:1px;line-height:2}
+  .ft .dv{width:40px;height:1px;background:#e0d6c4;margin:0 auto 18px}
+
+  /* 加密篇 */
+  .lockedItem .lockTitle{font-size:16px;letter-spacing:2px;color:#a89880}
+  .lockArea{padding:8px 0 4px}
+  .lockHint{font-size:13px;color:#a89880;margin-bottom:12px}
+  .lockRow{display:flex;gap:8px;align-items:center}
+  .lockRow input{width:170px;padding:6px 9px;border:1px solid #dcd2bf;background:#fffdf8;font-family:inherit;font-size:13px;color:#4a443b;outline:none}
+  .lockRow input:focus{border-color:#a89880}
+  .lockRow button{padding:6px 18px;border:1px solid #c3b8a6;background:#f6f1e7;color:#7a6d58;font-family:inherit;font-size:13px;cursor:pointer}
+  .lockRow button:hover{background:#ece4d4}
+  .lockErr{color:#a05040;font-size:12px;margin-top:9px;min-height:16px;font-family:'Microsoft YaHei',sans-serif}
+  .post7body .p7sign{margin-top:18px;padding-top:12px;border-top:1px dotted #e6ddcd;font-size:12.5px;color:#a89880;font-family:'Microsoft YaHei',sans-serif;line-height:2}
 </style>
 </head>
-<body class="blog-theme">
-
-<div class="browser-frame">
-  <div class="browser-toolbar">
-    <button class="nav-btn" onclick="window.location.href='../desktop.html'" style="color:#6a5a4a;">←</button>
-    <button class="nav-btn" onclick="window.location.reload()" style="color:#6a5a4a;">↻</button>
-    <div class="url-bar">https://xuanfudaily.blog/</div>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <a onclick="location.href='../desktop.html'">← 返回桌面</a>
+    <span>共 7 篇</span>
   </div>
-  <div class="blog-header"><h1>玄福的日常</h1><div class="desc">养生 · 随笔 · 生活记录 | 最后更新：2024年10月8日</div></div>
 
-  <div class="browser-content">
-    <div id="postList">
-      <p style="color:#a09080;font-size:12px;margin-bottom:18px;">共 <span id="totalPosts">15</span> 篇文章 · <span id="viewedCount">0</span> 篇已读</p>
-      <ul class="post-list" id="postListContainer"></ul>
-      
-      <div class="section-divider">📁 更多内容 <span style="font-size:12px;color:#a09080;font-weight:400;" id="draftStatus">（继续深入论坛后可能会解锁）</span></div>
-      <div id="extraContent"></div>
+  <div class="hd">
+    <div class="ava">晓</div>
+    <div class="info">
+      <h1>林晓的博客</h1>
+      <div class="desc">自由之风</div>
+      <div class="meta">注册于 2023 年 · 日志 7 篇</div>
+    </div>
+  </div>
+
+  <div class="list">
+
+    <div class="item">
+      <div class="dt">2024 年 8 月 2 日</div>
+      <h2>放晴了</h2>
+      <p>今天总算放晴了。</p>
+      <p>之前连着下了好几天，屋里潮得很，被子都是软的。把被子拿出去晒了一天，晚上睡得特别沉。</p>
+      <p>这种天气，就该什么都不干，躺着。</p>
+      <div class="line"></div>
+      <div class="luo">· 无人评论 ·</div>
     </div>
 
-    <div class="post-viewer" id="postViewer">
-      <span class="back-link" onclick="backToList()">← 返回文章列表</span>
-      <div class="article-meta" id="viewerMeta"></div>
-      <div class="article-body" id="viewerBody"></div>
-      <div class="post-nav" id="viewerNav"></div>
+    <div class="item">
+      <div class="dt">2024 年 8 月 20 日</div>
+      <h2>I'm moving</h2>
+      <p>搬家了。北关街这边，老房子，安静。</p>
+      <p>房东人不错，老给我送菜，有点不好意思。邻居也客气，见面都点头，就是不太说话。</p>
+      <p>东西还没收拾完，慢慢来吧。</p>
+      <div class="line"></div>
+      <div class="luo">· 无人评论 ·</div>
     </div>
+
+    <div class="item">
+      <div class="dt">2024 年 9 月 8 日</div>
+      <h2>那些没说出口的话</h2>
+      <p>好久没写了。</p>
+      <p>最近有点乱，也有点忙。忙起来还好，一闲下来就乱想。</p>
+      <p>有些话在嘴里转了一圈，最后什么也没说。算了。</p>
+      <div class="line"></div>
+      <div class="luo">· 无人评论 ·</div>
+    </div>
+
+    <div class="item">
+      <div class="dt">2024 年 9 月 17 日</div>
+      <h2>都是雨</h2>
+      <p>这两天全是雨。</p>
+      <p>不喜欢下雨，走哪儿都湿。以前下雨天总有人牵着走，伞都往我这边歪。</p>
+      <p>现在自己带伞，也就那样。</p>
+      <div class="line"></div>
+      <div class="luo">· 无人评论 ·</div>
+    </div>
+
+    <div class="item">
+      <div class="dt">2024 年 9 月 21 日</div>
+      <h2>没人知道</h2>
+      <p>今天自己包了饺子，韭菜鸡蛋的。</p>
+      <p>我妈以前老说我包得丑，煮出来都散。这次一个没散。</p>
+      <p>可惜没人知道我会包了。</p>
+      <div class="line"></div>
+      <div class="luo">· 无人评论 ·</div>
+    </div>
+
+    <div class="item">
+      <div class="dt">2024 年 9 月 25 日</div>
+      <h2>二三四点</h2>
+      <p>又睡不着。</p>
+      <p>三点多醒的，醒了就躺着，越躺越清醒。干脆起来坐着，看窗外。楼下很静，就一盏灯。</p>
+      <p>想了很多，又好像什么也没想。</p>
+      <div class="line"></div>
+      <div class="luo">· 无人评论 ·</div>
+    </div>
+
+    <!-- 第七篇：加密 -->
+    <div class="item lockedItem" id="post7">
+      <div class="dt">—— · 加密</div>
+      <h2 class="lockTitle">🔒 这一篇已加密</h2>
+      <div class="lockArea" id="lockArea">
+        <p class="lockHint">请输入密码查看。</p>
+        <div class="lockRow">
+          <input type="password" id="p7" placeholder="密码" autocomplete="off">
+          <button onclick="unlockPost7()">打 开</button>
+        </div>
+        <div class="lockErr" id="p7err"></div>
+      </div>
+      <div class="post7body" id="post7body" style="display:none"></div>
+    </div>
+
+  </div>
+
+  <div class="ft">
+    <div class="dv"></div>
+    没有更多了。<br>
+    — 2024 —
   </div>
 </div>
 
-<script src="../js/state.js"></script>
-<script src="../js/audio.js"></script>
+<script src="../js/pagenum.js"></script>
 <script>
-const publicPosts = [
-  {id:1,date:'2024-10-08',title:'早睡打卡：今天十点睡',
-   body:`<p>坚持第三天了，十点准时关灯。自从认真养生之后，睡眠质量明显好了很多。以前熬夜到两三点是常态，第二天上课都是飘的。</p><p>室友笑我像退休老干部。随便吧，身体是自己的。</p><p>推荐大家的养生第一步：<span style="color:#4a7c59;font-weight:600;">先睡好觉</span>。什么补品什么功法，都比不上早睡。</p>`},
-  {id:2,date:'2024-10-06',title:'养生食谱：红枣枸杞茶',
-   body:`<p>试了很多搭配，这个最简单：红枣五颗去核，枸杞一小把，桂圆三颗，开水冲泡。不要用沸水，85度左右最好。</p><p>喝了大概两周，气色是有变化的。也可能是心理作用，但至少比奶茶健康。</p><p>下次试试加点黄芪。</p>`},
-  {id:3,date:'2024-09-28',title:'周末青龙湖植物园',
-   body:`<p>难得天气好，一个人去逛了一圈。人不多，正好安静。走到温室那块，想起小时候外婆总带我去庙里。</p><p>对了，今天在植物园遇到一个中年人，聊了聊养生。他说春城有个叫<span style="color:#4a7c59;font-weight:600;">春城小记</span>的论坛，上面有很多同道中人。推荐我去看看。</p>`},
-  {id:4,date:'2024-09-25',title:'八段锦学习心得',
-   body:`<p>跟视频练了一周。肩颈没那么僵了。但网上视频水平参差不齐，还是要有师傅带。自己瞎练不如不练。</p>`},
-  {id:5,date:'2024-09-22',title:'最近睡眠不太好',
-   body:`<p>奇怪。明明作息没变，最近又开始失眠了。躺下之后总觉得有人站在门口。开灯什么都没有。可能是压力大吧。</p><p>室友说我半夜说梦话，嘴里念叨"别进来"之类的。我完全不记得。</p><p>网上有人建议睡前打坐冥想，打算试试。<span style="color:#a09080;font-style:italic;">梦里的那道门，不知道是通往哪里。</span></p>`},
-  {id:6,date:'2024-09-18',title:'阳台种的薄荷发芽了',
-   body:`<p>种了半个月终于发芽了。薄荷真是好养的植物。泡茶的时候掐几片，比买的好多了。</p><p>想在阳台再种点别的。艾草怎么样？外婆以前说艾草能驱邪。虽然我不信这些，但种着玩也行。</p>`},
-  {id:7,date:'2024-09-14',title:'大学同学聚会小记',
-   body:`<p>昨天和几个老同学吃了顿饭。<span style="color:#4a7c59;font-weight:600;">姜帅</span>还是老样子，话多，胃口好。姜帅问我最近在忙什么。我说研究养生。他笑我。</p><p>其实我没告诉他，我在那个论坛上看到了一些东西——关于<span style="color:#a09080;font-style:italic;">生命的另一种可能性</span>。说出来他们只会觉得我有病。</p>`},
-  {id:8,date:'2024-09-10',title:'关于养生的几点思考',
-   body:`<p>最近读了些道家典籍。越读越觉得，现代人对养生的理解太浅了。养生不是泡枸杞那么简单。真正的养生关乎<span style="color:#4a7c59;font-weight:600;">生命本身的延续</span>。</p><p>论坛上有些人讨论的不是延年益寿，而是<span style="color:#a09080;font-style:italic;">更彻底的东西</span>。</p>`},
-  {id:9,date:'2024-09-07',title:'给大家推荐一个不错的论坛',
-   body:`<p>「<span style="color:#4a7c59;font-weight:600;">春城小记</span>」——乍一看就是个普通的地方论坛。有养花的，有二手交易的，有大爷大妈闲聊的。但在"养生交流"板块下面，懂行的人说话方式不一样。</p><p>有些帖子的回复里藏着很专业的内容。不是随便百度能搜到的。</p><p><span style="color:#a09080;">好东西不会摆在明面上。</span></p>`},
-  {id:10,date:'2024-09-03',title:'最近在研究道家养生',
-   body:`<p>开始读一本关于道家内丹术的老书。古人说的"长生久视"不是迷信，是一种修行的目标。只是真正达到的人太少了。</p><p>我把这个观点发到了论坛上，有不少人回应。其中有个人私信我，说他认识一位<span style="color:#a09080;">"引路人"</span>——但不在公开板块讨论。</p>`},
-  {id:11,date:'2024-08-28',title:'清明时节的随笔',
-   body:`<p>清明早过了，但今天忽然想起来。站在墓碑前面想一个问题：人死了以后，到底是什么都没了，还是去了别的地方？</p><p>如果什么都沒了，活着做的这一切有什么意义？如果有别的地方——那回来是不是也不是不可能？</p><p><span style="color:#a09080;font-style:italic;">外婆去世那年，我梦见她站在门外，说回来看看我。</span></p>`},
-  {id:12,date:'2024-08-22',title:'失眠越来越严重了',
-   body:`<p>不仅睡不着，还做很诡异的梦。梦里总有人在我耳边说话，听不清在说什么。有一次半夜醒来，恍惚间看到房间角落好像蹲着一个人。</p><p>我把这些事在论坛上说了。有人回复：<span style="color:#8b4513;">"那不是梦。你已经进入了第一阶段。"</span></p><p>问他什么意思，没回。但如果真有什么事在发生——逃避不如面对。</p>`},
-];
+setPage(3);
+var P7_PWD = '0917';
 
-const draftPosts = [
-  {id:16,date:'2024-10-10',title:'草稿：那个村子',
-   body:`<p>它不在春城。在一个很偏僻的地方。我是跟着论坛上的人去的。他说那里可以见到真正的"前辈"——那些已经走到了最后一步的人。</p><p>村子叫<span style="color:#8b4513;">白溪村</span>，基本没人住了。村尽头有座老宅，正厅没有祖宗牌位，只有一个黑布盖着的东西，前面点着一盏<span style="color:#8b4513;">不会灭的灯</span>。</p><p>没敢掀开黑布。回来以后手上多了个小疤。</p>`},
-  {id:17,date:'2024-10-09',title:'草稿：三层结构',
-   body:`<p>春城小记只是第一道门。他们还有第二层——生之型。没有闲聊，全是修行：辟谷、守庚申、通灵、长生住世。第三层叫<span style="color:#8b4513;">死之寂</span>。只有最上层的人才能进去。据说那里记录着所有"成功者"的信息。</p>`},
-  {id:18,date:'2024-10-07',title:'草稿：那次仪式',
-   body:`<p>七个人，灰袍，地下室里。一直在念八个字：</p><p style="text-align:center;font-size:20px;color:#8b4513;letter-spacing:6px;margin:16px 0;">寂灭归元，永生长明</p><p>念完后领头的划破了每个人的左手食指。血滴进一个铜碗。仪式结束后手腕上多了一条红线。领头的说：<span style="color:#8b4513;">"从现在起，你和我们绑在一起了。"</span></p>`},
-  {id:19,date:'2024-10-05',title:'草稿：逃跑',
-   body:`<p>我决定离开。当你看到那些"圆满者"的资料之后就会知道那根本不是什么长生——是人为制造的失踪。</p><p>不知道他们会不会放过我。进了生之型的人要退出，至少没听说过谁成功。</p>`},
-  {id:20,date:'2024-10-04',title:'草稿：给姜帅',
-   body:`<p>姜帅。如果你看到了这些——我最担心的事已经发生了。我知道你会找到这里的。大学时我丢三落四，你总能在最不起眼的角落帮我找回来。这次也一样。</p><p>我已经把我能留下的东西都留下了——在论坛的搜索框里。关键词藏在帖子之间。你只要开始搜索，一层一层往下挖，真相就会出现。</p><p>不要一个人来找我。不管发现了什么。</p><p style="text-align:right;color:#a09080;">——玄福</p>`},
-];
+var P7_HTML = {
+  title: '如果我先走了',
+  date: '2024 年 9 月 25 日 · 凌晨',
+  body: [
+    '写给看到这一篇的人。多半是你。',
+    '我在一个论坛上留过东西。名字是她的——自由之风。那是她的号，我拿来用了。',
+    '要进那个论坛，得先记住一句话。我把它藏在这儿了，你读前面几篇自然看得见。',
+    '登录进去以后，看短消息。最后一条我锁了，密码是你能想到的那几个数字。',
+    '如果你真的走到那里了，说明我猜得没错，你还是来了。',
+    '那就看完吧。看完之后，别再一个人去找了。'
+  ],
+  sign: '—— 林晓 <span style="color:#c3b8a6">（自由之风）</span>'
+};
 
-const privatePosts = [
-  {id:21,date:'2024-10-02',title:'入教的经过',
-   body:`<p>事情开始得很偶然。在春城小记发了篇八段锦的帖子，很快有人私信了我——一个叫<span style="color:#8b4513;">守夜人</span>的用户。他说我的"资质"很好。问我要不要参加线下聚会。我去了。那次聚会改变了一切。</p>`},
-  {id:22,date:'2024-10-01',title:'第一次见到"长明师"',
-   body:`<p>春城郊外的老房子里，十几个比我年长的人，看我的眼神带着奇怪的热情。他们让我坐下闭眼。有人在我耳边念经。</p><p>睁开眼时，房间正中多了一个穿藏青色袍子的人。所有人朝他行跪礼。他们叫他——<span style="color:#8b4513;">"长明师"</span>。</p><p>他开口了："你已听到了长明的召唤。欢迎回来。"我当时浑身发抖。不是因为害怕——而是真的感觉<span style="color:#8b4513;">有什么东西进入了身体</span>。</p>`},
-  {id:23,date:'2024-09-28',title:'死之寂——名单',
-   body:`<p>死之寂不是随便能进的。完成辟谷、三次仪式、公开入道誓词——他们把"入道"这个词说得很轻巧。</p><p>直到有人说漏了嘴。她说死之寂里每个名字旁边都有一个日期。<span style="color:#8b4513;">那个日期不是入道的日期。是消逝的日期。</span>死之寂——是一片没有墓碑的坟场。</p>`},
-  {id:24,date:'2024-09-25',title:'我决定离开',
-   body:`<p>在管理区翻到一份文件——「下一批入道者名册」。里面有我的名字，还有四个认识的人。入道——不是入门。<span style="color:#8b4513;">是入土。</span></p><p>仪式定在下一个望日。十月十五。</p><p>我必须逃离。但在逃之前，把一切留下了。在论坛里。在搜索框里。让后来的人能看见。</p><p style="text-align:center;color:#8b4513;font-size:16px;">青山县，雾隐岭。白溪村。</p><p style="text-align:center;color:#a09080;">不要自己来。</p>`},
-  {id:25,date:'2024-09-23',title:'最后的记录',
-   body:`<p>这是我最后一次写了。最重要的东西我留在了论坛的搜索里——一层一层地往下挖，你会找到所有答案。姜帅，如果最后你什么都没能阻止——至少让所有人都知道真相。</p><p style="text-align:right;">玄福。绝笔。</p>`},
-];
-
-function renderAll(){
-  const c=document.getElementById('postListContainer');
-  c.innerHTML=publicPosts.map(p=>{
-    const isNew=!GameState.viewedPosts.includes(p.id)?' new':'';
-    return `<li class="${isNew}" onclick="viewPost('public',${p.id})"><div class="post-date">${p.date}</div><div class="post-title">${p.title}</div><div class="post-excerpt">${p.body.replace(/<[^>]*>/g,'').substring(0,50)}...</div></li>`;
-  }).join('');
-
-  const extra=document.getElementById('extraContent');
-  const hasBone=GameState.forumBoneUnlocked;
-  const hasDeath=GameState.forumDeathUnlocked;
-
-  // 草稿：访问生之型后解锁
-  if(hasBone){
-    document.getElementById('draftStatus').textContent='（已解锁——你在论坛中发现了一些东西）';
-    extra.innerHTML+=`<div style="margin-top:12px;"><span style="font-size:13px;color:#8b4513;font-weight:600;">📁 草稿箱</span></div><ul class="post-list" id="draftList"></ul>`;
-    setTimeout(()=>{
-      const dl=document.getElementById('draftList');
-      if(dl)dl.innerHTML=draftPosts.map(p=>`<li onclick="viewPost('draft',${p.id})"><div class="post-date">${p.date}</div><div class="post-title" style="color:#8b6b4a;">${p.title}</div></li>`).join('');
-    },50);
+function unlockPost7() {
+  var v = (document.getElementById('p7').value || '').trim();
+  if (v === P7_PWD) {
+    showPost7();
+  } else {
+    document.getElementById('p7err').textContent = '密码不正确。';
   }
-
-  // 私密博文：访问死之寂后解锁
-  if(hasDeath){
-    extra.innerHTML+=`<div style="margin-top:12px;"><span style="font-size:13px;color:#5a3a6a;font-weight:600;">🔐 私密记录</span></div><ul class="post-list" id="privateList"></ul>`;
-    setTimeout(()=>{
-      const pl=document.getElementById('privateList');
-      if(pl)pl.innerHTML=privatePosts.map(p=>`<li onclick="viewPost('private',${p.id})"><div class="post-date">${p.date}</div><div class="post-title" style="color:#6a4a7a;">${p.title}</div></li>`).join('');
-    },50);
-  }
-
-  updateCounts();
 }
 
-function updateCounts(){
-  let total=publicPosts.length;
-  if(GameState.forumBoneUnlocked)total+=draftPosts.length;
-  if(GameState.forumDeathUnlocked)total+=privatePosts.length;
-  document.getElementById('totalPosts').textContent=total;
-  document.getElementById('viewedCount').textContent=GameState.viewedPosts.length;
+function showPost7() {
+  var el = document.getElementById('post7');
+  el.classList.remove('lockedItem');
+  document.getElementById('lockArea').style.display = 'none';
+  var h = '<div class="dt">' + P7_HTML.date + '</div>';
+  h += '<h2>' + P7_HTML.title + '</h2>';
+  P7_HTML.body.forEach(function(p){ h += '<p>' + p + '</p>'; });
+  h += '<div class="p7sign">' + P7_HTML.sign + '</div>';
+  var b = document.getElementById('post7body');
+  b.innerHTML = h;
+  b.style.display = 'block';
 }
 
-function viewPost(type,id){
-  let p;
-  if(type==='public')p=publicPosts.find(x=>x.id===id);
-  else if(type==='draft')p=draftPosts.find(x=>x.id===id);
-  else p=privatePosts.find(x=>x.id===id);
-  if(!p)return;
-
-  markPostViewed(id);addClue('post_'+id);AudioFX.click();
-  document.getElementById('postList').style.display='none';
-  document.getElementById('postViewer').classList.add('show');
-  document.getElementById('viewerMeta').innerHTML=`<span style="color:#4a7c59;">${p.date}</span> · ${p.title}`;
-  document.getElementById('viewerBody').innerHTML=p.body;
-
-  const nav=document.getElementById('viewerNav');nav.innerHTML='';
-  const arr=type==='public'?publicPosts:(type==='draft'?draftPosts:privatePosts);
-  const idx=arr.findIndex(x=>x.id===id);
-  if(idx>0){const b=document.createElement('button');b.className='btn';b.textContent='← 上一篇';b.onclick=()=>viewPost(type,arr[idx-1].id);nav.appendChild(b);}
-  if(idx<arr.length-1){const b=document.createElement('button');b.className='btn';b.textContent='下一篇 →';b.onclick=()=>viewPost(type,arr[idx+1].id);nav.appendChild(b);}
-  window.scrollTo(0,0);
-}
-
-function backToList(){
-  document.getElementById('postViewer').classList.remove('show');
-  document.getElementById('postList').style.display='block';
-  document.getElementById('extraContent').innerHTML='';
-  renderAll();
-}
-
-loadGame();renderAll();updateCounts();
+(function(){
+  var i = document.getElementById('p7');
+  if (i) i.addEventListener('keydown', function(e){ if (e.key === 'Enter') unlockPost7(); });
+})();
 </script>
 </body>
 </html>

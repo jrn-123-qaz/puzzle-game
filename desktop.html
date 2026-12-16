@@ -3,50 +3,35 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>桌面 · 春城往事</title>
+<title>桌面</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-  body { 
-    background: #3a6bc5; 
+  body {
     overflow: hidden; height: 100vh; user-select: none; font-family: 'SimSun','Microsoft YaHei',sans-serif;
     background-image:
-      /* 蓝天渐变 */
       linear-gradient(180deg, #4a8ed8 0%, #7ab8f0 30%, #a0d0ff 55%, #c8e8ff 70%),
-      /* 白云1 */
       radial-gradient(ellipse 200px 60px at 20% 18%, rgba(255,255,255,0.9) 0%, transparent 70%),
       radial-gradient(ellipse 160px 45px at 25% 15%, rgba(255,255,255,0.95) 0%, transparent 60%),
-      /* 白云2 */
       radial-gradient(ellipse 250px 70px at 70% 25%, rgba(255,255,255,0.85) 0%, transparent 65%),
       radial-gradient(ellipse 180px 50px at 65% 22%, rgba(255,255,255,0.9) 0%, transparent 55%),
-      /* 白云3 */
       radial-gradient(ellipse 150px 50px at 45% 30%, rgba(255,255,255,0.7) 0%, transparent 60%),
-      /* 绿草地 */
       linear-gradient(175deg, #5a9a3a 0%, #4a8a2a 30%, #3a7a20 60%, #2a6a18 80%, #1a5a10 100%);
-    background-position: 
-      0 0, 0 0, 0 0, 0 0, 0 0, 0 0,
-      0 75%;
-    background-size:
-      100% 75%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
-      100% 25%;
+    background-position: 0 0,0 0,0 0,0 0,0 0,0 0,0 75%;
+    background-size: 100% 75%,100% 100%,100% 100%,100% 100%,100% 100%,100% 100%,100% 25%;
     background-repeat: no-repeat;
   }
   .desktop { height: calc(100vh - 38px); position: relative; }
   .desktop-icons { position: absolute; top: 16px; left: 16px; display: flex; flex-direction: column; gap: 2px; }
-  .desktop-icon { 
+  .desktop-icon {
     display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
     padding: 6px 12px; border: 1px solid transparent; width: 76px; text-align: center;
     font-family: 'SimSun','Microsoft YaHei',sans-serif; font-size: 11px;
   }
   .desktop-icon:hover { background: rgba(0,0,128,0.2); border: 1px dotted rgba(255,255,255,0.5); }
-  .desktop-icon .icon-img { 
-    width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
-    font-size: 28px;
-  }
+  .desktop-icon .icon-img { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
   .desktop-icon .icon-label { color: #fff; font-size: 11px; text-shadow: 1px 1px 0 rgba(0,0,0,0.6); }
-  .desktop-icon.locked { opacity: 0.6; }
-  .desktop-icon.locked .icon-label { color: #c0c0c0; }
-  .desktop-icon.new { }
-  
+  .desktop-icon.locked { opacity: 0.6; cursor: not-allowed; }
+
   .taskbar {
     position: fixed; bottom: 0; left: 0; right: 0; height: 38px;
     background: #c0c0c0; border-top: 2px solid #fff; padding: 0 4px; z-index: 1000;
@@ -58,174 +43,145 @@
     font-weight: bold; letter-spacing: 1px; display: flex; align-items: center; gap: 6px;
   }
   .taskbar .start-btn:active { border-style: inset; }
-  .taskbar .start-btn .win-icon { 
+  .taskbar .start-btn .win-icon {
     display: inline-block; width: 18px; height: 18px;
     background: linear-gradient(135deg, #ff0000 25%, #00ff00 25%, #00ff00 50%, #0000ff 50%, #0000ff 75%, #ffff00 75%);
   }
   .taskbar .clock { font-size: 12px; color: #000; margin-left: auto; padding: 4px 10px; border: 1px inset #fff; background: #c0c0c0; }
-  .taskbar .clue-counter { font-size: 11px; color: #000; margin-right: 8px; }
-  
+
   .start-menu {
     position: fixed; bottom: 42px; left: 4px; width: 190px;
     background: #c0c0c0; border: 2px outset #fff; box-shadow: 2px 2px 0 #000;
     z-index: 1100; display: none; padding: 2px;
   }
   .start-menu.show { display: block; }
-  .start-menu .item {
-    padding: 8px 14px; font-size: 12px; color: #000; cursor: pointer; display: flex; align-items: center; gap: 8px;
-    font-family: 'SimSun','Microsoft YaHei',sans-serif;
-  }
+  .start-menu .item { padding: 8px 14px; font-size: 12px; color: #000; cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: 'SimSun','Microsoft YaHei',sans-serif; }
   .start-menu .item:hover { background: #000080; color: #fff; }
-  .start-menu .item.danger:hover { background: #800000; color: #fff; }
   .start-menu .item.dim { color: #808080; font-size: 11px; cursor: default; }
   .start-menu .item.dim:hover { background: transparent; color: #808080; }
   .start-menu .sep { height: 2px; background: #808080; margin: 4px 8px; }
+
+  /* 对话框 */
+  .dlg-mask { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 2000; display: none; align-items: center; justify-content: center; }
+  .dlg-mask.show { display: flex; }
+  .dlg { background: #c0c0c0; border: 2px outset #fff; width: 340px; box-shadow: 2px 2px 0 #000; }
+  .dlg .dlg-title { background: #000080; color: #fff; padding: 4px 8px; font-size: 12px; font-weight: bold; display: flex; justify-content: space-between; }
+  .dlg .dlg-title span.x { cursor: pointer; padding: 0 4px; }
+  .dlg .dlg-body { padding: 16px 14px; font-size: 12px; color: #000; }
+  .dlg .dlg-body p { margin-bottom: 10px; line-height: 1.8; }
+  .dlg .dlg-body input { width: 100%; padding: 5px 6px; font-family: 'SimSun','Microsoft YaHei',sans-serif; font-size: 13px; border: 2px inset #fff; background: #fff; outline: none; }
+  .dlg .dlg-foot { padding: 0 14px 12px; text-align: right; }
+  .dlg .dlg-foot button { background: #c0c0c0; border: 2px outset #fff; padding: 4px 16px; font-size: 12px; cursor: pointer; font-family: 'SimSun','Microsoft YaHei',sans-serif; margin-left: 6px; }
+  .dlg .dlg-foot button:active { border-style: inset; }
+  .dlg .err { color: #c00000; font-size: 11px; margin-top: 6px; min-height: 14px; }
 </style>
 </head>
 <body>
 
 <div class="desktop" id="desktopBg">
   <div class="desktop-icons">
-    <!-- 博客图标 -->
-    <div class="desktop-icon" onclick="openWechat()" id="iconWechat">
-      <div class="icon-img">💬</div>
-      <div class="icon-label">微信</div>
+    <div class="desktop-icon" onclick="go('blog/')">
+      <div class="icon-img">📓</div>
+      <div class="icon-label">博客</div>
     </div>
-
-    <!-- 相册图标 -->
-    <div class="desktop-icon" onclick="openAlbum()" id="iconAlbum">
+    <div class="desktop-icon" onclick="go('album/')">
       <div class="icon-img">🖼️</div>
       <div class="icon-label">相册</div>
     </div>
-
-    <!-- 备忘录 -->
-    <div class="desktop-icon" onclick="openMemo()" id="iconMemo">
+    <div class="desktop-icon" onclick="openForum()">
+      <div class="icon-img">🌐</div>
+      <div class="icon-label">论坛</div>
+    </div>
+    <div class="desktop-icon" onclick="go('memo.html')">
       <div class="icon-img">📝</div>
       <div class="icon-label">备忘录</div>
     </div>
-
-    <!-- 春城小记论坛 -->
-    <div class="desktop-icon" onclick="openForum()" id="iconForum">
-      <div class="icon-img">🌐</div>
-      <div class="icon-label">春城小记<br>（浏览器书签）</div>
-    </div>
-
-    <!-- 聊天记录 -->
-    <div class="desktop-icon locked" onclick="openMessages()" id="iconMessages" style="display:none;">
-      <div class="icon-img">💬</div>
-      <div class="icon-label">未发出的消息</div>
-    </div>
-
-    <!-- 生之型（解锁后出现） -->
-    <div class="desktop-icon locked" onclick="openBone()" id="iconBone" style="display:none;">
-      <div class="icon-img">🦴</div>
-      <div class="icon-label">生之型<br>（隐藏论坛）</div>
-    </div>
-
-    <!-- 死之寂（解锁后出现） -->
-    <div class="desktop-icon locked" onclick="openDeath()" id="iconDeath" style="display:none;">
-      <div class="icon-img">💀</div>
-      <div class="icon-label">死之寂<br>（深层入口）</div>
+    <div class="desktop-icon locked" onclick="settings()">
+      <div class="icon-img">⚙️</div>
+      <div class="icon-label">设置</div>
     </div>
   </div>
 </div>
 
 <div class="taskbar">
-  <button class="start-btn" onclick="toggleStartMenu()" title="开始"><span class="win-icon"></span> 开始</button>
-  <span class="clue-counter" id="clueCounter"></span>
+  <button class="start-btn" onclick="toggleStartMenu()"><span class="win-icon"></span> 开始</button>
   <span class="clock" id="clockDisplay">2024年10月15日 23:47</span>
 </div>
 
 <div class="start-menu" id="startMenu">
-  <div class="item" onclick="openMemo()">📝 备忘录</div>
-      <div class="item" onclick="openWechat()">💬 微信</div>
-  <div class="item" onclick="openAlbum()">🖼️ 相册</div>
-  <div class="item" onclick="openForum()">🌐 春城小记论坛</div>
-  <div class="item" id="startBone" style="display:none" onclick="openBone()">🦴 生之型</div>
-  <div class="item" id="startDeath" style="display:none" onclick="openDeath()">💀 死之寂</div>
-  <div class="item" id="startMessages" style="display:none" onclick="openMessages()">💬 未发出的消息</div>
-  <div class="item" onclick="saveAndQuit()">⏻ 保存并退出</div>
-  <div class="item danger" onclick="resetGame()">↺ 重置游戏</div>
+  <div class="item" onclick="go('blog/')">📓 博客</div>
+  <div class="item" onclick="go('album/')">🖼️ 相册</div>
+  <div class="item" onclick="openForum()">🌐 论坛</div>
+  <div class="item" onclick="go('memo.html')">📝 备忘录</div>
+  <div class="sep"></div>
+  <div class="item" onclick="location.href='index.html'">⏻ 保存并退出</div>
   <div class="item dim" style="cursor:default">已进行 <span id="playTime">--</span></div>
 </div>
 
+<div class="dlg-mask" id="dlgMask">
+  <div class="dlg">
+    <div class="dlg-title"><span id="dlgTitle">提示</span><span class="x" onclick="closeDlg()">✕</span></div>
+    <div class="dlg-body" id="dlgBody"></div>
+    <div class="dlg-foot"><button onclick="closeDlg()" id="dlgOk">确定</button></div>
+  </div>
+</div>
+
 <script src="js/state.js"></script>
-<script src="js/audio.js"></script>
+<script src="js/pagenum.js"></script>
 <script>
-  // 加载存档
-  loadGame();
+loadGame();
+setPage(2);
 
-  function updateUI() {
-    // 更新线索计数
-    const count = GameState.foundClues.length;
-    document.getElementById('clueCounter').textContent = count > 0 ? '🔍 ×' + count : '';
+function go(href) { saveGame(); window.location.href = href; }
 
-    // 更新游戏时间
-    document.getElementById('playTime').textContent = getPlayTime();
+function settings() {
+  showDlg('系统设置', '<p>系统设置暂时无法打开。</p>');
+}
 
-    // 解锁图标
-    if (GameState.forumBoneUnlocked) {
-      document.getElementById('iconBone').style.display = 'flex';
-      document.getElementById('iconBone').classList.add('new');
-      document.getElementById('startBone').style.display = 'flex';
+function openForum() {
+  if (GameState.forumUnlocked) { go('forum/'); return; }
+  showDlg('需要密码', '<p>访问「春城杂谈」需要输入访问密码。</p><input type="password" id="pwdInput" autocomplete="off"><div class="err" id="pwdErr"></div>', function () {
+    var v = (document.getElementById('pwdInput').value || '').trim().toLowerCase();
+    if (v === 'findme') {
+      GameState.forumUnlocked = true;
+      saveGame();
+      go('forum/');
+    } else {
+      document.getElementById('pwdErr').textContent = '密码不正确。';
+      return false;
     }
-    if (GameState.forumDeathUnlocked) {
-      document.getElementById('iconDeath').style.display = 'flex';
-      document.getElementById('iconDeath').classList.add('new');
-      document.getElementById('startDeath').style.display = 'flex';
-    }
-    if (GameState.draftEmailFound || GameState.messagesRead) {
-      document.getElementById('iconMessages').style.display = 'flex';
-      document.getElementById('startMessages').style.display = 'flex';
-    }
+  }, '进入');
+}
+
+function showDlg(title, body, onOk, okLabel) {
+  document.getElementById('dlgTitle').textContent = title;
+  document.getElementById('dlgBody').innerHTML = body;
+  document.getElementById('dlgOk').textContent = okLabel || '确定';
+  document.getElementById('dlgOk').onclick = function () {
+    if (onOk && onOk() === false) return;
+    closeDlg();
+  };
+  document.getElementById('dlgMask').classList.add('show');
+  var inp = document.getElementById('pwdInput');
+  if (inp) {
+    inp.focus();
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') document.getElementById('dlgOk').click(); });
   }
-  updateUI();
+}
+function closeDlg() { document.getElementById('dlgMask').classList.remove('show'); }
 
-  // 时钟更新
-  function updateClock() {
-    const now = new Date();
-    document.getElementById('clockDisplay').textContent = 
-      '2024年10月15日 ' + 
-      String(now.getHours()).padStart(2,'0') + ':' + 
-      String(now.getMinutes()).padStart(2,'0');
-  }
-  updateClock();
-  setInterval(updateClock, 30000);
+function toggleStartMenu() { document.getElementById('startMenu').classList.toggle('show'); }
+document.getElementById('desktopBg').addEventListener('click', function (e) {
+  if (e.target === this) document.getElementById('startMenu').classList.remove('show');
+});
 
-  // 开始菜单
-  function toggleStartMenu() {
-    document.getElementById('startMenu').classList.toggle('show');
-    AudioFX.click();
-  }
-
-  // 点击桌面空白区域关闭开始菜单
-  document.getElementById('desktopBg').addEventListener('click', function(e) {
-    if (e.target === this) {
-      document.getElementById('startMenu').classList.remove('show');
-    }
-  });
-
-  // 导航函数
-  function openWechat() { window.location.href = 'wechat.html'; }
-  function openMemo() { window.location.href = 'memo.html'; }
-  function openBlog() { window.location.href = 'blog/'; }
-  function openAlbum() { window.location.href = 'album/'; }
-  function openForum() { window.location.href = 'forum/'; }
-  function openBone() { if(GameState.forumBoneUnlocked) window.location.href = 'forum-bone/'; }
-  function openDeath() { if(GameState.forumDeathUnlocked) window.location.href = 'forum-death/'; }
-  function openMessages() { window.location.href = 'messages/'; }
-
-  function saveAndQuit() {
-    saveGame();
-    window.location.href = 'index.html';
-  }
-
-  function resetGame() {
-    if (confirm('确定要重置所有游戏进度吗？此操作不可撤销。')) {
-      clearSave();
-      window.location.href = 'index.html';
-    }
-  }
+function updateClock() {
+  var now = new Date();
+  document.getElementById('clockDisplay').textContent = '2024年10月15日 ' +
+    String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+}
+updateClock(); setInterval(updateClock, 30000);
+document.getElementById('playTime').textContent = getPlayTime();
 </script>
 
 </body>
