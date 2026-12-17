@@ -123,6 +123,37 @@
   }
   .sisterflash.open .pupil{transform:translate(-50%,-50%) scale(1)}
 
+  /* 搜「罪之花」：彼岸花绽开、滴血 */
+  .flowerflash{position:fixed;inset:0;z-index:9994;background:radial-gradient(ellipse at 50% 42%, #220404 0%, #090000 55%, #000 100%);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .8s ease;pointer-events:none}
+  .flowerflash.show{opacity:1}
+  .flowerflash.hide{opacity:0;transition:opacity 1.3s ease}
+  .flowerflash .flsvg{width:min(72vw,520px);height:auto;overflow:visible;filter:drop-shadow(0 0 30px rgba(170,0,0,.4))}
+  .flowerflash .fp{fill:url(#fPetal);stroke:#260202;stroke-width:.8;opacity:0;transform:scale(.05);transform-origin:110px 128px;transform-box:view-box;transition:transform 1.8s cubic-bezier(.15,.78,.25,1),opacity .7s ease}
+  .flowerflash.show .fp{opacity:.97;transform:scale(1)}
+  .flowerflash .fp0{transition-delay:.05s}
+  .flowerflash .fp1{transition-delay:.22s}
+  .flowerflash .fp2{transition-delay:.22s}
+  .flowerflash .fp3{transition-delay:.4s}
+  .flowerflash .fp4{transition-delay:.4s}
+  .flowerflash .fp5{transition-delay:.58s}
+  .flowerflash .fp6{transition-delay:.58s}
+  .flowerflash .fst{fill:none;stroke:url(#fStamen);stroke-width:1.2;stroke-linecap:round;opacity:0;transition:opacity 1.2s ease 1.15s}
+  .flowerflash.show .fst{opacity:.85}
+  .flowerflash .ftip{fill:#e03030;opacity:0;transition:opacity 1.2s ease 1.5s}
+  .flowerflash.show .ftip{opacity:1}
+  .flowerflash .fdrip{fill:none;stroke:#b00000;stroke-width:2.4;stroke-linecap:round;opacity:0;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 2.6s ease, opacity .4s ease}
+  .flowerflash.show .fdrip{opacity:.92;stroke-dashoffset:0}
+  .flowerflash .fdrip1{transition-delay:1.1s}
+  .flowerflash .fdrip2{transition-delay:1.45s}
+  .flowerflash .fdrip3{transition-delay:1.25s}
+  .flowerflash .fdrip4{transition-delay:1.6s}
+  .flowerflash .fdrip5{transition-delay:1.4s}
+  .flowerflash .fdrop{fill:#c20c0c;opacity:0}
+  .flowerflash.show .fdrop{animation:bloodfall 2.1s ease-in infinite}
+  .flowerflash .fpool{fill:#3a0000;opacity:0;transition:opacity 1.2s ease 2.2s}
+  .flowerflash.show .fpool{opacity:.75}
+  @keyframes bloodfall{0%{transform:translateY(0);opacity:0}18%{opacity:1}100%{transform:translateY(52px);opacity:0}}
+
   /* 深坛入口 */
   .gate{position:fixed;inset:0;background:#060000;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:500;font-family:'Songti SC','SimSun',serif}
   .gate .gq{color:#6a1414;font-size:22px;letter-spacing:8px;margin-bottom:34px}
@@ -227,6 +258,16 @@
   .lockwrap{margin-top:14px;padding:14px;background:#fcf7f7;border:1px dashed #e0c0c0;text-align:center}
   .lockwrap input{padding:5px 8px;border:1px solid #c8d8e5;font-size:12px;width:180px;font-family:inherit}
   .lockwrap button{margin-left:6px;padding:5px 16px;border:1px solid #1e4f88;background:#e8f1f8;color:#1e4f88;cursor:pointer;font-family:inherit;font-size:12px}
+
+  /* 搜林念后的密码门 */
+  .sislock{max-width:500px;margin:46px auto;padding:30px 26px;background:#fff;border:1px solid #b9c9d8;text-align:center}
+  .sislock .sis-t{font-size:16px;color:#8b0000;letter-spacing:2px;font-weight:bold;margin-bottom:22px}
+  .sislock .sis-row{display:flex;justify-content:center;align-items:center;gap:8px}
+  .sislock input{width:190px;padding:6px 9px;border:1px solid #a9c0d4;font-family:inherit;font-size:13px;outline:none;background:#fcfdfe}
+  .sislock input:focus{border-color:#1e4f88}
+  .sislock button{padding:6px 20px;border:1px solid #1e4f88;background:#e8f1f8;color:#1e4f88;cursor:pointer;font-family:inherit;font-size:12px}
+  .sislock button:hover{background:#d6e6f2}
+  .sislock .sis-err{color:#a05040;font-size:11px;min-height:18px;margin-top:12px;line-height:1.8}
 </style>
 </head>
 <body>
@@ -384,7 +425,7 @@ var pub = [
    {a:'老周',d:'10-10 15:02',b:'那是你运气好'},
    {del:1}]},
  {id:'t17', au:'小林', da:'09-26 21:05', ttl:'有没有人认识北关街五号楼的小女孩', n1:964, n2:8, lr:'小林', lrt:'09-28 10:12', hot:1,
-  body:'<p>我住四号楼，那家的姑娘大概一个多月没见着了。</p><p>以前总在楼下，最近没声了。她家人都不在家。</p><p>有人认识吗？</p>', rp:[
+  body:'<p>我住四号楼，那家的姑娘大概一个半月没见着了。</p><p>以前总在楼下，最近没声了。她家人都不在家。</p><p>有人认识吗？</p>', rp:[
    {a:'楼下老李',d:'09-26 21:30',b:'哪个？'},
    {a:'小林',d:'09-26 21:41',b:'三单元，短头发，二十出头'},
    {a:'楼下老李',d:'09-26 22:02',b:'哦……好像有点印象'},
@@ -417,6 +458,24 @@ var pub = [
   body:'<p>以前还有午夜场，现在都没了。</p>', rp:[
    {a:'大白天',d:'08-30 21:02',b:'都看手机了，谁还去电影院'},
    {a:'爱电影的小刘',d:'08-30 21:40',b:'可惜'}]}
+,
+ {id:'t21', au:'当归', da:'2024-08-05 19:30', ttl:'【养生】吃什么养什么？一张食补表', n1:1842, n2:11, lr:'自由之风', lrt:'2024-08-11 08:42',
+  body:'<p>老话讲，药补不如食补。五脏六腑各有各的口味，先记这几样：</p>' +
+    '<p><b>肾</b>：黑豆、黑芝麻、核桃。磨粉，早晚一勺。</p>' +
+    '<p><b>肝</b>：猪肝、菠菜、绿豆。清火，少熬夜。</p>' +
+    '<p><b>眼</b>：胡萝卜、蓝莓、决明子。少看手机。</p>' +
+    '<p>还有几样，等我想起来再补。</p>', rp:[
+   {a:'楼下老李',d:'08-05 20:10',b:'收藏了，谢谢楼主。'},
+   {a:'热心网友',d:'08-05 21:02',b:'心呢？怎么没写心。'},
+   {a:'当归',d:'08-05 21:15',b:'心不在表上。想要，私信。'},
+   {a:'王姐家常菜',d:'08-06 08:40',b:'黑豆打成豆浆行吗？'},
+   {a:'当归',d:'08-06 09:02',b:'行。别放糖。'},
+   {a:'自由之风',d:'08-10 22:18',b:'楼主，眼角膜也算眼吗？'},
+   {a:'当归',d:'08-10 22:26',b:'算。不过这个不靠吃。'},
+   {a:'自由之风',d:'08-10 22:31',b:'那靠什么？'},
+   {a:'当归',d:'08-10 22:35',b:'私信说。'},
+   {del:1},
+   {a:'自由之风',d:'08-11 08:42',b:'好的。'}]}
 ];
 
 /* ===== 搜索才能搜到的帖子 =====
@@ -482,7 +541,7 @@ var hidden = [
    {a:'住在四号楼',d:'2024-10-03 07:20',b:'动了不好吧，可是也挺奇怪'},
    {a:'老丁',d:'2024-10-03 08:12',b:'不用管，会有人收的'}]},
 
- {id:'h9', keys:['自由之风','风','网名','记性'],
+ {id:'h9', keys:['网名','记性','暗号','0917','生日'],
   au:'自由之风', da:'2023-05-06 22:41', ttl:'起了个网名，顺便记个暗号', n1:231, n2:4, lr:'自由之风', lrt:'2023-05-07 09:02',
   body:'<p>老忘事，密码也老忘，只好拿个自己忘不掉的东西当暗号。</p><p>我妹的生日，0917。从小到大都是我在记。</p><p>网名就叫自由之风吧。她说过我像风，坐不住。</p>', rp:[
    {a:'老丁',d:'2023-05-06 23:10',b:'这名字不错'},
@@ -496,7 +555,29 @@ var hidden = [
   body:'<p>三单元东户，我住在对门。门口的东西放了好些天了，没人收。</p>', rp:[
    {a:'老丁',d:'2024-09-28 22:30',b:'在的，一直在'},
    {a:'小林邻居',d:'2024-09-28 22:41',b:'可是东西一直没动'},
-   {a:'老丁',d:'2024-09-29 09:15',b:'那就再等等'}]}
+   {a:'老丁',d:'2024-09-29 09:15',b:'那就再等等'}]},
+
+ /* ---------- 搜「春城」才翻得到的旧档 ---------- */
+ {id:'h10', keys:['春城','开版','旧档'],
+  au:'管理员', da:'2009-01-01 00:00', ttl:'【旧档】春城杂谈·开版帖', n1:842, n2:2, lr:'管理员', lrt:'2010-05-04 21:16',
+  body:'<p>春城杂谈，今日开版。</p><p>只说本地的事，只说身边的事。</p><p>别的事，以后再说。</p>', rp:[
+   {a:'无名之罪', d:'2010-05-04 21:10', b:'只说身边的事。记住了。'},
+   {a:'管理员', d:'2010-05-04 21:16', b:'嗯。'}]},
+
+ {id:'h11', keys:['春城','冬天','名字','旧档'],
+  au:'无名之罪', da:'2010-05-05 23:40', ttl:'【旧档】春城为什么叫春城', n1:611, n2:1, lr:'管理员', lrt:'2010-05-06 00:02',
+  body:'<p>今天有人问，这地方明明冷得很，为什么叫春城。</p><p>春城不是没有冬天。是冬天太长，人只好自己骗自己。</p><p>骗久了，就真叫春城了。</p>', rp:[
+   {a:'管理员', d:'2010-05-06 00:02', b:'名字是给人叫的。日子是自己过的。'}]},
+
+ /* ---------- 搜「林念」并用密码解开的那一条 ---------- */
+ {id:'h12', keys:[],
+  au:'自由之风', da:'2024-08-15 17:42', ttl:'【补档】姐姐，晚饭别等我了', n1:318, n2:5, lr:'老丁', lrt:'2024-08-15 20:46',
+  body:'<p>养生帖里那个“当归”私下找我，说给我介绍个活。今晚八点，清水湖东岸。</p><p>他说很快就回来。</p><p>姐，晚饭别等我了。</p>', rp:[
+   {a:'老丁', d:'2024-08-15 20:31', b:'到了没。'},
+   {a:'自由之风', d:'2024-08-15 20:40', b:'到了。湖边没人。'},
+   {a:'老丁', d:'2024-08-15 20:42', b:'别在杂谈说这些。去「罪之花」。'},
+   {a:'自由之风', d:'2024-08-15 20:45', b:'怎么进。'},
+   {a:'老丁', d:'2024-08-15 20:46', b:'搜「一回生二回熟」。问你在找谁，就答你要找的人。'}]}
 ];
 
 /* ===== 用户资料 ===== */
@@ -577,6 +658,13 @@ var profiles = {
      {t:'【公告】关于最近部分帖子被删的说明', d:'2024-10-21', n:48},
      {t:'找个东西，之前吧里发过的', d:'2024-10-20', n:5}
    ]}
+ ,
+ '当归': {reg:'2024-05-02', days:106, posts:41, lv:'注册会员', job:'',
+   last:'2024-08-16 00:12', sign:'食补养生，仅供参考。',
+   bio:'',
+   threads:[
+     {t:'【养生】吃什么养什么？一张食补表', d:'2024-08-05', n:11}
+   ]}
 };
 
 /* 登录后可见 5 条 */
@@ -630,7 +718,7 @@ var priv = [
 ];
 
 var PMS = [
- {f:'林晓', t:'09-11 16:42', b:'你好，我是林念姐姐。<br>我在这个群里找她。有人告诉我她以前常来这儿。<br>她失踪一个多月了，警察说是自己走的，我不信。<br>如果你认识她，能不能告诉我一点消息。什么都可以。<br>谢谢。'},
+ {f:'林晓', t:'09-11 16:42', b:'你好，我是林念姐姐。<br>我在这个群里找她。有人告诉我她以前常来这儿。<br>到今天，她失踪二十七天了。警察说是自己走的，我不信。<br>如果你认识她，能不能告诉我一点消息。什么都可以。<br>谢谢。'},
  {f:'管理员', t:'09-11 18:05', b:'你好，林晓。<br>抱歉让你担心了。林念确实在这里待过。<br>她是个安静的孩子，不太说话，但做事很认真。<br>你先别急。有些事情急不来。'},
  {f:'林晓', t:'09-11 18:20', b:'那她现在人在哪。<br>我不是寻仇，也不是要闹。我只想知道她在不在。<br>她一个人，我不放心。'},
  {f:'管理员', t:'09-11 18:44', b:'她在。<br>这一点我可以明确告诉你。她好好的。<br>只是现在不方便见你。等她方便了，她自己会回去。<br>你先回去等消息，好吗？'},
@@ -638,7 +726,7 @@ var PMS = [
  {f:'管理员', t:'09-11 20:16', b:'都不是。<br>她也想见你。前几天还提过你，说姐姐做饭好吃。<br>所以别把自己弄得太累。你不累，她才安心。'},
  {f:'林晓', t:'09-11 20:31', b:'她说我做饭好吃？<br>她从来不会这么说。'},
  {f:'管理员', t:'09-11 21:08', b:'人会在不一样的地方，说不一样的话。<br>一回生二回熟，等真熟了，你就不这么想了。<br>安心吧，一切都会好的。'},
- {f:'林晓', t:'09-14 02:11', b:'我今天又去清水湖了。<br>我问了湖边的人，有人说八月十五前后夜里见过一辆车，来回好几趟。<br>是不是你们。'},
+ {f:'林晓', t:'09-14 02:11', b:'我今天又去清水湖了。<br>我问了湖边的人，有人说 8 月 15 号前后夜里见过一辆车，来回好几趟。<br>是不是你们。'},
  {f:'管理员', t:'09-14 09:30', b:'林晓。<br>你一个人去湖边，不安全。'},
  {f:'林晓', t:'09-14 09:47', b:'你们都知道我在干什么是吧。'},
  {f:'管理员', t:'09-14 10:12', b:'我们关心你。<br>你妹妹也关心你。她不想你为了她把自己弄成这样。<br>你回去睡一觉吧。'},
@@ -646,7 +734,7 @@ var PMS = [
  {f:'管理员', t:'09-21 08:15', b:'我们希望你好好的。<br>这两件事不冲突。'},
  {f:'林晓', t:'09-21 08:40', b:'要是我继续找呢。'},
  {f:'管理员', t:'09-21 09:22', b:'那我们就继续照顾你。<br>林晓，你不必把每件事都弄明白。<br>有些事，别人替你操心，你就轻松了。'},
- {f:'林晓', t:'09-25 01:33', b:'我好像明白一点了。<br><br>你们不是在卖人。你们是觉得，人在帮人。<br><br>那天你说“她好好的”，我信了整整十二天。<br>我信的时候，是我能睡着的十几天。<br><br>我不想再这样睡着。'}
+ {f:'林晓', t:'09-25 01:33', b:'我好像明白一点了。<br><br>你们不是在卖人。你们是觉得，人在帮人。<br><br>那天你说“她好好的”，我信了整整十三天。<br>我信的时候，是我能睡着的十几天。<br><br>我不想再这样睡着。'}
 ];
 var LOCKED = '看到这段话，说明你还是追过来了。<br><br>我就知道你会的。你这个人，一头撞进去，谁都拦不住。<br><br>那我跟你说清楚：<b>别找了。</b><br><br>他们不会害我。在他们心里，这是好事，是帮一把。我在这儿，不难过，也不疼。<br>你找下去，只会把自己也变成他们眼里那种“该帮一把的人”。<br><br>我不想那样。<br><br>你要是非找不可，就把我忘了。<br>忘了之后，你就能好好过日子。你本来就不欠我什么。<br><br>——我知道你不信。我知道你要接着找。<br>那就找吧。但别一个人来。';
 
@@ -681,6 +769,16 @@ var PASS_PHRASE = '一回生二回熟';
 
 function norm(s){ return (s||'').toLowerCase().replace(/\s+/g,''); }
 
+/* 普通帖子搜索：标题、正文、回复都能命中 */
+function stripHtml(s){ return String(s||'').replace(/<[^>]*>/g, ' '); }
+function generalMatch(t, q){
+  var nq = norm(q);
+  if (!nq) return false;
+  var hay = t.ttl + ' ' + stripHtml(t.body);
+  (t.rp || []).forEach(function(r){ if (r.b) hay += ' ' + stripHtml(r.b); });
+  return norm(hay).indexOf(nq) >= 0;
+}
+
 // 模糊匹配：查询被关键词包含（查得宽 → 命中多）
 // 同时记录命中精度：查询越长、越接近关键词本身，精度越高
 function fuzzyScore(q, key){
@@ -714,6 +812,11 @@ function doSearch(){
   scored.sort(function(a, b){ return b.sc - a.sc; });
   var hits = scored.slice(0, maxKeep).map(function(x){ return x.t; });
 
+  // 普通帖子（游客看公开帖；登录后也包含登录可见帖）
+  var visiblePosts = pub.slice();
+  if (GameState.forumLoggedIn) visiblePosts = visiblePosts.concat(priv);
+  var generalHits = visiblePosts.filter(function(t){ return generalMatch(t, q); });
+
   GameState.lastSearch = q;
   if (!GameState.searchHistory) GameState.searchHistory = [];
   if (GameState.searchHistory.indexOf(q) < 0) GameState.searchHistory.push(q);
@@ -728,23 +831,25 @@ function doSearch(){
     return;
   }
 
-  // ---- 搜妹妹：红光 + 眼睛 + 查无此人（只一次） ----
+  // ---- 搜「罪之花」：彼岸花绽开、滴血（只在春城杂谈） ----
+  if (q.indexOf('罪之花') >= 0) {
+    flowerFlash();
+    return;
+  }
+
+  // ---- 搜妹妹：第一次红光+眼睛，之后是密码门；解锁后显示补档 ----
   if (norm(q) === norm(SISTER_NAME)) {
+    if (GameState.sisterUnlocked) {
+      renderSisterResult();
+      return;
+    }
     if (!GameState.sisterScareDone) {
       GameState.sisterScareDone = true;
       saveGame();
       sisterFlash();
       return;
     }
-    // 第二次之后：安静的查无此人
-    document.getElementById('crumb').innerHTML = '<a onclick="goHome()">春城杂谈</a> &raquo; 搜索：' + esc(q);
-    document.getElementById('view').innerHTML =
-      '<div class="sec">搜索结果</div>' +
-      '<div style="padding:80px 20px;text-align:center">' +
-        '<div style="color:#8b0000;font-size:30px;letter-spacing:14px;font-weight:bold;">查 无 此 人</div>' +
-      '</div>' +
-      '<div class="ft">Powered by <a onclick="return false">Discuz!</a> &nbsp; X3.4</div>';
-    window.scrollTo(0,0);
+    renderSisterGate();
     return;
   }
 
@@ -774,12 +879,16 @@ function doSearch(){
   // 搜「管理员」时，把管理员本人也列出来（否则玩家无从点进去）
   if (isTaunt && uHits.indexOf('管理员') < 0) uHits = uHits.concat(['管理员']);
 
-  // 搜「自由之风」时，帖子里也有她用这个名字发的帖
-  var extraHits = hidden.filter(function(t){ return norm(t.au) === norm(q); });
+  // 被封禁/注销的账号：只显示账号本身，不自动带出其隐藏帖子
+  var isGhostAccount = Object.keys(ghostUsers).some(function(n){ return norm(q) === norm(n); });
+  var extraHits = [];
+  if (!isGhostAccount) {
+    extraHits = hidden.filter(function(t){ return norm(t.au) === norm(q); });
+  }
 
   // 搜用户名时，也列出该用户参与过的帖子（楼主或回复过）
   var userPosts = [];
-  if (uHits.length) {
+  if (uHits.length && !isGhostAccount) {
     var allP = pub.concat(priv).concat(hidden);
     allP.forEach(function(t){
       var isAuthor = norm(t.au) === norm(q);
@@ -813,7 +922,7 @@ function doSearch(){
     h += '</table>';
   }
 
-  if (!hits.length && !uHits.length && !extraHits.length) {
+  if (!hits.length && !generalHits.length && !uHits.length && !extraHits.length) {
     document.getElementById('view').innerHTML =
       '<div class="sec">搜索结果</div>' +
       '<div class="sres">关键字 <b>' + esc(q) + '</b> 未找到相关帖子</div>' +
@@ -822,8 +931,11 @@ function doSearch(){
     return;
   }
 
-  if (hits.length || extraHits.length) {
-    var allPosts = hits.concat(extraHits);
+  if (hits.length || generalHits.length || extraHits.length) {
+    var allPosts = [];
+    hits.concat(generalHits, extraHits).forEach(function(t){
+      if (allPosts.indexOf(t) < 0) allPosts.push(t);
+    });
     h += '<div class="sec">帖子搜索</div>';
     var tauntRows = isTaunt ? Math.max(1, tauntShow) : 0;
     var total = allPosts.length + tauntRows;
@@ -999,7 +1111,7 @@ function tauntFlash(cb){
   }, 3200);
 }
 
-/* 搜「林念」：红光 → 血红眼睛 → 消失 → 查无此人 */
+/* 搜「林念」：红光 → 血红眼睛 → 密码门 */
 function sisterFlash(){
   var d = document.createElement('div');
   d.className = 'sisterflash';
@@ -1016,15 +1128,159 @@ function sisterFlash(){
   setTimeout(function(){ d.classList.add('fade'); }, 3600);
   setTimeout(function(){
     d.remove();
-    document.getElementById('crumb').innerHTML = '<a onclick="goHome()">春城杂谈</a> &raquo; 搜索：' + esc(SISTER_NAME);
-    document.getElementById('view').innerHTML =
-      '<div class="sec">搜索结果</div>' +
-      '<div style="padding:80px 20px;text-align:center">' +
-        '<div style="color:#8b0000;font-size:30px;letter-spacing:14px;font-weight:bold;">查 无 此 人</div>' +
-      '</div>' +
-      '<div class="ft">Powered by <a onclick="return false">Discuz!</a> &nbsp; X3.4</div>';
-    window.scrollTo(0,0);
+    renderSisterGate();
   }, 4400);
+}
+
+/* 搜索林念后的密码门 */
+function renderSisterGate(){
+  document.getElementById('crumb').innerHTML = '<a onclick="goHome()">春城杂谈</a> &raquo; 搜索：' + esc(SISTER_NAME);
+  var h = '<div class="sec">搜索结果</div>';
+  h += '<div class="sislock">' +
+    '<div class="sis-t">该内容需要输入密码才可查看</div>' +
+    '<div class="sis-row">' +
+      '<input id="sisPwd" type="password" inputmode="numeric" autocomplete="off" placeholder="输入密码">' +
+      '<button onclick="unlockSister()">查 看</button>' +
+    '</div>' +
+    '<div class="sis-err" id="sisErr"></div>' +
+    '</div>';
+  h += '<div class="ft">Powered by <a onclick="return false">Discuz!</a> &nbsp; X3.4</div>';
+  document.getElementById('view').innerHTML = h;
+  var inp = document.getElementById('sisPwd');
+  if (inp) {
+    inp.focus();
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') unlockSister(); });
+  }
+  window.scrollTo(0,0);
+}
+
+function unlockSister(){
+  var v = (document.getElementById('sisPwd').value || '').trim().replace(/\s+/g,'');
+  var digits = v.replace(/\D/g,'');
+  if (digits === '0815' || digits === '20240815') {
+    GameState.sisterUnlocked = true;
+    saveGame();
+    renderSisterResult();
+    return;
+  }
+  if (!GameState.sisterFail) GameState.sisterFail = 0;
+  GameState.sisterFail++;
+  saveGame();
+  var msg = '密码不正确。';
+  if (GameState.sisterFail >= 2) {
+    msg += '<br>提示：日期是四位数。从林晓第一次找管理员那天，往前推她说的天数。';
+  }
+  document.getElementById('sisErr').innerHTML = msg;
+}
+
+function renderSisterResult(){
+  setPage(10);
+  document.getElementById('crumb').innerHTML = '<a onclick="goHome()">春城杂谈</a> &raquo; 搜索：' + esc(SISTER_NAME);
+  var t = hidden.find(function(x){ return x.id === 'h12'; });
+  var h = '<div class="sec">搜索结果</div>';
+  h += '<div class="sres">关键字 <b>' + esc(SISTER_NAME) + '</b> &nbsp; 共 <b>1</b> 条结果</div>';
+  h += '<table class="tbl"><tr><th class="col-ic"></th><th>标题</th><th class="col-au">作者</th><th class="col-n">回复</th><th class="col-n">查看</th><th class="col-lr">发表时间</th></tr>';
+  h += '<tr><td class="col-ic">📄</td>' +
+    '<td class="ttl"><a onclick="openPost(\'h12\')">' + esc(t.ttl) + '</a><span class="new" style="color:#3399cc">[搜索匹配]</span></td>' +
+    '<td class="col-au"><a class="ulink" onclick="openProfile(\'自由之风\')">' + t.au + '</a></td>' +
+    '<td class="col-n">' + t.n2 + '</td>' +
+    '<td class="col-n">' + t.n1 + '</td>' +
+    '<td class="col-lr">' + t.da + '</td></tr>';
+  h += '</table>';
+  h += '<div class="pages">共 1 页: <span class="cur">1</span></div>';
+  h += '<div class="ft">Powered by <a onclick="return false">Discuz!</a> &nbsp; X3.4</div>';
+  document.getElementById('view').innerHTML = h;
+  window.scrollTo(0,0);
+}
+
+/* 搜「罪之花」：彼岸花绽开、滴血（只在这个论坛） */
+function flowerFlash(){
+  var old = document.getElementById('flowerflash');
+  if (old) old.remove();
+  var d = document.createElement('div');
+  d.className = 'flowerflash';
+  d.id = 'flowerflash';
+  d.innerHTML =
+    '<svg class="flsvg" viewBox="0 0 220 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<defs>' +
+        '<radialGradient id="fGlow" cx="50%" cy="50%" r="50%">' +
+          '<stop offset="0" stop-color="#ff2a2a" stop-opacity=".30"/>' +
+          '<stop offset="1" stop-color="#000000" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '<linearGradient id="fPetal" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#e61d1d"/>' +
+          '<stop offset="0.5" stop-color="#8f0b0b"/>' +
+          '<stop offset="1" stop-color="#300202"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="fStamen" x1="0" y1="1" x2="0" y2="0">' +
+          '<stop offset="0" stop-color="#6d0d0d"/>' +
+          '<stop offset="1" stop-color="#ef3a3a"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<ellipse cx="110" cy="110" rx="105" ry="80" fill="url(#fGlow)"/>' +
+      '<g>' +
+        '<path class="fp fp0" d="M110 128 C104 96 98 52 110 14 C122 52 116 96 110 128 Z"/>' +
+        '<path class="fp fp1" d="M110 128 C86 108 72 74 60 38 C80 58 96 94 110 128 Z"/>' +
+        '<path class="fp fp2" d="M110 128 C134 108 148 74 160 38 C140 58 124 94 110 128 Z"/>' +
+        '<path class="fp fp3" d="M110 128 C82 114 48 96 18 62 C46 80 82 102 110 128 Z"/>' +
+        '<path class="fp fp4" d="M110 128 C138 114 172 96 202 62 C174 80 138 102 110 128 Z"/>' +
+        '<path class="fp fp5" d="M110 128 C84 127 52 118 30 100 C54 112 84 122 110 128 Z"/>' +
+        '<path class="fp fp6" d="M110 128 C136 127 168 118 190 100 C166 112 136 122 110 128 Z"/>' +
+      '</g>' +
+      '<g>' +
+        '<path class="fst" d="M110 126 Q112 62 107 8"/>' +
+        '<path class="fst" d="M110 126 Q94 66 74 12"/>' +
+        '<path class="fst" d="M110 126 Q82 72 46 22"/>' +
+        '<path class="fst" d="M110 126 Q72 86 24 42"/>' +
+        '<path class="fst" d="M110 126 Q126 66 146 12"/>' +
+        '<path class="fst" d="M110 126 Q138 72 174 22"/>' +
+        '<path class="fst" d="M110 126 Q148 86 196 42"/>' +
+      '</g>' +
+      '<g>' +
+        '<circle class="ftip" cx="107" cy="7" r="2.6"/>' +
+        '<circle class="ftip" cx="74" cy="11" r="2.4"/>' +
+        '<circle class="ftip" cx="46" cy="21" r="2.4"/>' +
+        '<circle class="ftip" cx="24" cy="41" r="2.2"/>' +
+        '<circle class="ftip" cx="146" cy="11" r="2.4"/>' +
+        '<circle class="ftip" cx="174" cy="21" r="2.4"/>' +
+        '<circle class="ftip" cx="196" cy="41" r="2.2"/>' +
+      '</g>' +
+      '<g>' +
+        '<path class="fdrip fdrip1" pathLength="100" d="M48 88 Q42 124 47 158"/>' +
+        '<path class="fdrip fdrip2" pathLength="100" d="M76 84 Q79 126 75 164"/>' +
+        '<path class="fdrip fdrip3" pathLength="100" d="M108 118 Q104 146 108 176"/>' +
+        '<path class="fdrip fdrip4" pathLength="100" d="M146 84 Q143 128 148 164"/>' +
+        '<path class="fdrip fdrip5" pathLength="100" d="M174 88 Q178 122 172 158"/>' +
+      '</g>' +
+      '<ellipse class="fpool" cx="110" cy="172" rx="46" ry="6"/>' +
+      '<g>' +
+        '<circle class="fdrop" cx="104" cy="140" r="2.2" style="animation-delay:2.2s"/>' +
+        '<circle class="fdrop" cx="118" cy="146" r="2.6" style="animation-delay:2.7s"/>' +
+        '<circle class="fdrop" cx="96" cy="150" r="2.0" style="animation-delay:3.2s"/>' +
+        '<circle class="fdrop" cx="126" cy="138" r="2.1" style="animation-delay:3.7s"/>' +
+      '</g>' +
+    '</svg>';
+  document.body.appendChild(d);
+  requestAnimationFrame(function(){ d.classList.add('show'); });
+  setTimeout(function(){ d.classList.add('hide'); }, 4400);
+  setTimeout(function(){
+    d.remove();
+    renderFlowerAftermath();
+  }, 5700);
+}
+
+function renderFlowerAftermath(){
+  setPage(10);
+  document.getElementById('crumb').innerHTML = '<a onclick="goHome()">春城杂谈</a> &raquo; 搜索：罪之花';
+  document.getElementById('view').innerHTML =
+    '<div class="sec">搜索结果</div>' +
+    '<div class="sres">关键字 <b>罪之花</b> &nbsp; 该版块不对外开放</div>' +
+    '<div style="padding:70px 20px;text-align:center">' +
+      '<div style="color:#8b0000;font-size:26px;letter-spacing:12px;font-weight:bold">罪 之 花</div>' +
+      '<div style="color:#999;font-size:12px;margin-top:16px;letter-spacing:2px">内部版块，仅对成员开放。</div>' +
+    '</div>' +
+    '<div class="ft">Powered by <a onclick="return false">Discuz!</a> &nbsp; X3.4</div>';
+  window.scrollTo(0,0);
 }
 
 /* ============ 版规 ============ */
