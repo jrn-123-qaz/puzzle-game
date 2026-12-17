@@ -21,7 +21,7 @@
   .top .brand svg{display:block;width:120px;height:76px;margin:0 auto 2px;filter:drop-shadow(0 0 7px rgba(150,0,0,.35))}
   .top .brand .mark{display:block;color:#b01818;font-size:15px;letter-spacing:12px;text-indent:12px;font-family:'Songti SC','SimSun',serif;text-shadow:0 0 10px rgba(150,0,0,.45)}
   .top .who{font-size:10.5px;color:#7a3a3a;letter-spacing:1px;font-family:'Microsoft YaHei',sans-serif;margin-right:16px;margin-top:4px}
-  .top .act{color:#8b4a4a;font-size:10.5px;cursor:pointer;letter-spacing:2px;font-family:'Microsoft YaHei',sans-serif;margin-top:4px}
+  .top .act{color:#8b4a4a;font-size:10.5px;cursor:pointer;letter-spacing:2px;font-family:'Microsoft YaHei',sans-serif;margin-top:4px;margin-left:14px}
   .top .act:hover{color:#d05a5a}
 
   .searchrow{padding:12px 28px;border-bottom:1px solid #1e0505;display:flex;gap:8px;align-items:center}
@@ -223,7 +223,8 @@
       <span class="mark">罪之花</span>
     </div>
     <span class="who" id="who"></span>
-    <span class="act" onclick="goBack()">← 退出</span>
+    <span class="act" id="accountBtn" onclick="openLogin()">登录</span>
+    <span class="act" onclick="goBack()">← 回春城杂谈</span>
   </div>
   <div id="main"></div>
   <div class="foot">—— 此处不留言 ——</div>
@@ -465,6 +466,7 @@ function renderAdminConsole(){
       '<div class="afull-brand">管理员系统</div>' +
       '<div class="afull-actions">' +
         '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+        '<span onclick="exitToForumFromAdmin()">回春城杂谈</span>' +
         '<span onclick="adminLogout()">退出登录</span>' +
       '</div>' +
     '</div>' +
@@ -523,6 +525,11 @@ function adminLogout(){
   saveGame();
   refreshTop();
   renderHome();
+}
+
+function exitToForumFromAdmin(){
+  document.body.style.overflow = '';
+  location.href = '../forum/';
 }
 
 function doIsearch(){
@@ -936,7 +943,7 @@ function hasFullAccess(){ return GameState.innerAccount === 'wuming' || GameStat
 
 function refreshTop(){
   var who = document.getElementById('who');
-  var act = document.querySelector('.act');
+  var act = document.getElementById('accountBtn');
   if (GameState.innerLoggedIn) {
     who.textContent = GameState.innerAccount === 'admin' ? '管理员' : (isWuming() ? '无名之罪' : '林晓');
     act.textContent = '退出登录';
