@@ -105,7 +105,7 @@
 
 <div class="taskbar">
   <button class="start-btn" onclick="toggleStartMenu()"><span class="win-icon"></span> 开始</button>
-  <span class="clock" id="clockDisplay">2024年10月15日 23:47</span>
+  <span class="clock" id="clockDisplay">2024年11月3日 23:47</span>
 </div>
 
 <div class="start-menu" id="startMenu">
@@ -177,7 +177,7 @@ document.getElementById('desktopBg').addEventListener('click', function (e) {
 
 function updateClock() {
   var now = new Date();
-  document.getElementById('clockDisplay').textContent = '2024年10月15日 ' +
+  document.getElementById('clockDisplay').textContent = '2024年11月3日 ' +
     String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
 }
 updateClock(); setInterval(updateClock, 30000);

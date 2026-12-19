@@ -515,7 +515,7 @@ var hidden = [
    {a:'自由之风', d:'2024-08-15 20:40', b:'到了。东岸这边没人啊'},
    {a:'老丁', d:'2024-08-15 20:42', b:'别在杂谈说这些。去「罪之花」。'},
    {a:'自由之风', d:'2024-08-15 20:45', b:'怎么进'},
-   {a:'老丁', d:'2024-08-15 20:46', b:'搜「一回生二回熟」。问你在找谁，就答你要找的人。'}]},
+    {a:'老丁', d:'2024-08-15 20:46', b:'去搜索栏，输：一回生二回熟。问你在找谁，就答你要找的人。'}]},
 
  /* ---------- 支线一：清水湖那张照片 ---------- */
  {id:'h13', keys:['照片','备份','清水湖照片','水边的猫','清水湖','车'],
@@ -681,7 +681,7 @@ var profiles = {
  '张豪妈妈': {reg:'2024-09-18', days:2, posts:1, lv:'新手上路', job:'',
    last:'2024-09-18 22:03', sign:'', bio:'',
    threads:[
-     {t:'张豪，妈还在找你', d:'2024-09-18', n:8}
+     {t:'张豪，妈还在找你', d:'2024-09-18', n:10}
    ]}
 };
 
@@ -754,7 +754,7 @@ var PMS = [
  {f:'管理员', t:'09-21 09:22', b:'那我们就继续照顾你。<br>林晓，你不必把每件事都弄明白。<br>有些事，别人替你操心，你就轻松了。'},
  {f:'林晓', t:'09-25 01:33', b:'我好像明白一点了。<br><br>你们不是在卖人。你们是觉得，人在帮人。<br><br>那天你说“她好好的”，我信了整整十三天。<br>我信的时候，是我能睡着的十几天。<br><br>我不想再这样睡着。'}
 ];
-var LOCKED = '看到这段话，说明你还是追过来了。<br><br>我就知道你会的。你这个人，一头撞进去，谁都拦不住。<br><br>那我跟你说清楚：<b>别找了。</b><br><br>他们不会害我。在他们心里，这是好事，是帮一把。我在这儿，不难过，也不疼。<br>你找下去，只会把自己也变成他们眼里那种“该帮一把的人”。<br><br>我不想那样。<br><br>你要是非找不可，就把我忘了。<br>忘了之后，你就能好好过日子。你本来就不欠我什么。<br><br>——我知道你不信。我知道你要接着找。<br>那就找吧。何陌，别一个人来。';
+var LOCKED = '看到这段话，说明你还是追过来了。<br><br>我就知道。你这个人，一头撞进去，谁都拦不住。<br><br>那我跟你说清楚：<b>别找了。</b><br><br>他们不会害我。在他们心里，这是好事，是帮一把。我在这儿，不难过，也不疼。<br>你找下去，只会把自己也变成他们眼里那种“该帮一把的人”。<br><br>我不想那样。<br><br>你要是非找不可，就把我忘了。<br>忘了之后，你就能好好过日子。你本来就不欠我什么。<br><br>我在一个论坛上留过东西，叫春城杂谈。名字是她的——自由之风。那是她的号，我拿来用了。<br>那地方要个口令。我把它藏在前几篇的开头了。<br><br>登录以后，看短消息。最后一条我锁了。密码还是刚才那个数。我所有东西都用这一个。<br><br>——我知道你不信。我知道你要接着找。<br>那就找吧。何陌，别一个人来。';
 
 /* ================= 渲染 ================= */
 var ac = {};
@@ -858,6 +858,12 @@ function doSearch(){
     return;
   }
 
+  // ---- 搜「告个别」：那条删掉的告别帖 ----
+  if (norm(q) === '告个别') {
+    openFarewell();
+    return;
+  }
+
   // ---- 搜妹妹：第一次红光一闪，之后是密码门；解锁后显示补档 ----
   if (norm(q) === norm(SISTER_NAME)) {
     if (GameState.sisterUnlocked) {
@@ -957,7 +963,7 @@ function doSearch(){
     document.getElementById('view').innerHTML =
       '<div class="sec">搜索结果</div>' +
       '<div class="sres">关键字 <b>' + esc(q) + '</b> 未找到相关帖子</div>' +
-      '<div style="padding:50px 20px;text-align:center;color:#aaa;font-size:12px">没有找到与“' + esc(q) + '”相关的内容。<br>请尝试更换关键词。</div>';
+      '<div style="padding:50px 20px;text-align:center;color:#aaa;font-size:12px">没有找到与“' + esc(q) + '”相关的内容。<br>搜短一点。帖子里出现过的人名、词，都能搜。</div>';
     window.scrollTo(0,0);
     return;
   }
@@ -1405,8 +1411,9 @@ function backList(){ goHome(); }
 function renderHome() {
   var h = '<div class="sec"><span>【休闲茶座】本地闲谈 · 生活大小事</span><span class="more">版主: 北关老王</span></div>';
   h += '<div style="padding:6px 14px;border-bottom:1px solid #d0dde8;background:#fbfdfe">';
-  PINS.forEach(function(p){
-    h += '<div class="pin"><span class="tag '+(p.cls||'')+'">'+p.tag+'</span><a onclick="openPost(\'pin\')">'+p.t+'</a>' +
+  PINS.forEach(function(p, i){
+    var pinOpen = i === 0 ? 'openRules()' : "openPost('pin" + i + "')";
+    h += '<div class="pin"><span class="tag '+(p.cls||'')+'">'+p.tag+'</span><a onclick="' + pinOpen + '">'+p.t+'</a>' +
       '<span style="color:#aaa;font-size:11px;margin-left:8px">'+p.au+' · '+p.d+'</span></div>';
   });
   h += '</div>';
@@ -1433,7 +1440,7 @@ function renderHome() {
     ' &nbsp;<a onclick="return false">下一页</a></div>';
 
   h += '<div class="ft">' +
-    '春城杂谈 © 2009-' + new Date().getFullYear() + ' &nbsp;|&nbsp; 备案号：春ICP备 08xxxxxx号<br>' +
+    '春城杂谈 © 2009-2024 &nbsp;|&nbsp; 备案号：春ICP备 08xxxxxx号<br>' +
     'Powered by <a onclick="return false">Discuz!</a> &nbsp; X3.4 &nbsp; GMT+8, ' + fmtNow() + '<br>' +
     '建议使用 1024×768 以上分辨率浏览本站' +
     '</div>';
@@ -1442,12 +1449,12 @@ function renderHome() {
 
 function fmtNow(){
   var d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') + ' ' +
+  return '2024-11-03 ' +
     String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
 }
 
 function getThread(id) {
-  if (id === 'pin') {
+  if (id === 'pin1') {
     return {au:'北关老王', da:'2024-10-21 09:14', ttl:'【公告】关于最近部分帖子被删的说明', n1:'3,102', n2:'48', lr:'北关老王', lrt:'10-21',
       body:'<p>最近接到几次投诉，说是有回帖莫名其妙没了。</p><p>这里说一下：后台记录显示是正常操作，不是我删的。</p><p>也请大家发帖注意分寸，有些事别在版面上说。有事可以私信。</p><p>——北关老王</p>',
       rp:[
@@ -1458,6 +1465,26 @@ function getThread(id) {
         {a:'老周', d:'10-21 16:02', b:'上面那楼是谁说的？'}
       ]};
   }
+  if (id === 'pin2') {
+    return {au:'公交迷', da:'2024-09-01 09:12', ttl:'【汇总】春城公交线路调整合集，持续更新', n1:'5,882', n2:'231', lr:'公交迷', lrt:'10-18',
+      body:'<p>这个月的线路变化先记这儿。2路恢复原线，7路绕菜市场，去清平县的班车还是早上六点半和下午一点两班。有漏的跟帖补。</p>',
+      rp:[
+        {a:'老教师', d:'09-01 10:05', b:'2路是不是不到老一中了'},
+        {a:'公交迷', d:'09-01 10:21', b:'还到。只是绕一下菜市场'},
+        {a:'路过', d:'09-02 18:40', b:'清平那班车下午还是两点吗'},
+        {a:'公交迷', d:'09-02 19:02', b:'一点。原来贴的时间改了'}
+      ]};
+  }
+  if (id === 'pin3') {
+    return {au:'摄影爱好者', da:'2024-10-28 19:06', ttl:'【活动】十一月观星，清水湖东岸集合', n1:'1,207', n2:'63', lr:'路过', lrt:'10-30',
+      body:'<p>十一月观星。老地方，清水湖东岸，水塔往北那块空地。白天先去看点位，晚上自带手电，别往湖里走。有车能带的在下面说一声。</p>',
+      rp:[
+        {a:'路过', d:'10-28 20:10', b:'东岸晚上挺冷的，多穿点'},
+        {a:'摄影爱好者', d:'10-28 20:36', b:'对，带热水'},
+        {a:'老周', d:'10-29 14:05', b:'东岸晚上现在不太平，早点回'},
+        {a:'摄影爱好者', d:'10-29 14:30', b:'知道了。十点之前散'}
+      ]};
+  }
   var all = pub.concat(priv).concat(hidden);
   return all.find(function(x){ return x.id === id; });
 }
@@ -1466,10 +1493,10 @@ function openPost(id) {
   var t = getThread(id);
   if (!t) return;
   setPage(hidden.some(function(x){ return x.id === id; }) ? 11 : 8);
-  if (id !== 'pin' && GameState.viewedPosts.indexOf(id) < 0) { GameState.viewedPosts.push(id); saveGame(); }
+  if (id.indexOf('pin') !== 0 && GameState.viewedPosts.indexOf(id) < 0) { GameState.viewedPosts.push(id); saveGame(); }
   document.getElementById('crumb').innerHTML = '<a onclick="goHome()">春城杂谈</a> &raquo; 休闲茶座 &raquo; ' + t.ttl;
   var h = '<div class="sec"><a onclick="backList()" style="font-size:11px">&laquo; 返回列表</a><span class="more">共 ' + t.n2 + ' 回复 &nbsp; 查看 ' + t.n1 + '</span></div>';
-  h += '<div class="post-hd">' + (id === 'pin' ? '【公告】' : '') + t.ttl + '<div class="meta">作者: <a class="ulink" onclick="openProfile(\'' + esc(t.au) + '\')">' + t.au + '</a> &nbsp; 时间: ' + t.da + '</div></div>';
+  h += '<div class="post-hd">' + t.ttl + '<div class="meta">作者: <a class="ulink" onclick="openProfile(\'' + esc(t.au) + '\')">' + t.au + '</a> &nbsp; 时间: ' + t.da + '</div></div>';
 
   // 楼主
   h += floorHTML(1, t.au, t.da, t.body, '楼主');
@@ -1499,18 +1526,32 @@ function regOf(au){
   if (regCache[au]) return regCache[au];
   var h = 0;
   for (var i = 0; i < au.length; i++) h = (h * 131 + au.charCodeAt(i)) >>> 0;
-  var y = 2010 + (h % 13);
+  var y = 2010 + (h % 11);
   var m = 1 + ((h >>> 4) % 12);
   var d = 1 + ((h >>> 8) % 28);
   regCache[au] = y + '-' + (m < 10 ? '0' + m : m) + '-' + (d < 10 ? '0' + d : d);
   return regCache[au];
 }
 
-function floorHTML(no, au, d, body, title) {
+var statCache = {};
+function authorStat(au){
+  if (statCache[au]) return statCache[au];
   var pf = profiles[au];
-  var lv = (pf && pf.lv) ? pf.lv : ['新手上路','注册会员','中级会员','高级会员','资深会员'][Math.min(4, Math.floor(no/3))];
-  var postN = (pf && pf.posts != null) ? pf.posts : Math.floor(no*17+30);
-  var point = (pf && pf.posts != null) ? Math.floor(pf.posts*3+120) : Math.floor(no*211+580);
+  if (pf && pf.posts != null) {
+    return statCache[au] = { lv: pf.lv || '注册会员', posts: pf.posts, point: Math.floor(pf.posts*3+120) };
+  }
+  var h = 0;
+  for (var i = 0; i < au.length; i++) h = (h * 131 + au.charCodeAt(i)) >>> 0;
+  var posts = 30 + (h % 370);
+  var lv = posts < 50 ? '新手上路' : (posts < 150 ? '注册会员' : (posts < 300 ? '中级会员' : '高级会员'));
+  return statCache[au] = { lv: lv, posts: posts, point: posts*3+120 };
+}
+
+function floorHTML(no, au, d, body, title) {
+  var st = authorStat(au);
+  var lv = st.lv;
+  var postN = st.posts;
+  var point = st.point;
   return '<div class="floor'+(no===1?' op':'')+'">' +
     '<div class="side"><div class="av" style="background:'+cc(au)+';color:#fff">'+ai(au)+'</div>' +
     '<div class="nm"><a class="ulink" onclick="openProfile(\'' + esc(au) + '\')">'+au+'</a></div><div class="lv">'+lv+'</div>' +
@@ -1542,7 +1583,7 @@ function toggleLogin() {
 
 function doLogin() {
   var v = (document.getElementById('pwd').value||'').trim().toLowerCase();
-  if (v === 'linxiao0509') {
+  if (v === 'linxiao0509' || v === '林晓0509') {
     GameState.forumLoggedIn = true; saveGame(); refreshTop(); goHome();
   } else {
     if (!GameState.loginFail) GameState.loginFail = 0;
