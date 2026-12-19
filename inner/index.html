@@ -39,6 +39,18 @@
 
   .boardbar{padding:12px 28px;font-size:10.5px;color:#7a3a3a;border-bottom:1px solid #1e0505;font-family:'Microsoft YaHei',sans-serif;letter-spacing:1px}
 
+  /* 深坛版块导航 */
+  .nav2{display:flex;flex-wrap:wrap;padding:0 28px;border-bottom:1px solid #240707;background:#120303;font-family:'Microsoft YaHei',sans-serif}
+  .nav2 a{color:#8b4a4a;font-size:11px;letter-spacing:1px;padding:10px 14px;cursor:pointer;border-bottom:2px solid transparent}
+  .nav2 a:hover{color:#d06a6a;background:#1a0505}
+  .nav2 a.on{color:#d05a5a;border-bottom-color:#8b1818}
+  .btable td{vertical-align:top}
+  .bname{font-size:14px;color:#c06a6a;letter-spacing:2px}
+  .bdesc{font-size:10.5px;color:#5a2828;font-family:'Microsoft YaHei',sans-serif;letter-spacing:0;margin-top:3px}
+  .boardhead{padding:22px 28px 16px;border-bottom:1px solid #1e0505}
+  .boardhead .bht{font-size:20px;color:#c06a6a;letter-spacing:4px;margin-bottom:6px}
+  .boardhead .bhd{font-size:11px;color:#7a3a3a;font-family:'Microsoft YaHei',sans-serif;line-height:1.8}
+
   /* 名单表格 */
   .roster{width:100%;border-collapse:collapse;font-family:'Microsoft YaHei',sans-serif}
   .roster th{
@@ -171,6 +183,54 @@
   .afull .cmsg.me .who{text-align:right;color:#c05050}
   .afull .cmsg.me .cb{background:#150303;border-color:#3a0909;color:#f0dada}
   .afull .aconv-empty{padding:60px 20px;text-align:center;color:#555;font-size:12px;letter-spacing:2px}
+  .afull .acheck{flex:1;overflow-y:auto;width:100%;max-width:700px;margin:0 auto;padding:56px 28px 42px}
+  .afull .acheck .ah{color:#f0eded;font-size:19px;letter-spacing:2px;margin-bottom:12px}
+  .afull .acheck .asub{color:#666;font-size:11.5px;line-height:2;margin-bottom:26px}
+  .afull .aq{display:flex;align-items:baseline;gap:18px;padding:17px 0;border-bottom:1px solid #161616}
+  .afull .aq label{width:220px;flex:none;color:#999;font-size:12px;letter-spacing:1px;line-height:1.8}
+  .afull .aq input{flex:1;min-width:0;background:#050505;border:0;border-bottom:1px solid #303030;color:#eee;font-family:inherit;font-size:16px;padding:8px 3px;outline:none;letter-spacing:2px}
+  .afull .aq input:focus{border-bottom-color:#b01818}
+  .afull .aqbtn{margin-top:30px;background:transparent;border:1px solid #555;color:#ddd;font-family:inherit;font-size:12px;letter-spacing:4px;padding:11px 28px;cursor:pointer}
+  .afull .aqbtn:hover{border-color:#b01818;color:#fff}
+  .afull .aqerr{min-height:24px;margin-top:16px;color:#9b4545;font-size:12px;line-height:1.9;letter-spacing:1px}
+  .afull .finale{flex:1;overflow-y:auto;width:100%;max-width:780px;margin:0 auto;padding:52px 28px 60px}
+  .afull .feyebrow{font-size:10.5px;letter-spacing:4px;color:#666}
+  .afull .fname{font-size:40px;color:#f5f1ed;letter-spacing:8px;margin:8px 0 18px;font-family:'SimSun',serif}
+  .afull .frec{font-size:14px;color:#eee;line-height:2;border-left:2px solid #b00;padding:4px 0 4px 16px;margin:20px 0}
+  .afull .frec b{color:#fff;letter-spacing:2px;font-weight:400}
+  .afull .frec span{color:#8c3a3a;letter-spacing:3px}
+  .afull .fmut{font-size:12px;color:#888;line-height:2.05;margin:18px 0 24px}
+  .afull .fchoices{display:flex;flex-direction:column;gap:10px}
+  .afull .fchoice{border:1px solid #1d1d1d;background:#080808;padding:14px 18px;cursor:pointer;display:flex;gap:16px;align-items:baseline;transition:.15s}
+  .afull .fchoice:hover{border-color:#681818;background:#0d0707}
+  .afull .fchoice b{font-weight:400;color:#e8dddd;font-size:13px;letter-spacing:2px;min-width:160px}
+  .afull .fchoice span{font-size:11.5px;color:#777;line-height:1.8}
+  .afull .fchoice.special b{color:#c8a46d}
+  .afull .endbox{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:660px;margin:0 auto;padding:50px 28px}
+  .afull .endk{font-size:10px;color:#5a3333;letter-spacing:5px;margin-bottom:10px}
+  .afull .endt{font-size:28px;color:#eee;letter-spacing:6px;margin-bottom:26px;font-family:'SimSun',serif}
+  .afull .endp{font-size:14px;line-height:2.15;color:#cfc7c7;margin-bottom:16px}
+  .afull .endp em{font-style:normal;color:#b35555}
+  .afull .endfoot{margin-top:32px;padding-top:18px;border-top:1px solid #151515;display:flex;gap:25px;flex-wrap:wrap}
+  .afull .endfoot span{font-size:11px;color:#777;cursor:pointer;letter-spacing:2px}
+  .afull .endfoot span:hover{color:#fff}
+  .afull .aqstep{font-size:10px;letter-spacing:4px;color:#5b3333;margin-bottom:14px}
+  .afull .aqask{font-size:25px;font-family:'SimSun',serif;letter-spacing:3px;color:#f2eded;line-height:1.55;margin:0 0 24px}
+  .afull .aqline{display:flex;gap:14px;align-items:flex-end}
+  .afull .aqline input{flex:1;min-width:0;background:#050505;border:0;border-bottom:1px solid #3a3a3a;color:#fff;font-family:inherit;font-size:16px;letter-spacing:2px;padding:10px 3px;outline:none}
+  .afull .aqline input:focus{border-bottom-color:#b01818}
+  .afull .aqline .aqbtn,.afull .opline .aqbtn{margin-top:0}
+  .afull .opnote{font-size:12px;line-height:2;color:#999;letter-spacing:1px;margin:16px 0 4px}
+  .afull .opline{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .afull .aqbtn.ghost{border-color:#2a2a2a;color:#666}
+  .afull .aqbtn.ghost:hover{border-color:#777;color:#ddd}
+  .afull .qquote{margin:15px 0;padding:2px 0 2px 16px;border-left:1px solid #4c1818;color:#d6cece;font-size:13.5px;line-height:2}
+  .afull .qquote small{display:block;color:#685454;font-size:10.5px;letter-spacing:1px;margin-bottom:2px}
+  .afull .evi-list{display:flex;flex-direction:column;gap:2px;margin:18px 0 6px}
+  .afull .evi{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #151515;color:#d7cfcf;font-size:13px;letter-spacing:1px;cursor:pointer}
+  .afull .evi input{accent-color:#ac2020}
+  .afull .evi.lost{color:#444;cursor:default}
+  .afull .replypreview{font-size:15px;line-height:2;color:#eee;border:1px solid #281515;background:#0b0606;padding:12px 16px;margin:16px 0}
 
   .foot{padding:44px 28px;text-align:center;font-size:10px;color:#241010;letter-spacing:3px;font-family:'Microsoft YaHei',sans-serif}
 </style>
@@ -226,6 +286,7 @@
     <span class="act" id="accountBtn" onclick="openLogin()">登录</span>
     <span class="act" onclick="goBack()">← 回春城杂谈</span>
   </div>
+  <div class="nav2" id="nav2"></div>
   <div id="main"></div>
   <div class="foot">—— 此处不留言 ——</div>
 </div>
@@ -246,65 +307,172 @@ var ROSTER = [
   {name:'林晓',   date:'2024-09', status:'', note:''}
 ];
 
-/* 九月回执：只给编号和状态，名字要回「器官」清单里对 */
-var RECEIPT_PWD = '030102';
-
 /* ================= 帖子 ================= */
 /* restricted: true = 仅"无名之罪"可见（林晓无权查看） */
 var POSTS = [
-  /* ===== 台账：只列编号，不列名字 ===== */
-  {id:'i1', ttl:'【台账】十月：已结五位，一位在流程中', au:'', da:'2024-10-08 21:14', body:
+  /* ===== 门厅：游客可见 ===== */
+  {id:'g1', board:'hall', ttl:'【置顶】进门前先看', au:'门房', da:'2024-10-01 09:00', body:
+    '<p>一、不写真实姓名，只写编号。<br>二、看见了什么，出了这个门就忘了。<br>三、不问来路，不问去处。<br>四、不该你碰的东西，别碰。<br>五、想进来找人，先自己占个号。</p>' +
+    '<p>看完再进。做不到的，现在回去还来得及。</p>', rp:[
+    {a:'灰雀', d:'10-01 09:30', b:'记住了'},
+    {a:'二两', d:'10-01 10:12', b:'第二条有点难'},
+    {a:'门房', d:'10-01 10:40', b:'难也得做'},
+    {a:'老秤', d:'10-01 11:02', b:'新人先别急着说话。看看再说'}]},
+
+  {id:'g2', board:'hall', ttl:'新来的，先看这条', au:'南风', da:'2024-09-30 22:10', body:
+    '<p>这里叫罪之花。别问为什么叫这名。</p><p>外面的春城杂谈是说话的地方，这里是做事的地方。两边别搅一块儿。</p><p>能看多少看多少。不该你看的，别点。</p>', rp:[
+    {a:'小满', d:'09-30 22:40', b:'新人报到'},
+    {a:'白纸', d:'09-30 22:56', b:'别报到。看完就走'},
+    {a:'南风', d:'09-30 23:08', b:'也没那么吓人。当半个茶馆就行'},
+    {a:'灰雀', d:'09-30 23:20', b:'茶馆？上次谁在我帖下面聊了六十楼'},
+    {a:'二两', d:'10-01 06:20', b:'聊吃的不能算闲话'}]},
+
+  {id:'g3', board:'hall', ttl:'水塔边上那只猫又来了', au:'灰雀', da:'2024-10-18 18:32', body:
+    '<p>黄白花的，尾巴尖是黑的。这两天一到饭点就蹲台阶上。谁喂的？比我吃得都好。</p>', rp:[
+    {a:'二两', d:'10-18 18:40', b:'不是你喂的？我还以为你养的'},
+    {a:'灰雀', d:'10-18 18:44', b:'我哪有那闲钱'},
+    {a:'小满', d:'10-18 19:02', b:'别给火腿肠，咸。我上次买的猫粮还剩半袋'},
+    {a:'南风', d:'10-18 19:15', b:'它昨天进门厅了。我叫它，它看我一眼就走了'},
+    {a:'老秤', d:'10-18 21:08', b:'猫认路，比人强'}]},
+
+  {id:'g4', board:'hall', ttl:'旧市场那家面馆是不是不开了', au:'二两', da:'2024-10-16 12:20', body:
+    '<p>这两天路过两次，卷帘门都拉着。之前杂谈里还见人推过，说牛肉汤是正经熬的。有人知道老板去哪了吗。</p>', rp:[
+    {a:'灰雀', d:'10-16 12:28', b:'别是家里有事吧。他家礼拜一本来就不开'},
+    {a:'二两', d:'10-16 12:33', b:'今天都礼拜四了'},
+    {a:'南风', d:'10-16 12:45', b:'我昨儿傍晚还看见他家老头在门口坐着。没开火而已'},
+    {a:'老秤', d:'10-16 13:02', b:'少吃一顿能咋的。你们是真闲'},
+    {a:'二两', d:'10-16 13:15', b:'你懂什么，人活着就为这一口热的'},
+    {a:'小满', d:'10-16 14:10', b:'开了记得说一声，我也馋了'}]},
+
+  {id:'g5', board:'hall', ttl:'谁家还有多的感冒药', au:'小满', da:'2024-10-12 21:15', body:
+    '<p>这两天天凉，嗓子疼得厉害。药店走过去太远了。有退烧的没，我拿两包烟跟你换。</p>', rp:[
+    {a:'白纸', d:'10-12 21:20', b:'有布洛芬，晚上给你送过去。烟不要'},
+    {a:'小满', d:'10-12 21:24', b:'谢谢，放楼下窗台就行。别敲门，我家那个睡得早'},
+    {a:'灰雀', d:'10-12 21:40', b:'你俩这身体。前阵子谁说从来不生病的'},
+    {a:'小满', d:'10-12 21:52', b:'人老了'},
+    {a:'南风', d:'10-12 22:05', b:'药别乱吃。烧不退就去医院，别硬扛'},
+    {a:'小满', d:'10-12 22:14', b:'知道啦妈'}]},
+
+  /* ===== 内务：登录可见 ===== */
+  {id:'i1', board:'affairs', ttl:'【台账】十月：已结五位，一位在流程中', au:'管理组', da:'2024-10-08 21:14', body:
     '<p>01　已结<br>02　已结<br>03　已结<br>04　已结<br>05　已结<br>06　流程中</p>' +
-    '<p>核对有问题私下说。</p>', rp:[
-    {a:'', d:'10-08 21:30', b:'收到，已核对。'},
-    {a:'', d:'10-08 21:47', b:'第五位家属那边问过一次，已经安抚了。'},
-    {a:'', d:'10-08 22:02', b:'第六位暂时别动，等通知。'},
+    '<p>有出入自己说，别在外面讲。</p>', rp:[
+    {a:'老秤', d:'10-08 21:30', b:'核过了，没出入'},
+    {a:'南风', d:'10-08 21:47', b:'第五位家里昨天又来问了。我说快了'},
+    {a:'老秤', d:'10-08 21:52', b:'你嘴倒挺快'},
+    {a:'南风', d:'10-08 21:58', b:'那不然咋说'},
+    {a:'过桥', d:'10-08 22:02', b:'第六位先别动，等通知'},
+    {a:'灰雀', d:'10-08 22:10', b:'新来的吧。名单自己搜“赠予”，别在这儿问名字'},
     {del:1}]},
 
-  /* ===== 排期：待办清单 ===== */
-  {id:'i2', ttl:'【排期】十一月，两个人的量', au:'', da:'2024-10-05 19:40', body:
-    '<p>一、接收：两个人的量。<br>二、地点：照旧。<br>三、回执：随做随打，别拖。</p>' +
-    '<p>年轻的这个，家属已签。</p>', rp:[
-    {a:'', d:'10-05 20:11', b:'年轻的那个，家里那边怎么说。'},
-    {a:'', d:'10-05 20:30', b:'说好了，家属很配合。'},
-    {a:'', d:'10-05 20:44', b:'那就没问题。'},
-    {a:'', d:'10-05 21:02', b:'回执别忘了打，还是老地方。'}]},
+  {id:'i2', board:'affairs', ttl:'【排期】十一月，两个人的量', au:'管理组', da:'2024-10-05 19:40', body:
+    '<p>十一月：两个人。<br>地方照旧。<br>回执随做随打，别拖。</p>' +
+    '<p>年轻那个，家里签了。</p>', rp:[
+    {a:'风起', d:'10-05 20:11', b:'年轻那个家里知道了？'},
+    {a:'三巷口', d:'10-05 20:30', b:'知道，签了。挺配合'},
+    {a:'风起', d:'10-05 20:44', b:'那就行'},
+    {a:'老肖', d:'10-05 21:02', b:'回执别忘了打，还是老地方'},
+    {a:'老秤', d:'10-05 21:10', b:'每次都是这句。烦不烦'},
+    {a:'老肖', d:'10-05 21:15', b:'嫌烦你去打'}]},
 
-  /* ===== 提醒：观察记录 ===== */
-  {id:'i3', ttl:'【提醒】第六位在打听第五位', au:'', da:'2024-09-26 23:08', body:
-    '<p>九月十一日起，有人连续在问第五位的事，问得很细。</p>' +
-    '<p>去湖边问过车，也去五号楼敲过门。</p>' +
-    '<p>口径：不正面答，不凶她，让她自己觉得没意思。</p>', rp:[
-    {a:'', d:'09-26 23:20', b:'明白。'},
-    {a:'', d:'09-26 23:35', b:'她挺执着的。'},
-    {a:'', d:'09-26 23:51', b:'执着成不了事。'},
+  {id:'i3', board:'affairs', ttl:'【提醒】第六位在打听第五位', au:'管理组', da:'2024-09-26 23:08', body:
+    '<p>九月十一号起，第六位一直在问第五位的事，问得很细。</p>' +
+    '<p>还去湖边问过车，去五号楼敲过门。</p>' +
+    '<p>别正面答。也别凶她。没人接话，她自己就没意思了。</p>', rp:[
+    {a:'老秤', d:'09-26 23:20', b:'知道了'},
+    {a:'南风', d:'09-26 23:35', b:'她挺轴的'},
+    {a:'三巷口', d:'09-26 23:51', b:'轴也没用'},
+    {a:'风起', d:'09-27 08:10', b:'我昨天还在杂谈看见她了。真能折腾'},
+    {a:'老秤', d:'09-27 08:26', b:'让她问。没人接话就完了'},
+    {a:'过桥', d:'09-27 08:40', b:'她要真去查回执呢'},
+    {a:'老秤', d:'09-27 08:46', b:'回执得经手的人才能看。她又不是'},
+    {a:'过桥', d:'09-27 08:55', b:'那老号还能登？'},
+    {a:'老秤', d:'09-27 09:03', b:'外头销了。里头这个没销。密码也没改'},
+    {a:'过桥', d:'09-27 09:08', b:'号叫啥来着'},
+    {a:'老秤', d:'09-27 09:15', b:'无名之罪。走之前发过帖，叫“告个别”。密码就是标题的拼音头，后头跟那天。自己算'},
     {del:1}]},
 
-  /* ===== 规范：对外口径与编号使用 ===== */
-  {id:'i4', ttl:'【规范】对外口径与编号使用', au:'', da:'2024-09-12 08:02', body:
-    '<p>一、对外只说三句：帮忙、赠予、东西。<br>二、纸上不写名称，只用编号。<br>三、回执只填编号，不写别的。<br>四、问多了的，不正面答，也别凶。</p>', rp:[
-    {a:'', d:'09-12 08:20', b:'是好人，才容易多想。'},
-    {a:'', d:'09-12 08:41', b:'想完了就好了。'},
-    {a:'', d:'09-12 09:15', b:'以后别用那个词。<br>说“东西”就行。'},
+  {id:'i4', board:'affairs', ttl:'【规范】对外口径与编号使用', au:'管理组', da:'2024-09-12 08:02', body:
+    '<p>对外就三个说法：帮忙、赠予、东西。别的别解释。</p><p>纸面上不写名字，只写编号。回执也一样。</p><p>问多了的，不正面答，也别凶。</p>', rp:[
+    {a:'老肖', d:'09-12 08:20', b:'知道了'},
+    {a:'风起', d:'09-12 08:41', b:'越解释越麻烦'},
+    {a:'三巷口', d:'09-12 09:15', b:'以后别用那个词。<br>说“东西”就行。'},
+    {a:'老秤', d:'09-12 09:22', b:'纸上别写名字。说了八百遍了'},
+    {a:'老秤', d:'09-12 09:26', b:'还有第四条呢。都忘了？'},
+    {a:'风起', d:'09-12 09:30', b:'早删了'},
+    {a:'老秤', d:'09-12 09:35', b:'删了也是第四条。自己去搜'},
+    {a:'风起', d:'09-12 09:40', b:'行行行'},
     {del:1}]},
 
-  /* ===== 须知：一问一答 ===== */
-  {id:'i5', ttl:'【须知】新人问，会不会疼', au:'', da:'2024-04-09 21:00', body:
-    '<p>新人问：第一次来的人，一般会问会不会疼。怎么答？</p>' +
-    '<p>答：说不疼。</p><p>再问，就说很快。</p>', rp:[
-    {a:'', d:'04-09 21:35', b:'记住了。'},
-    {a:'', d:'04-09 22:10', b:'那要是还问呢。'},
-    {a:'', d:'04-09 22:28', b:'就不答了。'},
+  {id:'i5', board:'affairs', ttl:'【须知】新人问，会不会疼', au:'管理组', da:'2024-04-09 21:00', body:
+    '<p>新人第一次来，多半会问会不会疼。怎么答？</p>' +
+    '<p>说不疼。<br>再问，就说很快。</p>', rp:[
+    {a:'南风', d:'04-09 21:35', b:'记住了'},
+    {a:'三巷口', d:'04-09 22:10', b:'还问呢'},
+    {a:'老肖', d:'04-09 22:28', b:'就不答了'},
+    {a:'老秤', d:'04-09 22:40', b:'新人就是话多'},
+    {a:'风起', d:'04-09 22:52', b:'也分人。有的问完就老实了'},
+    {a:'过桥', d:'04-09 23:05', b:'那流程走完了呢'},
+    {a:'老秤', d:'04-09 23:12', b:'就能回去了。这也要问'},
+    {a:'风起', d:'04-09 23:18', b:'别问那么多。照做就行'}]},
+
+  {id:'i6', board:'affairs', ttl:'【值班】十一月', au:'老秤', da:'2024-10-31 20:10', body:
+    '<p>十一月值班照旧。<br>前半月：老秤。<br>后半月：南风。<br>有急事打那个旧手机。别在版面上喊。</p>', rp:[
+    {a:'南风', d:'10-31 20:18', b:'后半月我有一天要出门，谁替一下'},
+    {a:'灰雀', d:'10-31 20:26', b:'哪天？我那天没事'},
+    {a:'南风', d:'10-31 20:31', b:'十五号。请你吃面'},
+    {a:'灰雀', d:'10-31 20:40', b:'旧市场那家不开门啊'},
+    {a:'老秤', d:'10-31 20:52', b:'那就吃食堂。别挑了'},
+    {a:'南风', d:'10-31 21:02', b:'行，食堂就食堂'}]},
+
+  {id:'i7', board:'affairs', ttl:'仓库那把秤谁拿走了', au:'南风', da:'2024-10-09 17:26', body:
+    '<p>昨天要称东西，找了半天没有。用完能不能放回去。每回都这样。</p>', rp:[
+    {a:'老秤', d:'10-09 17:31', b:'不是我。我叫老秤，又不是我的秤'},
+    {a:'二两', d:'10-09 17:36', b:'这名儿取的'},
+    {a:'过桥', d:'10-09 17:48', b:'我前天好像看见在西屋窗台上'},
+    {a:'南风', d:'10-09 17:52', b:'西屋不是锁了吗'},
+    {a:'过桥', d:'10-09 18:02', b:'那就是记错了。老糊涂了'},
+    {a:'二两', d:'10-09 18:10', b:'你自己去西屋看看呗。钥匙在门房'},
+    {a:'老秤', d:'10-09 18:25', b:'我去了。没有。算了，我再找找'}]},
+
+  {id:'i8', board:'affairs', ttl:'【提醒】杂谈找照片那帖，别跟', au:'管理组', da:'2024-10-21 11:30', body:
+    '<p>老周和老王在杂谈那劲儿，你们别去接话。照片的事烂在湖里。谁再传，自己进去解释。</p>', rp:[
+    {a:'风起', d:'10-21 11:38', b:'明白'},
+    {a:'三巷口', d:'10-21 11:45', b:'我早说了，那个水边的猫太多事'},
+    {a:'老肖', d:'10-21 11:51', b:'猫就猫。最近有人盯着，别乱动'},
+    {a:'老秤', d:'10-21 11:58', b:'管理员不是删了吗'},
+    {a:'管理员', d:'10-21 12:05', b:'帖子处理了。别再提。'},
+    {a:'风起', d:'10-21 12:18', b:'行'}]},
+
+  {id:'i9', board:'affairs', ttl:'杂谈那个养生帖，谁在顶', au:'灰雀', da:'2024-10-22 09:12', body:
+    '<p>今天又看它被顶上来。八九月份不是删过一次么。当归那个号到底是谁在用。</p>', rp:[
+    {a:'南风', d:'10-22 09:20', b:'别管。那个号本来就不在咱们这边'},
+    {a:'三巷口', d:'10-22 09:28', b:'反正不是我的'},
+    {a:'老肖', d:'10-22 09:35', b:'问那么多干啥'},
+    {a:'老秤', d:'10-22 09:50', b:'哦，那个号啊。我见过一次。别再问了'},
+    {a:'灰雀', d:'10-22 09:55', b:'行吧，我就随口一说'}]},
+
+  /* ===== 旧档：仅无名之罪可见 ===== */
+  {id:'w1', board:'archive', restricted:1, ttl:'交接', au:'无名之罪', da:'2019-03-10 23:58', body:'<p>做了九年，够了。</p><p>该给的交了，该留的也留了。东西在老地方，规矩不变。</p><p>后面谁接，自己看名单。</p>', rp:[
+    {a:'管理员', d:'03-10 23:59', b:'收到'},
     {del:1}]},
 
-  /* ===== 以下仅「无名之罪」可见 ===== */
-  {id:'w1', restricted:1, ttl:'交接', au:'', da:'2019-03-10 23:58', body:'<p>做了九年，够了。</p><p>该给的都给了，该留的也留了。</p><p>东西在原来的地方。规矩不变。</p><p>后面谁接手，自己看名单。</p>', rp:[
-    {a:'', d:'03-10 23:59', b:'收到。'},
-    {del:1}]},
+  {id:'w2', board:'archive', restricted:1, ttl:'【旧档】规矩是给谁看的', au:'无名之罪', da:'2018-07-04 02:11', body:'<p>新来的总问，为什么要这么多规矩。</p><p>没规矩，胆小的人下不去手。</p><p>做熟了就不用规矩了。到那时候，自己就是规矩。</p>', rp:[
+    {a:'老秤', d:'07-04 07:30', b:'……'},
+    {a:'过桥', d:'07-04 08:12', b:'记住了'}]},
 
-  {id:'w2', restricted:1, ttl:'【旧档】规矩是给外人看的，不是给自己看的', au:'', da:'2018-07-04 02:11', body:'<p>新人总问，为什么要那么多规矩。</p><p>因为规矩能让没想明白的人也把事情做下去。</p><p>等做久了，就不需要规矩了。</p><p>到那时候，你自己就是规矩。</p>', rp:[
-    {a:'', d:'07-04 07:30', b:'……'},
-    {a:'', d:'07-04 08:12', b:'记住了。'}]}
+  {id:'w3', board:'archive', restricted:1, ttl:'【旧档】问个旧事：以前东户住的是谁', au:'老秤', da:'2020-05-17 22:14', body:
+    '<p>有人问起五号楼东户最早那家。我说不知道，也不该问。往前翻的都删了。</p>', rp:[
+    {a:'无名之罪', d:'05-17 22:40', b:'问就问了。别往前面带。'},
+    {a:'老秤', d:'05-17 22:46', b:'行。不问了。'},
+    {a:'无名之罪', d:'05-17 22:52', b:'谁再问，让他来找我。'}]}
+];
+
+/* ================= 版块 ================= */
+var BOARDS = [
+  {id:'hall', name:'门厅', desc:'新来的先看。', access:'public'},
+  {id:'affairs', name:'内务', desc:'台账、排期、提醒。', access:'login'},
+  {id:'archive', name:'旧档', desc:'以前留下的东西。', access:'full'}
 ];
 
 /* ================= 界面 ================= */
@@ -314,45 +482,102 @@ function status(){
 
 function goBack(){ location.href = '../forum/'; }
 
+function boardById(id){
+  return BOARDS.find(function(b){ return b.id === id; });
+}
+
+function canViewBoard(b){
+  if (!b) return false;
+  if (b.access === 'public') return true;
+  if (b.access === 'login') return !!GameState.innerLoggedIn;
+  if (b.access === 'full') return hasFullAccess();
+  return false;
+}
+
+function renderNav(active){
+  var h = '<a onclick="renderHome()"' + (active === 'home' ? ' class="on"' : '') + '>论坛首页</a>';
+  BOARDS.forEach(function(b){
+    h += '<a onclick="openBoard(\'' + b.id + '\')"' + (active === b.id ? ' class="on"' : '') + '>' + b.name + '</a>';
+  });
+  document.getElementById('nav2').innerHTML = h;
+}
+
 function renderHome(){
   setPageDark(18);
+  renderNav('home');
   var h = '<div class="searchrow">' +
     '<input id="iq" placeholder="搜索" autocomplete="off">' +
     '<button onclick="doIsearch()">搜 索</button>' +
-    '<span class="tip">' + (GameState.innerLoggedIn ? '' : '游客可见范围有限') + '</span>' +
+    '<span class="tip">站内搜索</span>' +
     '</div>';
-  h += '<div class="boardbar">';
-
-  if (GameState.innerLoggedIn) {
-    h += '内部 · 共 ' + POSTS.length + ' 帖';
-  } else {
-    h += '内部 · 游客';
-  }
-  h += '</div>';
-
-  // 游客也能看到标题列表，只是内容不展开
-  h += '<div class="plist">';
-  POSTS.forEach(function(p){
-    var locked = p.restricted && !hasFullAccess();
-    h += '<div class="pitem" onclick="openPost(\'' + p.id + '\')">' +
-      '<div class="pt2">' + (locked ? '［无权查看］' : p.ttl) + '</div>' +
-      '<div class="pm2">' + p.da + ' &nbsp; 回复 <span class="n">' + p.rp.length + '</span>' +
-      (GameState.innerLoggedIn ? '' : ' &nbsp;·&nbsp; <span style="color:#5a2828">内容仅登录可见</span>') +
-      '</div>' +
-      '</div>';
+  h += '<div class="boardbar">罪之花 · 论坛版块</div>';
+  h += '<table class="roster btable"><tr><th>版块</th><th style="width:54px">主题</th><th style="width:54px">回复</th><th style="width:104px">最后发表</th></tr>';
+  BOARDS.forEach(function(b){
+    var ps = POSTS.filter(function(p){ return p.board === b.id; });
+    var replies = 0;
+    ps.forEach(function(p){ replies += p.rp.length; });
+    var last = null;
+    ps.forEach(function(p){ if (!last || p.da > last.da) last = p; });
+    h += '<tr style="cursor:pointer" onclick="openBoard(\'' + b.id + '\')">' +
+      '<td><div class="bname">' + b.name + '</div><div class="bdesc">' + b.desc + '</div></td>' +
+      '<td>' + ps.length + '</td><td>' + replies + '</td>' +
+      '<td style="font-size:10px;color:#5a2828">' + (last ? last.da.slice(0,10) : '—') + '</td></tr>';
   });
-  h += '</div>';
-  if (!GameState.innerLoggedIn) {
-    h += '<div style="padding:18px 28px;font-size:11px;color:#5a2828;font-family:\'Microsoft YaHei\',sans-serif;letter-spacing:1px">其余内容需登录后查看。</div>';
-  }
+  h += '</table>';
+  var recent = POSTS.filter(function(p){ return canViewBoard(boardById(p.board)); });
+  recent.sort(function(a,b){ return b.da.localeCompare(a.da); });
+  recent = recent.slice(0,5);
+  h += '<div class="boardbar">最新帖子</div>';
+  h += '<table class="roster"><tr><th>标题</th><th style="width:70px">作者</th><th style="width:50px">回复</th><th style="width:104px">发表时间</th></tr>';
+  recent.forEach(function(p){
+    h += '<tr style="cursor:pointer" onclick="openPost(\'' + p.id + '\')">' +
+      '<td class="ttl"><a onclick="event.stopPropagation();openPost(\'' + p.id + '\')">' + p.ttl + '</a></td>' +
+      '<td style="font-size:11px;color:#8a5a5a">' + (p.au || '匿名') + '</td>' +
+      '<td>' + p.rp.length + '</td><td style="font-size:10px">' + p.da.slice(0,10) + '</td></tr>';
+  });
+  h += '</table>';
   document.getElementById('main').innerHTML = h;
   var inp = document.getElementById('iq');
   inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') doIsearch(); });
 }
 
+function openBoard(id){
+  var b = boardById(id);
+  if (!b) { renderHome(); return; }
+  setPageDark(18);
+  renderNav(id);
+  var h = '<div class="backlink" onclick="renderHome()">← 返回版块列表</div>';
+  h += '<div class="boardhead"><div class="bht">' + b.name + '</div>' +
+    '<div class="bhd">' + b.desc + '</div></div>';
+  if (!canViewBoard(b)) {
+    if (!GameState.innerLoggedIn) {
+      h += '<div class="notice">您还没有登录，不能访问该版块。</div>';
+      h += '<div class="backlink" onclick="openLogin()">→ 登录</div>';
+    } else {
+      h += '<div class="notice">抱歉，您没有权限访问该版块。</div>';
+    }
+    document.getElementById('main').innerHTML = h;
+    window.scrollTo(0,0);
+    return;
+  }
+  var ps = POSTS.filter(function(p){ return p.board === id; });
+  h += '<table class="roster"><tr><th style="width:30px"></th><th>标题</th><th style="width:78px">作者</th><th style="width:52px">回复</th><th style="width:132px">发表时间</th></tr>';
+  ps.forEach(function(p){
+    var locked = p.restricted && !hasFullAccess();
+    h += '<tr style="cursor:pointer" onclick="openPost(\'' + p.id + '\')">' +
+      '<td>▸</td><td class="ttl"><a onclick="event.stopPropagation();openPost(\'' + p.id + '\')">' + (locked ? '［无权查看］' : p.ttl) + '</a></td>' +
+      '<td style="font-size:11px;color:#8a5a5a">' + (p.au || '匿名') + '</td>' +
+      '<td>' + p.rp.length + '</td>' +
+      '<td style="font-size:10px">' + p.da + '</td></tr>';
+  });
+  h += '</table>';
+  h += '<div class="backlink" onclick="renderHome()">← 返回版块列表</div>';
+  document.getElementById('main').innerHTML = h;
+  window.scrollTo(0,0);
+}
+
 /* ============ 管理员登录入口 ============ */
 function showAdminEntry(){
-  if (GameState.innerAccount === 'admin') { renderAdminConsole(); return; }
   var old = document.getElementById('amask');
   if (old) old.remove();
   var d = document.createElement('div');
@@ -399,7 +624,7 @@ function doAdminLogin(){
   GameState.adminFail++;
   saveGame();
   var msg = '账号或密码不正确。';
-  if (GameState.adminFail >= 2) {
+  if (GameState.adminFail >= 1) {
     msg += '<br>提示：账号是版规里被删掉的那一条。<br>密码是修订的那一天。';
   }
   document.getElementById('adminErr').innerHTML = msg;
@@ -465,6 +690,7 @@ function renderAdminConsole(){
     '<div class="afull-top">' +
       '<div class="afull-brand">管理员系统</div>' +
       '<div class="afull-actions">' +
+        '<span onclick="openAdminCheck()">交接确认</span>' +
         '<span onclick="closeAdminConsole()">返回罪之花</span>' +
         '<span onclick="exitToForumFromAdmin()">回春城杂谈</span>' +
         '<span onclick="adminLogout()">退出登录</span>' +
@@ -507,6 +733,455 @@ function openAdminConv(i){
   var v = document.getElementById('aconvView');
   v.innerHTML = h;
   v.scrollTop = v.scrollHeight;
+}
+
+/* ================= 交接审问与结局（重写） ================= */
+function normAnswer(s){
+  return String(s || '').toLowerCase().replace(/[\s，。,.、！!？?：:；;""''“”‘’()（）]/g, '');
+}
+
+function hasSeenPost(id){
+  return (GameState.viewedPosts || []).indexOf(id) >= 0;
+}
+
+function hasZhangHaoTrail(){
+  return hasSeenPost('h10') && hasSeenPost('h16') && hasSeenPost('h17');
+}
+
+function hasEnoughProof(){
+  return !!(GameState.seenReceipt && GameState.seenOrgans && GameState.seenRoster && hasSeenPost('h13'));
+}
+
+var ADMIN_QS = [
+  {
+    ask: '管理员是谁。',
+    hint: '去 2009 年开版那篇旧帖下面找。',
+    ok: function(a){ return a.indexOf('张豪') >= 0 || a.indexOf('zhanghao') >= 0; },
+    echo: '<div class="qquote"><small>张豪　2009-01-01 09:34</small>占个位。咱春城人自己的地方，以后常来。</div>' +
+          '<div class="opnote">2009 年就在这个坛子里的人。</div>'
+  },
+  {
+    ask: '他填了几号。',
+    hint: '名单上日期最早的那一个。',
+    ok: function(a){
+      var n = a.replace(/第|位|号/g, '');
+      return n === '04' || n === '4' || n === '四';
+    },
+    echo: '<div class="qquote"><small>赠予记录 · 04</small>张豪　2020-07　赠予成功　本人自愿</div>' +
+          '<div class="opnote">编号 04。时间上最早的一个。</div>'
+  },
+  {
+    ask: '9 月 15 号，先完成的是哪一项。',
+    hint: '九月回执第一行。编号是 03。',
+    ok: function(a){ return a.indexOf('眼角膜') >= 0 || a.indexOf('角膜') >= 0 || a === '03' || a === '3'; },
+    echo: '<div class="qquote"><small>九月回执 · 第一行</small>09-15　03　完成</div>' +
+          '<div class="qquote"><small>器官常备项</small>03　眼角膜　不看年龄</div>'
+  },
+  {
+    ask: '谁经的手。',
+    hint: '九月回执最下面一行。',
+    ok: function(a){ return a.indexOf('无名之罪') >= 0 || a.indexOf('wumingzhizui') >= 0; },
+    echo: '<div class="qquote"><small>九月回执</small>经手：无名之罪</div>' +
+          '<div class="opnote">2019 年 3 月 10 日。他在旧档里说：做了九年，够了。</div>'
+  }
+];
+
+function openAdminCheck(){
+  if (GameState.adminCheckDone && GameState.adminCheckRevision === 2) { renderFinale(); return; }
+  if (GameState.adminCheckDone) {
+    GameState.adminCheckDone = false;
+    GameState.adminCheckStep = 0;
+    GameState.adminCheckFail = 0;
+    GameState.adminCheckRevision = 0;
+    GameState.endingsSeen = [];
+    GameState.ending = null;
+    GameState.lightFull = false;
+    saveGame();
+  }
+  if (typeof GameState.adminCheckStep !== 'number') GameState.adminCheckStep = 0;
+  renderAdminQuestion();
+}
+
+function renderAdminQuestion(){
+  var idx = GameState.adminCheckStep || 0;
+  if (idx >= ADMIN_QS.length) {
+    GameState.adminCheckDone = true; saveGame(); renderFinale(); return;
+  }
+  var q = ADMIN_QS[idx];
+  setPageDark(26);
+  var d = document.getElementById('afull');
+  if (!d) return;
+  d.innerHTML =
+    '<div class="afull-top">' +
+      '<div class="afull-brand">交接确认</div>' +
+      '<div class="afull-actions">' +
+        '<span onclick="renderAdminConsole()">返回管理员</span>' +
+        '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="acheck">' +
+      '<div class="aqstep">第 ' + (idx + 1) + ' 问　/　共 4 问</div>' +
+      '<div class="aqask">' + q.ask + '</div>' +
+      '<div class="aqline">' +
+        '<input id="aqin" autocomplete="off">' +
+        '<button class="aqbtn" onclick="submitAdminCheck()">回 答</button>' +
+      '</div>' +
+      '<div class="aqerr" id="aqErr"></div>' +
+    '</div>';
+  var inp = document.getElementById('aqin');
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') submitAdminCheck(); });
+  inp.focus();
+}
+
+function submitAdminCheck(){
+  var idx = GameState.adminCheckStep || 0;
+  var q = ADMIN_QS[idx];
+  if (!q) return;
+  var inp = document.getElementById('aqin');
+  var a = normAnswer(inp.value);
+  if (q.ok(a)) {
+    GameState.adminCheckFail = 0;
+    saveGame();
+    renderAdminEcho(idx);
+    return;
+  }
+  GameState.adminCheckFail = (GameState.adminCheckFail || 0) + 1;
+  saveGame();
+  var msg = '不 对。';
+  if (GameState.adminCheckFail >= 2) msg += ' ' + q.hint;
+  document.getElementById('aqErr').textContent = msg;
+  inp.focus();
+  if (inp.select) inp.select();
+}
+
+function renderAdminEcho(idx){
+  var q = ADMIN_QS[idx];
+  setPageDark(26);
+  var d = document.getElementById('afull');
+  if (!d) return;
+  d.innerHTML =
+    '<div class="afull-top">' +
+      '<div class="afull-brand">交接确认</div>' +
+      '<div class="afull-actions">' +
+        '<span onclick="renderAdminConsole()">返回管理员</span>' +
+        '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="acheck">' +
+      '<div class="aqstep">第 ' + (idx + 1) + ' 问　/　共 4 问</div>' +
+      '<div class="aqask">' + q.ask + '</div>' +
+      q.echo +
+      '<div class="opline">' +
+        '<button class="aqbtn" onclick="nextAdminQuestion()">' +
+          (idx === ADMIN_QS.length - 1 ? '打 开 名 单' : '下 一 条') +
+        '</button>' +
+      '</div>' +
+    '</div>';
+}
+
+function nextAdminQuestion(){
+  GameState.adminCheckStep = (GameState.adminCheckStep || 0) + 1;
+  GameState.adminCheckFail = 0;
+  if (GameState.adminCheckStep >= ADMIN_QS.length) {
+    GameState.adminCheckStep = ADMIN_QS.length;
+    GameState.adminCheckDone = true;
+    GameState.adminCheckRevision = 2;
+    saveGame();
+    renderFinale();
+    return;
+  }
+  saveGame();
+  renderAdminQuestion();
+}
+
+function renderFinale(){
+  setPageDark(27);
+  var d = document.getElementById('afull');
+  if (!d) return;
+  var trail = hasZhangHaoTrail();
+  d.innerHTML =
+    '<div class="afull-top">' +
+      '<div class="afull-brand">管理员系统</div>' +
+      '<div class="afull-actions">' +
+        '<span onclick="renderAdminConsole()">返回管理员</span>' +
+        '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="finale">' +
+      '<div class="feyebrow">交 接 确 认　·　4 / 4</div>' +
+      '<div class="fname">张豪</div>' +
+      '<div class="frec"><b>06　林晓</b>　<span>流程中</span></div>' +
+      '<div class="fmut">最早的那个。2009 年 1 月 1 日，春城杂谈开版时，他就在了。2020 年，他把自己写进了名单。<br>' +
+        '她不是不要你。她去找林念，一个人走进来，没走出去。<br>' +
+        '现在这个号在你手里。按规矩，接号的人，也得先把自己写在名单上。</div>' +
+      '<div class="fchoices">' +
+        '<div class="fchoice" onclick="openAction(\'flow\')"><b>01　办结第 06 位</b><span>流程走完，就能回去。</span></div>' +
+        '<div class="fchoice" onclick="openAction(\'erase\')"><b>02　删除第 06 位</b><span>把这一行从名单里删掉。</span></div>' +
+        '<div class="fchoice" onclick="openAction(\'seventh\')"><b>03　新增 07</b><span>补一位。名字要自己写。</span></div>' +
+        '<div class="fchoice" onclick="openAction(\'light\')"><b>04　发布回执</b><span>把名单、回执和照片发到春城杂谈。</span></div>' +
+        '<div class="fchoice" onclick="openAction(\'back\')"><b>05　关闭这个号</b><span>退出去，什么都不改。</span></div>' +
+        (trail ? '<div class="fchoice special" onclick="openAction(\'home\')"><b>回 04 号的家</b><span>用这个号，回张豪妈妈一句。</span></div>' : '') +
+      '</div>' +
+    '</div>';
+  window.scrollTo(0,0);
+}
+
+function adminActionShell(inner){
+  return '<div class="afull-top">' +
+      '<div class="afull-brand">管理员系统</div>' +
+      '<div class="afull-actions">' +
+        '<span onclick="renderFinale()">返回名单</span>' +
+        '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="acheck">' + inner + '</div>';
+}
+
+function openAction(kind){
+  if (kind === 'seventh') { renderSeventhForm(); return; }
+  if (kind === 'light') { renderLightForm(); return; }
+  var inner = '';
+  if (kind === 'flow') {
+    inner =
+      '<div class="aqstep">操作 · 06 → 办结</div>' +
+      '<div class="aqask">办结第 06 位？</div>' +
+      '<div class="qquote"><small>林念　09-10 21:14</small>我什么时候能回去。</div>' +
+      '<div class="qquote"><small>管理员　09-10 21:30</small>等流程走完。</div>' +
+      '<div class="opnote">流程走完，就能回去。</div>' +
+      '<div class="opline">' +
+        '<button class="aqbtn" onclick="showEnding(\'flow\')">确 认 办 结</button>' +
+        '<button class="aqbtn ghost" onclick="renderFinale()">再想想</button>' +
+      '</div>';
+  } else if (kind === 'erase') {
+    inner =
+      '<div class="aqstep">操作 · 06 → 删除</div>' +
+      '<div class="aqask">删掉 06 这一行？</div>' +
+      '<div class="frec"><b>06　林晓</b>　<span>流程中</span></div>' +
+      '<div class="opnote">记录会从名单里移除。春城杂谈里也再也搜不到她。</div>' +
+      '<div class="opline">' +
+        '<button class="aqbtn" onclick="showEnding(\'erase\')">确 认 删 除</button>' +
+        '<button class="aqbtn ghost" onclick="renderFinale()">再想想</button>' +
+      '</div>';
+  } else if (kind === 'back') {
+    inner =
+      '<div class="aqstep">操作 · 退出</div>' +
+      '<div class="aqask">关掉管理员系统？</div>' +
+      '<div class="opnote">你退出以后，06 那一行会一直留在“流程中”。</div>' +
+      '<div class="opline">' +
+        '<button class="aqbtn" onclick="showEnding(\'back\')">退 出</button>' +
+        '<button class="aqbtn ghost" onclick="renderFinale()">再看看名单</button>' +
+      '</div>';
+  } else if (kind === 'home') {
+    if (!hasZhangHaoTrail()) return;
+    inner =
+      '<div class="aqstep">操作 · 回帖</div>' +
+      '<div class="aqask">回张豪妈妈一句。</div>' +
+      '<div class="qquote"><small>张豪妈妈　2024-09-18 20:13</small>张豪，妈还在找你。</div>' +
+      '<div class="opnote">用管理员的号。发出去，她就会知道。</div>' +
+      '<div class="replypreview">他还在。他就是管理员。</div>' +
+      '<div class="opline">' +
+        '<button class="aqbtn" onclick="showEnding(\'home\')">发 出 去</button>' +
+        '<button class="aqbtn ghost" onclick="renderFinale()">再想想</button>' +
+      '</div>';
+  } else { return; }
+  setPageDark(26);
+  var d = document.getElementById('afull');
+  if (!d) return;
+  d.innerHTML = adminActionShell(inner);
+}
+
+function renderSeventhForm(){
+  setPageDark(26);
+  var d = document.getElementById('afull');
+  if (!d) return;
+  d.innerHTML = adminActionShell(
+    '<div class="aqstep">操作 · 新增 07</div>' +
+    '<div class="aqask">在 07 后面，写下名字。</div>' +
+    '<div class="opnote">名单上还空着一行。接号的人，得先把自己写在上面。</div>' +
+    '<div class="aqline">' +
+      '<input id="a7name" placeholder="姓名" autocomplete="off">' +
+      '<button class="aqbtn" onclick="submitSeventh()">写 上</button>' +
+    '</div>' +
+    '<div class="aqerr" id="a7err"></div>' +
+    '<div class="opline"><button class="aqbtn ghost" onclick="renderFinale()">再想想</button></div>'
+  );
+  var inp = document.getElementById('a7name');
+  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') submitSeventh(); });
+  inp.focus();
+}
+
+function submitSeventh(){
+  var nm = normAnswer(document.getElementById('a7name').value);
+  if (nm === '何陌') {
+    showEnding('seventh');
+    return;
+  }
+  document.getElementById('a7err').textContent = nm
+    ? '不对。07 上只会留一个人的名字。那是你的名字。'
+    : '空着不算。';
+}
+
+function lightItems(){
+  return [
+    { name: '名单（赠予记录）', ok: !!GameState.seenRoster },
+    { name: '九月回执', ok: !!GameState.seenReceipt },
+    { name: '器官常备项', ok: !!GameState.seenOrgans },
+    { name: '清水湖的照片', ok: hasSeenPost('h13') },
+    { name: '管理员对话记录', ok: true }
+  ];
+}
+
+function renderLightForm(){
+  setPageDark(26);
+  var d = document.getElementById('afull');
+  if (!d) return;
+  var items = lightItems();
+  var h = '<div class="aqstep">操作 · 发布</div>' +
+    '<div class="aqask">把东西发到春城杂谈。</div>' +
+    '<div class="opnote">你手里有几样，就发几样。管理员能删帖，别人手里的截图不能。</div>' +
+    '<div class="evi-list">';
+  items.forEach(function(it, i){
+    if (it.ok) {
+      h += '<label class="evi"><input type="checkbox" id="evi' + i + '" checked> ' + it.name + '</label>';
+    } else {
+      h += '<div class="evi lost">· ' + it.name + '　没找到</div>';
+    }
+  });
+  h += '</div>' +
+    '<div class="opline">' +
+      '<button class="aqbtn" onclick="submitLight()">发 出 去</button>' +
+      '<button class="aqbtn ghost" onclick="renderFinale()">再想想</button>' +
+    '</div>';
+  d.innerHTML = adminActionShell(h);
+}
+
+function submitLight(){
+  var items = lightItems();
+  var all = items.length > 0;
+  items.forEach(function(it, i){
+    var cb = document.getElementById('evi' + i);
+    if (!it.ok || !cb || !cb.checked) all = false;
+  });
+  GameState.lightFull = all;
+  saveGame();
+  showEnding('light');
+}
+
+function showEnding(kind){
+  var title = '';
+  var body = '';
+  if (kind === 'flow') {
+    title = '走完流程';
+    body =
+      '<p class="endp">系统只回了一个字：<em>好。</em></p>' +
+      '<p class="endp"><em>06　林晓　赠予成功　家属已知情</em></p>' +
+      '<p class="endp">你盯着那行字，看了很久。</p>' +
+      '<p class="endp">她不是不要你。她去找姐姐，一个人走进来。没走出去。</p>' +
+      '<p class="endp">最后那一步，是你替她走完的。</p>' +
+      '<p class="endp">经手人一栏慢慢浮出你的名字：何陌。</p>' +
+      '<p class="endp">窗外天快亮了。春城杂谈里，2009 年的开版帖还挂着。</p>' +
+      '<p class="endp">张豪在下面回：占个位。咱春城人自己的地方，以后常来。</p>' +
+      '<p class="endp">以后常来。</p>';
+  } else if (kind === 'erase') {
+    title = '把她划掉';
+    body =
+      '<p class="endp"><em>已删除。</em></p>' +
+      '<p class="endp">名单上少了一行。06 空了。春城杂谈里也再也搜不到“林晓”。</p>' +
+      '<p class="endp">你在电脑前坐到天亮。第二天早上，手机响了一声。</p>' +
+      '<p class="endp">屏幕上是她的名字。</p>' +
+      '<p class="endp"><em>“你在哪。”</em></p>' +
+      '<p class="endp">你按了回拨。响了两声，她接了。</p>' +
+      '<p class="endp">“何陌。”</p>' +
+      '<p class="endp">她先叫了你的名字。声音很哑，像很久没喝水。</p>' +
+      '<p class="endp">你嗓子发紧，憋了半天：“……吃饭了没。”</p>' +
+      '<p class="endp">“没。”</p>' +
+      '<p class="endp">“我下去买。”</p>' +
+      '<p class="endp">你后来又知道了许多事。但那一刻，你只知道她还活着。</p>';
+  } else if (kind === 'seventh') {
+    title = '第七位';
+    body =
+      '<p class="endp">你在 07 后面写下自己的名字。</p>' +
+      '<p class="endp">何陌。自愿。</p>' +
+      '<p class="endp">系统没有问你为什么。</p>' +
+      '<p class="endp">“何陌，别一个人来。”林晓在最后一篇博客里这么写过。</p>' +
+      '<p class="endp">你来了。还是一个人。</p>' +
+      '<p class="endp">管理员交接完成。06 那一行，从此一直停在“流程中”。</p>' +
+      '<p class="endp">你每天点开名单，看见她。她不知道你在。</p>' +
+      '<p class="endp">你也没能进去看她一眼。</p>' +
+      '<p class="endp">只隔着一个数字。</p>';
+  } else if (kind === 'light') {
+    title = '把灯打开';
+    if (GameState.lightFull) {
+      body =
+        '<p class="endp">你把名单、九月回执、器官常备项、清水湖的照片，还有管理员对话，一起发到了春城杂谈。</p>' +
+        '<p class="endp">用管理员的号。标题只写了三个字：<em>看看这个。</em></p>' +
+        '<p class="endp">帖子没被删。</p>' +
+        '<p class="endp">二十分钟，回复过了百。有人截图，有人报警，有人认出照片里那辆银灰色的车。</p>' +
+        '<p class="endp">当天夜里，罪之花登不上了。</p>' +
+        '<p class="endp">三天后，有人打电话让你去认一样东西。</p>' +
+        '<p class="endp">是林晓的手机。壳后面还夹着你给她买的那张地铁票。8 月 15 日，单程。</p>' +
+        '<p class="endp">你终于知道她为什么没回来。也终于有人和你一起知道了。</p>';
+    } else {
+      title = '把灯打开（没亮）';
+      body =
+        '<p class="endp">你把手上的东西都发了出去。</p>' +
+        '<p class="endp">三分钟后，帖子没了。和之前那张照片一样。</p>' +
+        '<p class="endp">没有人看见。你只多了一个被注销的号。</p>' +
+        '<p class="endp">管理员系统还开着。06 那一行还停在原处。</p>' +
+        '<p class="endp">你关掉电脑。屏幕黑下去之前，你看见自己的脸。</p>';
+    }
+  } else if (kind === 'back') {
+    title = '回去';
+    body =
+      '<p class="endp">你关掉了管理员系统。</p>' +
+      '<p class="endp">浏览器回到春城杂谈首页。置顶帖还在，聊猫的还在，面馆的还在。</p>' +
+      '<p class="endp">你终于知道她为什么走了。</p>' +
+      '<p class="endp">她不是不要你。她去找林念，一个人进了那个地方。</p>' +
+      '<p class="endp">第六位。林晓。流程中。</p>' +
+      '<p class="endp">你知道，可你什么也没改。</p>' +
+      '<p class="endp">今晚没有新帖。</p>' +
+      '<p class="endp">手机里还留着她的号码。你没拨。</p>';
+  } else if (kind === 'home') {
+    if (!hasZhangHaoTrail()) return;
+    title = '回家';
+    body =
+      '<p class="endp">你点开张豪妈妈的帖子，用管理员的号回了一句：</p>' +
+      '<p class="endp"><em>他还在。他就是管理员。</em></p>' +
+      '<p class="endp">发出去以后，管理员账号第一次自己下线了。</p>' +
+      '<p class="endp">那天夜里，张豪妈妈的帖子被顶起来三次。她只回了一句：<br>“你叫他回来。”</p>' +
+      '<p class="endp">第二天，名单上的 04 号空了。</p>' +
+      '<p class="endp">有人说，在五号楼楼下见过张豪。瘦了，在吃一碗面。吃完，他把钱压在碗底下走了。</p>' +
+      '<p class="endp">06 那一行还写着：流程中。</p>' +
+      '<p class="endp">你退出账号。手机里还留着林晓的号码，这次没删。</p>';
+  } else {
+    return;
+  }
+
+  if (!Array.isArray(GameState.endingsSeen)) GameState.endingsSeen = [];
+  if (GameState.endingsSeen.indexOf(kind) < 0) GameState.endingsSeen.push(kind);
+  GameState.ending = kind;
+  saveGame();
+  setPageDark(27);
+  var d = document.getElementById('afull');
+  if (!d) return;
+  d.innerHTML =
+    '<div class="afull-top">' +
+      '<div class="afull-brand">结局</div>' +
+      '<div class="afull-actions">' +
+        '<span onclick="renderFinale()">回到最后一步</span>' +
+        '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="endbox">' +
+      '<div class="endk">结 局　·　已见 ' + GameState.endingsSeen.length + ' / 6</div>' +
+      '<div class="endt">' + title + '</div>' +
+      body +
+      '<div class="endfoot">' +
+        '<span onclick="renderFinale()">重新选</span>' +
+        '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+      '</div>' +
+    '</div>';
+  window.scrollTo(0,0);
 }
 
 function closeAdminConsole(){
@@ -570,12 +1245,19 @@ function doIsearch(){
         '<div class="backlink" onclick="renderHome()">← 返回</div>';
       return;
     }
+    if (!hasFullAccess()) {
+      document.getElementById('main').innerHTML =
+        '<div class="boardbar">搜索结果</div>' +
+        '<div class="notice">当前账号无权查看该内容。</div>' +
+        '<div class="backlink" onclick="renderHome()">← 返回</div>';
+      return;
+    }
     renderOldRule();
     return;
   }
 
-  // 搜「回执」/「进度」/口令 → 九月回执（仅无名之罪）
-  if (q.indexOf('回执') >= 0 || q.indexOf('进度') >= 0 || q.replace(/\s+/g,'') === RECEIPT_PWD) {
+  // 搜「回执」/「进度」 → 九月回执（仅无名之罪/管理员）
+  if (q.indexOf('回执') >= 0 || q.indexOf('进度') >= 0) {
     if (!GameState.innerLoggedIn) {
       document.getElementById('main').innerHTML =
         '<div class="boardbar">搜索结果</div>' +
@@ -590,7 +1272,6 @@ function doIsearch(){
         '<div class="backlink" onclick="renderHome()">← 返回</div>';
       return;
     }
-    if (q.replace(/\s+/g,'') === RECEIPT_PWD) { GameState.receiptUnlocked = true; saveGame(); }
     renderReceipt();
     return;
   }
@@ -637,7 +1318,7 @@ function doIsearch(){
         var locked = p.restricted && !hasFullAccess();
         h += '<div class="pitem" onclick="openPost(\'' + p.id + '\')">' +
           '<div class="pt2">' + (locked ? '［无权查看］' : p.ttl) + '</div>' +
-          '<div class="pm2">' + p.da + '</div></div>';
+          '<div class="pm2">' + (p.au || '匿名') + ' &nbsp;·&nbsp; ' + p.da + '</div></div>';
       });
       h += '</div><div class="backlink" onclick="renderHome()">← 返回</div>';
       document.getElementById('main').innerHTML = h;
@@ -707,6 +1388,7 @@ function renderOldRule(){
 
 function renderOrganList(){
   setPageDark(21);
+  GameState.seenOrgans = true; saveGame();
   var h = '<div class="boardbar">搜索结果 · 共 1 条记录</div>';
   h += '<table class="roster">';
   h += '<tr><th style="width:70px">编号</th><th>类别</th><th>备注</th></tr>';
@@ -723,58 +1405,27 @@ function renderOrganList(){
 /* 九月回执：编号 + 状态（名字要自己回器官清单里查） */
 function renderReceipt(){
   setPageDark(23);
+  GameState.seenReceipt = true; saveGame();
   var h = '<div class="boardbar">搜索结果 · 共 1 条记录</div>';
   h += '<div class="receipt">';
   h += '<div class="rtitle">九月回执</div>';
   h += '<div class="rsub">名单：第 05 位</div>';
-
-  if (!GameState.receiptUnlocked) {
-    h += '<table class="roster">';
-    h += '<tr><th style="width:90px">编号</th><th>状态</th></tr>';
-    h += '<tr><td>03</td><td class="rok">✓</td></tr>';
-    h += '<tr><td>01</td><td class="rok">✓</td></tr>';
-    h += '<tr><td>02</td><td class="rok">✓</td></tr>';
-    h += '<tr><td>04</td><td class="blank">—</td></tr>';
-    h += '</table>';
-    h += '<div class="rlock">' +
-      '<div class="rhint">此回执已锁定。口令：已完成的编号，按处理先后。</div>' +
-      '<div class="rrow"><input id="rcp" type="text" inputmode="numeric" autocomplete="off" placeholder="输入口令"><button onclick="unlockReceipt()">解 锁</button></div>' +
-      '<div class="rerr" id="rcerr"></div>' +
-      '</div>';
-  } else {
-    h += '<table class="roster">';
-    h += '<tr><th style="width:90px">日期</th><th style="width:70px">编号</th><th>状态</th></tr>';
-    h += '<tr><td>09-15</td><td>03</td><td class="rok">完成</td></tr>';
-    h += '<tr><td>09-17</td><td>01</td><td class="rok">完成</td></tr>';
-    h += '<tr><td>09-20</td><td>02</td><td class="rok">完成</td></tr>';
-    h += '<tr><td>09-22</td><td>04</td><td class="blank">暂缓</td></tr>';
-    h += '</table>';
-    h += '<div class="rnotes">' +
-      '<div>备注：本人要求，留一样。</div>' +
-      '<div>经手：无名之罪</div>' +
-      '</div>';
-  }
+  h += '<table class="roster">';
+  h += '<tr><th style="width:90px">日期</th><th style="width:70px">编号</th><th>状态</th></tr>';
+  h += '<tr><td>09-15</td><td>03</td><td class="rok">完成</td></tr>';
+  h += '<tr><td>09-17</td><td>01</td><td class="rok">完成</td></tr>';
+  h += '<tr><td>09-20</td><td>02</td><td class="rok">完成</td></tr>';
+  h += '<tr><td>09-22</td><td>04</td><td class="blank">暂缓</td></tr>';
+  h += '</table>';
+  h += '<div class="rnotes">' +
+    '<div>备注：本人要求，留一样。</div>' +
+    '<div>经手：无名之罪</div>' +
+    '</div>';
 
   h += '</div>';
+  h += '<div style="padding:2px 28px 14px;font-size:10.5px;color:#5a2828;font-family:\'Microsoft YaHei\',sans-serif">编号对不上，就回去搜「器官」。</div>';
   h += '<div class="backlink" onclick="renderHome()">← 返回</div>';
   document.getElementById('main').innerHTML = h;
-
-  var inp = document.getElementById('rcp');
-  if (inp) {
-    inp.focus();
-    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') unlockReceipt(); });
-  }
-}
-
-function unlockReceipt(){
-  var v = (document.getElementById('rcp').value || '').replace(/\s+/g,'');
-  if (v === RECEIPT_PWD) {
-    GameState.receiptUnlocked = true;
-    saveGame();
-    renderReceipt();
-  } else {
-    document.getElementById('rcerr').textContent = '口令不正确。';
-  }
 }
 
 /* 全文匹配用：去掉 HTML 标签 */
@@ -831,6 +1482,7 @@ function renderNameSearch(hits){
 
 function renderRoster(){
   setPageDark(19);
+  GameState.seenRoster = true; saveGame();
   var h = '<div class="boardbar">赠予记录 · 共 ' + ROSTER.length + ' 条</div>';
   h += '<table class="roster">';
   h += '<tr><th>姓名</th><th>日期</th><th>状态</th></tr>';
@@ -842,6 +1494,7 @@ function renderRoster(){
       '</tr>';
   });
   h += '</table>';
+  h += '<div style="padding:14px 28px 0;font-size:10.5px;color:#5a2828;font-family:\'Microsoft YaHei\',sans-serif">要查哪一位，回去搜名字。</div>';
   h += '<div class="backlink" onclick="renderHome()">← 返回</div>';
   document.getElementById('main').innerHTML = h;
 }
@@ -850,42 +1503,34 @@ function openPost(id){
   var p = POSTS.find(function(x){ return x.id === id; });
   if (!p) return;
   setPageDark(20);
+  var b = boardById(p.board) || {id:'home', name:'论坛首页', access:'public'};
 
-  // 游客：标题可见，正文不展开
-  if (!GameState.innerLoggedIn) {
-    var gh = '<div class="backlink" onclick="renderHome()">← 返回</div>';
-    gh += '<div class="dpost">';
-    gh += '<div class="dt2">' + p.ttl + '</div>';
-    gh += '<div class="dm2">' + p.da + ' &nbsp;|&nbsp; 回复 ' + p.rp.length + '</div>';
-    gh += '<div style="padding:30px 0;color:#5a2828;font-size:12.5px;letter-spacing:2px;font-family:\'Microsoft YaHei\',sans-serif">内容仅对内部成员开放。</div>';
-    gh += '</div>';
-    document.getElementById('main').innerHTML = gh;
+  if (!canViewBoard(b)) {
+    var back = '<div class="backlink" onclick="' + (b.id === 'home' ? 'renderHome()' : 'openBoard(\'' + b.id + '\')') + '">← 返回 ' + b.name + '</div>';
+    back += '<div class="dpost">';
+    back += '<div class="dt2">［无权查看］</div>';
+    back += '<div class="dm2">' + p.da + '</div>';
+    var deny = !GameState.innerLoggedIn
+      ? '您还没有登录，不能查看该内容。'
+      : '抱歉，您没有权限查看该内容。';
+    back += '<div style="padding:30px 0;color:#5a2828;font-size:12.5px;letter-spacing:2px;font-family:\'Microsoft YaHei\',sans-serif">' + deny + '</div>';
+    back += '</div>';
+    document.getElementById('main').innerHTML = back;
+    window.scrollTo(0,0);
     return;
   }
 
-  // 林晓无权查看老丁留下的帖子
-  if (p.restricted && !hasFullAccess()) {
-    var lh = '<div class="backlink" onclick="renderHome()">← 返回</div>';
-    lh += '<div class="dpost">';
-    lh += '<div class="dt2">［无权查看］</div>';
-    lh += '<div class="dm2">' + p.da + '</div>';
-    lh += '<div style="padding:30px 0;color:#5a2828;font-size:12.5px;letter-spacing:2px;font-family:\'Microsoft YaHei\',sans-serif">当前账号无权查看该内容。</div>';
-    lh += '</div>';
-    document.getElementById('main').innerHTML = lh;
-    return;
-  }
-
-  var h = '<div class="backlink" onclick="renderHome()">← 返回</div>';
+  var h = '<div class="backlink" onclick="openBoard(\'' + b.id + '\')">← 返回 ' + b.name + '</div>';
   h += '<div class="dpost">';
   h += '<div class="dt2">' + p.ttl + '</div>';
-  h += '<div class="dm2">' + p.da + ' &nbsp;|&nbsp; 回复 ' + p.rp.length + '</div>';
+  h += '<div class="dm2">' + (p.au || '匿名') + ' &nbsp;|&nbsp; ' + p.da + ' &nbsp;|&nbsp; 回复 ' + p.rp.length + '</div>';
   h += '<div class="db2">' + p.body + '</div>';
   h += '</div>';
   p.rp.forEach(function(r){
     if (r.del) {
       h += '<div class="dgone">该回复已被管理员删除</div>';
     } else {
-      h += '<div class="dreply"><div class="dru">匿名 &nbsp;' + r.d + '</div><div class="drb">' + r.b + '</div></div>';
+      h += '<div class="dreply"><div class="dru">' + (r.a || '匿名') + ' &nbsp;' + r.d + '</div><div class="drb">' + r.b + '</div></div>';
     }
   });
   document.getElementById('main').innerHTML = h;
@@ -912,7 +1557,7 @@ function doILogin(){
   var ul = u.toLowerCase(), pl = p.toLowerCase();
 
   // 账号一：林晓（只能看）
-  if (ul === 'linxiao' && pl === 'linxiao0509') {
+  if ((ul === 'linxiao' || u === '林晓') && pl === 'linxiao0509') {
     GameState.innerLoggedIn = true;
     GameState.innerAccount = 'linxiao';
     saveGame();
@@ -935,7 +1580,7 @@ function doILogin(){
     document.getElementById('ierr').textContent = '密码不正确。';
     return;
   }
-  document.getElementById('ierr').textContent = '登录失败。';
+  document.getElementById('ierr').textContent = '登录失败。提示：账号写 linxiao（或林晓），密码和春城杂谈相同。';
 }
 
 function isWuming(){ return GameState.innerAccount === 'wuming'; }

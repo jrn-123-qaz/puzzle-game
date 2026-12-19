@@ -6,6 +6,16 @@ const GameState = {
   privateUnlocked: false,    // 私信锁定内容是否解锁
   viewedPosts: [],
   foundClues: [],
+  seenRoster: false,
+  seenReceipt: false,
+  seenOrgans: false,
+  adminCheckDone: false,
+  adminCheckStep: 0,
+  adminCheckFail: 0,
+  adminCheckRevision: 0,
+  ending: null,
+  endingsSeen: [],
+  lightFull: false,
   startTime: null
 };
 

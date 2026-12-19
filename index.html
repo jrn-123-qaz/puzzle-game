@@ -41,7 +41,7 @@
   <div class="intro">
     <p>林晓的电脑在桌上，风扇转得很响。</p>
     <p>房东说，人走了快两个月，房租也没交。东西都在，人不在了。</p>
-    <p>去年夏天，她收拾一个箱子，说了句“我们分开吧”，然后就走了。我以为是自己的问题——那阵子总加班，话越来越少。</p>
+    <p>我叫何陌。去年夏天，她收拾一个箱子，说了句“我们分开吧”，然后就走了。我以为是自己的问题——那阵子总加班，话越来越少。</p>
     <p>后来也没联系上。直到前几周，听说她不见了。</p>
     <p>房东问我电脑要不要，不要就当废品卖了。</p>
     <p>我说要。</p>
@@ -89,10 +89,19 @@ document.getElementById('btnNew').onclick = function () {
   GameState.sisterUnlocked = false;
   GameState.sisterFail = 0;
   GameState.adminFail = 0;
-  GameState.receiptUnlocked = false;
   GameState.innerLoggedIn = false;
   GameState.innerAccount = null;
   GameState.innerUnlocked = false;
+  GameState.seenRoster = false;
+  GameState.seenReceipt = false;
+  GameState.seenOrgans = false;
+  GameState.adminCheckDone = false;
+  GameState.adminCheckStep = 0;
+  GameState.adminCheckFail = 0;
+  GameState.adminCheckRevision = 0;
+  GameState.ending = null;
+  GameState.endingsSeen = [];
+  GameState.lightFull = false;
   GameState.startTime = Date.now();
   saveGame();
   location.href = 'desktop.html';
