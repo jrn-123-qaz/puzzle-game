@@ -360,9 +360,88 @@
   .afull .final-room .fchoice.special{grid-column:1 / -1;border-left-color:#ad8557;background:linear-gradient(90deg,rgba(38,28,16,.75),rgba(11,8,8,.5))}
   .afull .final-room .fchoice.special b{color:#e2bc83}
   .afull.final-room .acheck{position:relative;z-index:1}
+
+  /* ===== 最后一步：名单亮起、手落下去、印章才盖得下来 ===== */
+  .afull .h-sign{display:flex;align-items:baseline;gap:15px;margin:22px 0 0;padding-top:15px;border-top:1px dashed rgba(205,164,111,.24);max-width:620px}
+  .afull .h-sign span{font-size:10px;letter-spacing:5px;color:#8c6e5d}
+  .afull .h-sign b{font-family:'SimSun','Noto Serif SC',serif;font-weight:400;font-size:30px;letter-spacing:.22em;color:#e0b17c;text-shadow:0 0 28px rgba(180,71,49,.22)}
+  .afull .h-sign i{margin-left:auto;font-style:normal;font-size:10px;letter-spacing:3px;color:#a84a3a;border:1px solid rgba(166,59,48,.45);padding:4px 9px 3px}
+  .afull .finale-veil{position:absolute;inset:0;z-index:4;pointer-events:none;background:#020101}
+  .afull.final-room.finale-enter .finale-veil{animation:hfVeil .95s ease-out both}
+  .afull.final-room.finale-enter .handover{animation:hfHandover .8s cubic-bezier(.2,.7,.2,1) both}
+  .afull.final-room.finale-enter .h-kicker{animation:hfFade .45s ease .46s both}
+  .afull.final-room.finale-enter .h-name{animation:hfName .8s cubic-bezier(.2,.7,.2,1) .62s both}
+  .afull.final-room.finale-enter .h-meta{animation:hfFade .5s ease 1.02s both}
+  .afull.final-room.finale-enter .h-ledger{animation:hfLedger .65s cubic-bezier(.2,.7,.2,1) .38s both}
+  .afull.final-room.finale-enter .hl-row{animation:hfRow .36s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.72s + var(--i) * .12s)}
+  .afull.final-room.finale-enter .h-rec{animation:hfRecIn .55s ease 1.26s both,hfRecBeat 3s ease-in-out 2.05s infinite}
+  .afull.final-room.finale-enter .h-text{animation:hfFade .55s ease both}
+  .afull.final-room.finale-enter .h-text:nth-of-type(1){animation-delay:1.44s}
+  .afull.final-room.finale-enter .h-text:nth-of-type(2){animation-delay:1.72s}
+  .afull.final-room.finale-enter .h-text:nth-of-type(3){animation-delay:2s}
+  .afull.final-room.finale-enter .h-text:nth-of-type(4){animation-delay:2.28s}
+  .afull.final-room.finale-enter .h-sign{animation:hfSignIn .55s ease 2.36s both}
+  .afull.final-room.finale-enter .h-sign i{animation:hfBlink 1.6s ease-in-out 3.8s infinite}
+  .afull.final-room.finale-enter .h-stamp{animation:hfStamp .38s cubic-bezier(.2,.8,.2,1) 2.66s both}
+  .afull.final-room.finale-enter .h-main{animation:hfJolt .3s ease-out 2.67s both}
+  .afull.final-room.finale-enter .h-actions{opacity:0;transform:translateY(12px);pointer-events:none}
+  .afull.final-room.finale-enter.finale-ready .h-actions{opacity:1;transform:none;pointer-events:auto;transition:opacity .45s ease,transform .55s ease}
+  @keyframes hfVeil{from{opacity:1}to{opacity:0;visibility:hidden}}
+  @keyframes hfHandover{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+  @keyframes hfFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes hfName{from{opacity:0;filter:blur(14px);letter-spacing:.38em;transform:translateY(8px)}to{opacity:1;filter:blur(0);letter-spacing:.16em;transform:none}}
+  @keyframes hfLedger{from{opacity:0;transform:translateX(30px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+  @keyframes hfRow{from{opacity:0;transform:translateX(15px)}to{opacity:1;transform:none}}
+  @keyframes hfRecIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+  @keyframes hfRecBeat{0%,100%{box-shadow:0 0 0 rgba(192,61,47,0)}50%{box-shadow:0 0 34px rgba(186,48,35,.2),inset 0 0 26px rgba(161,42,35,.16)}}
+  @keyframes hfSignIn{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+  @keyframes hfBlink{0%,100%{opacity:1}50%{opacity:.32}}
+  @keyframes hfStamp{from{opacity:0;transform:rotate(5deg) scale(2.5);filter:blur(4px)}to{opacity:.85;transform:rotate(-4deg) scale(1);filter:blur(0)}}
+  @keyframes hfJolt{0%,100%{transform:translate(0,0)}20%{transform:translate(6px,-3px)}42%{transform:translate(-4px,2px)}66%{transform:translate(2px,-1px)}82%{transform:translate(-1px,1px)}}
+  @media (prefers-reduced-motion: reduce){
+    .afull.final-room.finale-enter .finale-veil{display:none}
+    .afull.final-room.finale-enter .handover,.afull.final-room.finale-enter .h-kicker,.afull.final-room.finale-enter .h-name,.afull.final-room.finale-enter .h-meta,.afull.final-room.finale-enter .h-ledger,.afull.final-room.finale-enter .hl-row,.afull.final-room.finale-enter .h-rec,.afull.final-room.finale-enter .h-text,.afull.final-room.finale-enter .h-sign,.afull.final-room.finale-enter .h-sign i,.afull.final-room.finale-enter .h-stamp,.afull.final-room.finale-enter .h-main{animation:none!important}
+    .afull.final-room.finale-enter .h-actions{opacity:1!important;transform:none!important;pointer-events:auto!important}
+  }
   @media (max-width:930px){.afull .h-main{grid-template-columns:1fr;gap:22px}.afull .h-side{align-items:flex-start}.afull .h-ghost{display:none}.afull .final-room .fchoices{grid-template-columns:1fr}.afull .final-room .fchoice.special{grid-column:auto}.afull .handover{padding:24px 18px 28px}.afull .h-name{font-size:56px}.afull .h-ledger{max-width:100%}}
 
   .foot{padding:44px 28px;text-align:center;font-size:10px;color:#241010;letter-spacing:3px;font-family:'Microsoft YaHei',sans-serif}
+
+  /* ===== 管理员短消息：中段当面盘问 ===== */
+  .afull.zhang-room{background:radial-gradient(900px 600px at 78% 0%,rgba(129,25,20,.18),transparent 64%),linear-gradient(150deg,#060606 0%,#0d0808 100%);z-index:9998}
+  .zhang-mail{margin:0 0 16px;padding:12px 16px;border:1px solid #411414;background:linear-gradient(90deg,rgba(34,10,9,.9),rgba(12,7,7,.8));display:flex;gap:12px;align-items:center;cursor:pointer;font-size:12px;letter-spacing:1px;color:#b58b77}
+  .zhang-mail:hover{border-color:#7e2a20;color:#efd6c1}
+  .zhang-mail .zm-dot{width:6px;height:6px;background:#c44130;border-radius:50%;box-shadow:0 0 8px rgba(196,65,48,.7)}
+  .zhang-mail b{font-weight:400;color:#d9b092;letter-spacing:2px}
+  .zhang-mail em{margin-left:auto;font-style:normal;font-size:11px;color:#9f5445}
+  .afull.zhang-room .zm-wrap{flex:1;min-height:0;width:100%;max-width:780px;margin:0 auto;display:flex;flex-direction:column;padding:18px 22px 22px}
+  .zm-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 2px 12px;border-bottom:1px solid #2a0f0f}
+  .zm-head b{font-family:'SimSun','Noto Serif SC',serif;font-weight:400;font-size:22px;letter-spacing:4px;color:#e5cfbd}
+  .zm-head span{font-size:10px;letter-spacing:2px;color:#766057}
+  .zm-log{flex:1;min-height:0;overflow-y:auto;padding:17px 2px 8px;display:flex;flex-direction:column;gap:11px}
+  .zm-msg{display:flex;flex-direction:column;align-self:flex-start;max-width:78%;animation:zmIn .32s ease both}
+  .zm-msg.me{align-self:flex-end}
+  .zm-msg .zm-who{font-size:10px;color:#765c51;letter-spacing:1px;margin-bottom:4px}
+  .zm-msg.me .zm-who{text-align:right}
+  .zm-msg .zm-bub{font-family:'Microsoft YaHei',sans-serif;font-size:13.5px;line-height:1.95;color:#d8c8be;background:#150c0b;border:1px solid #301311;padding:9px 13px;border-radius:2px 10px 10px 10px}
+  .zm-msg.me .zm-bub{background:#20110e;border-color:#44271d;color:#ecd7c4;border-radius:10px 2px 10px 10px}
+  .zm-sys{align-self:center;font-size:10px;letter-spacing:2px;color:#634a43;padding:3px 0}
+  .zm-choices{display:flex;flex-wrap:wrap;gap:8px;padding:13px 2px 0;border-top:1px solid #2a0f0f}
+  .zm-choice{font-family:'Microsoft YaHei',sans-serif;font-size:12.5px;letter-spacing:1px;color:#cba080;background:#130809;border:1px solid #3f1612;padding:11px 16px;cursor:pointer}
+  .zm-choice:hover{color:#f2d6bd;border-color:#8f3123;background:#230b09}
+  .zm-foot{display:flex;justify-content:flex-end;padding:13px 2px 0;border-top:1px solid #2a0f0f}
+  .zm-foot button{font-family:'Microsoft YaHei',sans-serif;font-size:12px;letter-spacing:2px;color:#d1a37d;background:#1c0d0b;border:1px solid #5f261d;padding:10px 20px;cursor:pointer}
+  .zm-foot button:hover{color:#f8e3c8;border-color:#9b3829}
+  .zm-hint{font-size:10.5px;color:#6d544b;letter-spacing:1px;margin-top:9px;text-align:right}
+  .zm-msg.pending{display:none}
+  .zm-typing{padding:4px 2px 2px;font-size:11px;color:#84695f;letter-spacing:1px}
+  .zm-typing i{font-style:normal;display:inline-block;animation:zmDots 1.1s ease-in-out infinite}
+  .zm-typing i:nth-child(2){animation-delay:.15s}
+  .zm-typing i:nth-child(3){animation-delay:.3s}
+  @keyframes zmDots{0%,60%,100%{opacity:.25}30%{opacity:1}}
+  @keyframes zmIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  @media (max-width:650px){.zm-msg{max-width:90%}.afull.zhang-room .zm-wrap{padding:14px 14px 18px}.zm-choice{flex:1 1 100%}}
+  @media (prefers-reduced-motion: reduce){.zm-msg{animation:none}}
 </style>
 </head>
 <body>
@@ -634,6 +713,14 @@ function renderNav(active){
 }
 
 function renderHome(){
+  if (GameState.zhangChatRev !== 2) {
+    GameState.zhangChatRev = 2;
+    GameState.zhangChatStage = 0;
+    GameState.zhangTalk = '';
+    GameState.zhangTalk2 = '';
+    saveGame();
+  }
+  if (hasFullAccess() && !GameState.zhangChatStage) startZhangChat();
   setPageDark(18);
   renderNav('home');
   var h = '<div class="searchrow">' +
@@ -641,6 +728,11 @@ function renderHome(){
     '<button onclick="doIsearch()">搜 索</button>' +
     '<span class="tip">站内搜索</span>' +
     '</div>';
+  if (GameState.zhangChatStage) {
+    h += '<div class="zhang-mail" onclick="openZhangChat()"><span class="zm-dot"></span><b>管理员</b><span>' +
+      (GameState.zhangChatStage < 4 ? '发来一条短消息' : '短消息 · 已读') +
+      '</span><em>' + (GameState.zhangChatStage < 4 ? '查看 →' : '回看 →') + '</em></div>';
+  }
   h += '<div class="boardbar">罪之花 · 论坛版块</div>';
   h += '<table class="roster btable"><tr><th>版块</th><th style="width:54px">主题</th><th style="width:54px">回复</th><th style="width:104px">最后发表</th></tr>';
   BOARDS.forEach(function(b){
@@ -763,50 +855,276 @@ function doAdminLogin(){
 
 /* 管理员系统里只有和不同人的对话 */
 var ADMIN_CONVS = [
+  {name:'张豪', msgs:[
+    {f:'张豪', t:'2020-07-19 08:50', b:'这是哪儿。'},
+    {f:'管理员', t:'2020-07-19 08:51', b:'城郊。'},
+    {f:'张豪', t:'2020-07-19 08:52', b:'我手机呢。我妈还在家等我。'},
+    {f:'管理员', t:'2020-07-19 08:54', b:'你签过字了。回不去。'},
+    {f:'张豪', t:'2020-07-19 08:55', b:'你们说坐一会儿。'},
+    {f:'管理员', t:'2020-07-19 08:56', b:'钱给你放枕头边了。五万。'},
+    {f:'张豪', t:'2020-07-19 08:58', b:'那是我妈的药钱。'},
+    {f:'管理员', t:'2020-07-19 08:59', b:'所以你更该拿好。'},
+    {f:'张豪', t:'2020-07-19 09:02', b:'我什么时候能回去。'},
+    {f:'管理员', t:'2020-07-19 09:04', b:'等你能管住嘴。'},
+    {f:'张豪', t:'2020-07-19 09:05', b:'你们到底要我干什么。'},
+    {f:'管理员', t:'2020-07-19 09:06', b:'会用电脑吗。'},
+    {f:'张豪', t:'2020-07-19 09:06', b:'会。'},
+    {f:'管理员', t:'2020-07-19 09:08', b:'原来管这个号的人不干了。我们几个轮着看，看不过来。以后你来。'},
+    {f:'张豪', t:'2020-07-19 09:09', b:'看什么。'},
+    {f:'管理员', t:'2020-07-19 09:10', b:'有人问话，就回。回什么我教。这个号以后你登。'},
+    {f:'张豪', t:'2020-07-19 09:11', b:'回执上，经手写谁。'},
+    {f:'管理员', t:'2020-07-19 09:12', b:'管理员。以前那些旧纸别动。'},
+    {f:'张豪', t:'2020-07-19 09:13', b:'我要是不干呢。'},
+    {f:'管理员', t:'2020-07-19 09:14', b:'你妈住哪儿，我们比你清楚。'},
+    {f:'张豪', t:'2020-07-19 09:15', b:'……'},
+    {f:'管理员', t:'2020-07-19 09:16', b:'好好干。没人找你。'},
+    {f:'张豪', t:'2024-09-18 22:08', b:'我妈又发帖了。'},
+    {f:'老秤', t:'2024-09-18 22:10', b:'看见。别回。'},
+    {f:'张豪', t:'2024-09-18 22:12', b:'她瘦了。'},
+    {f:'老秤', t:'2024-09-18 22:13', b:'你回一句，她就能问十句。'},
+    {f:'张豪', t:'2024-09-18 22:15', b:'我签的时候，你们没跟我说有今天。'}
+  ]},
   {name:'林晓', msgs:[
-    {f:'林晓', t:'09-16 20:01', b:'你说她在。可这么多天，连个电话都没有。'},
-    {f:'管理员', t:'09-16 20:10', b:'她在这儿挺好的。她说暂时不想见你。'},
+    {f:'林晓', t:'09-16 20:01', b:'你说她在。那她手机怎么一直关着。'},
+    {f:'管理员', t:'09-16 20:10', b:'她不想接。'},
     {f:'林晓', t:'09-16 20:31', b:'你让她自己来跟我说。'},
-    {f:'管理员', t:'09-16 21:08', b:'她还没想好怎么见你。人换个地方，话也会变。一回生二回熟，你等她自己想通。'},
-    {f:'林晓', t:'09-21 08:40', b:'要是我继续找呢。'},
-    {f:'管理员', t:'09-21 09:22', b:'你找你的。不过林晓，有些事糊涂点好。'},
+    {f:'管理员', t:'09-16 21:08', b:'她还没想好。你等几天。'},
+    {f:'林晓', t:'09-21 08:40', b:'我等不了。'},
+    {f:'管理员', t:'09-21 09:22', b:'林晓，别问那么细。对你没好处。'},
     {f:'林晓', t:'09-25 01:33', b:'我知道了。明天我去派出所。'}
   ]},
   {name:'林念', msgs:[
-    {f:'林念', t:'09-10 21:14', b:'我什么时候能回去。'},
-    {f:'管理员', t:'09-10 21:30', b:'等流程走完。'},
-    {f:'林念', t:'09-12 19:02', b:'我姐姐还在找我。'},
-    {f:'管理员', t:'09-12 19:15', b:'我们知道。'},
-    {f:'林念', t:'09-13 20:41', b:'能不能跟她说我没事？'},
-    {f:'管理员', t:'09-13 21:00', b:'不用。会有人告诉她的。'},
-    {f:'林念', t:'09-14 02:12', b:'你们说的很快，是多久。'},
+    {f:'林念', t:'09-10 21:14', b:'今天能回去吗。'},
+    {f:'管理员', t:'09-10 21:30', b:'走完流程。'},
+    {f:'林念', t:'09-12 19:02', b:'我姐肯定在找我。'},
+    {f:'管理员', t:'09-12 19:15', b:'你别管她。'},
+    {f:'林念', t:'09-13 20:41', b:'你帮我跟她说一声，就说我没事。行不行。'},
+    {f:'管理员', t:'09-13 21:00', b:'会有人说的。'},
+    {f:'林念', t:'09-14 02:12', b:'你们老说很快。到底多久。'},
     {f:'管理员', t:'09-14 08:30', b:'很快。'},
     {f:'林念', t:'09-14 08:33', b:'我信你们。'}
   ]},
   {name:'无名之罪', msgs:[
     {f:'无名之罪', t:'2019-03-10 23:58', b:'做了九年，够了。'},
-    {f:'管理员', t:'2019-03-10 23:59', b:'东西都交接好了？'},
-    {f:'无名之罪', t:'2019-03-11 00:01', b:'点过了。东西都在原来的地方，没动。谁来接，谁拿。'},
-    {f:'管理员', t:'2019-03-11 00:02', b:'好。后面谁接。'},
-    {f:'无名之罪', t:'2019-03-11 00:03', b:'自己看名单。'}
+    {f:'管理员', t:'2019-03-10 23:59', b:'都交接好了？'},
+    {f:'无名之罪', t:'2019-03-11 00:01', b:'账本、钥匙、号，都在原来的地方。谁来接，谁拿。'},
+    {f:'管理员', t:'2019-03-11 00:02', b:'后面谁接。'},
+    {f:'无名之罪', t:'2019-03-11 00:03', b:'自己看名单。'},
+    {f:'无名之罪', t:'2019-03-11 00:04', b:'别再来问我。'}
   ]},
   {name:'风起', msgs:[
-    {f:'风起', t:'10-04 20:15', b:'十一月那两个，我这边联系好了。'},
-    {f:'管理员', t:'10-04 20:20', b:'年轻的家里知道吗。'},
-    {f:'风起', t:'10-04 20:25', b:'知道，签了。很配合。'},
-    {f:'管理员', t:'10-04 20:28', b:'帖子里别写名字。按规范来。'},
-    {f:'风起', t:'10-04 20:30', b:'明白。'}
+    {f:'风起', t:'10-04 20:15', b:'十一月那两套，我这边弄好了。'},
+    {f:'管理员', t:'10-04 20:20', b:'家里知道？'},
+    {f:'风起', t:'10-04 20:25', b:'年轻的那个知道。字签了，很配合。'},
+    {f:'管理员', t:'10-04 20:28', b:'帖子里别写名字。'},
+    {f:'风起', t:'10-04 20:30', b:'知道。'}
   ]},
   {name:'三巷口', msgs:[
-    {f:'三巷口', t:'10-02 18:30', b:'我这边有个人选，想问还缺不缺。'},
-    {f:'管理员', t:'10-02 18:45', b:'缺。说说情况。'},
+    {f:'三巷口', t:'10-02 18:30', b:'我这边有个人，还缺人吗。'},
+    {f:'管理员', t:'10-02 18:45', b:'缺。说说。'},
     {f:'三巷口', t:'10-02 19:02', b:'人挺实在，就是有点急。'},
-    {f:'管理员', t:'10-02 19:30', b:'急不行。让他先等等。'},
-    {f:'三巷口', t:'10-02 19:41', b:'好，我跟他说。'}
+    {f:'管理员', t:'10-02 19:30', b:'急的不行。让他先等等。'},
+    {f:'三巷口', t:'10-02 19:41', b:'行。我跟他说。'}
   ]}
 ];
 
 var adminCur = 0;
+
+/* ===== 中段短消息：张豪在何陌用无名之罪的号时找上来 ===== */
+var ZHANG_CHAT_INTRO = [
+  '何陌。',
+  '林晓那篇东西，我看过了。',
+  '这个号几年没人登。你哪来的。'
+];
+var ZHANG_CHAT_LABELS1 = { her:'林晓在哪儿。', who:'你是谁。', silence:'（不回）' };
+var ZHANG_CHAT_LABELS2 = { no:'不签。', yes:'签。', unknown:'不知道。' };
+var ZHANG_CHAT_REPLY1 = {
+  her: ['现在还在。', '下个月就不好说了。'],
+  who: ['你管我是谁。', '这个号归我管。'],
+  silence: ['不说话？', '行。']
+};
+var ZHANG_CHAT_QUESTIONS = [
+  '你看到哪儿了。',
+  '回执，名单，还是只看了那篇东西。',
+  '算了。就问一句：轮到你签的时候，你签不签。'
+];
+var ZHANG_CHAT_REPLY2 = {
+  no: ['我也说过这话。', '后来还是签了。'],
+  yes: ['行。你比我干脆。', '记住你自己说的。'],
+  unknown: ['我那时候也不知道。', '后来也没人问我想不想。']
+};
+var ZHANG_CHAT_TAIL = [
+  '行了。我没工夫跟你聊了。',
+  '你想看什么自己找。管理员系统里有个“交接确认”。',
+  '还有。06 那一行，别碰。'
+];
+var zhangChatTimers = [];
+var zhangChatSequence = 0;
+
+function zhangClearTimers(){
+  zhangChatTimers.forEach(function(t){ clearTimeout(t); });
+  zhangChatTimers = [];
+}
+
+function zhangChatLabel(labels, key){ return labels[key] || ''; }
+
+function zhangChatBubble(role, text, pending){
+  var cls = role === 'me' ? ' me' : '';
+  var who = role === 'me' ? '何陌' : '管理员';
+  return '<div class="zm-msg' + cls + (pending ? ' pending' : '') + '">' +
+    '<div class="zm-who">' + who + '</div>' +
+    '<div class="zm-bub">' + text + '</div>' +
+  '</div>';
+}
+
+function renderZhangChat(revealFrom){
+  zhangClearTimers();
+  var d = document.getElementById('zchat');
+  if (!d) return;
+  var stage = GameState.zhangChatStage || 1;
+  var b1 = GameState.zhangTalk || '';
+  var b2 = GameState.zhangTalk2 || '';
+  var msgs = [];
+  function add(role, text){ msgs.push({role:role, text:text}); }
+  ZHANG_CHAT_INTRO.forEach(function(t){ add('in', t); });
+  if (stage >= 2 && b1) {
+    add('me', zhangChatLabel(ZHANG_CHAT_LABELS1, b1));
+    ZHANG_CHAT_REPLY1[b1].forEach(function(t){ add('in', t); });
+    ZHANG_CHAT_QUESTIONS.forEach(function(t){ add('in', t); });
+  }
+  if (stage >= 3 && b1 && b2) {
+    add('me', zhangChatLabel(ZHANG_CHAT_LABELS2, b2));
+    ZHANG_CHAT_REPLY2[b2].forEach(function(t){ add('in', t); });
+    ZHANG_CHAT_TAIL.forEach(function(t){ add('in', t); });
+  }
+
+  var controls = '';
+  if (stage === 1) {
+    controls = '<div class="zm-choices">' +
+      ['her','who','silence'].map(function(k){
+        return '<button class="zm-choice" onclick="chooseZhangTalk(\'' + k + '\')">' + ZHANG_CHAT_LABELS1[k] + '</button>';
+      }).join('') + '</div>';
+  } else if (stage === 2) {
+    controls = '<div class="zm-choices">' +
+      ['no','yes','unknown'].map(function(k){
+        return '<button class="zm-choice" onclick="chooseZhangTalk2(\'' + k + '\')">' + ZHANG_CHAT_LABELS2[k] + '</button>';
+      }).join('') + '</div>';
+  } else {
+    controls = '<div class="zm-foot"><button onclick="closeZhangChat()">' +
+      (stage >= 4 ? '关 闭' : '关 掉 短 消 息') + '</button></div>' +
+      '<div class="zm-hint">' + (stage >= 4 ? '这段对话已经结束。' : '对方已离线。') + '</div>';
+  }
+
+  var from = (typeof revealFrom === 'number') ? Math.max(0, Math.min(revealFrom, msgs.length)) : msgs.length;
+  var log = '';
+  for (var i = 0; i < msgs.length; i++) log += zhangChatBubble(msgs[i].role, msgs[i].text, i >= from);
+
+  d.className = 'afull zhang-room';
+  d.innerHTML =
+    '<div class="afull-top">' +
+      '<div class="afull-brand">短消息</div>' +
+      '<div class="afull-actions"><span onclick="closeZhangChat()">先不回了</span></div>' +
+    '</div>' +
+    '<div class="zm-wrap">' +
+      '<div class="zm-head"><b>管理员</b><span>' + (stage < 3 ? '在线' : '已离线') + '</span></div>' +
+      '<div class="zm-log" id="zmLog">' + log +
+        '<div class="zm-typing" id="zmTyping" style="display:none">管理员正在输入<i>·</i><i>·</i><i>·</i></div>' +
+      '</div>' +
+      '<div id="zmControls" style="display:none">' + controls + '</div>' +
+    '</div>';
+  var lg = document.getElementById('zmLog');
+  var ty = document.getElementById('zmTyping');
+  var ctl = document.getElementById('zmControls');
+  var seq = ++zhangChatSequence;
+
+  if (from < msgs.length) {
+    ty.style.display = 'block';
+    var k = from;
+    var revealNext = function(){
+      if (seq !== zhangChatSequence) return;
+      var nodes = document.querySelectorAll('#zmLog .zm-msg');
+      if (!nodes[k]) {
+        ty.style.display = 'none';
+        ctl.style.display = '';
+        lg.scrollTop = lg.scrollHeight;
+        return;
+      }
+      nodes[k].classList.remove('pending');
+      var w = Math.max(420, Math.min(850, 280 + msgs[k].text.length * 26));
+      k++;
+      lg.scrollTop = lg.scrollHeight;
+      zhangChatTimers.push(setTimeout(revealNext, k >= msgs.length ? 450 : w));
+    };
+    zhangChatTimers.push(setTimeout(revealNext, 420));
+  } else {
+    ty.style.display = 'none';
+    ctl.style.display = '';
+    if (lg) lg.scrollTop = lg.scrollHeight;
+  }
+}
+
+function openZhangChat(startAt){
+  if (!GameState.zhangChatStage || document.getElementById('zchat')) return;
+  var d = document.createElement('div');
+  d.id = 'zchat';
+  d.className = 'afull zhang-room';
+  document.body.appendChild(d);
+  document.body.style.overflow = 'hidden';
+  renderZhangChat(typeof startAt === 'number' ? startAt : null);
+}
+
+function closeZhangChat(){
+  zhangChatSequence++;
+  zhangClearTimers();
+  if (GameState.zhangChatStage === 3) {
+    GameState.zhangChatStage = 4;
+    saveGame();
+  }
+  var d = document.getElementById('zchat');
+  if (d) d.remove();
+  document.body.style.overflow = '';
+  renderHome();
+}
+
+function startZhangChat(){
+  if (GameState.zhangChatStage) return;
+  if (!hasFullAccess()) return;
+  GameState.zhangChatStage = 1;
+  saveGame();
+  setTimeout(function(){
+    if (!hasFullAccess()) return;
+    if ((GameState.zhangChatStage || 0) < 4) openZhangChat(0);
+  }, 350);
+}
+
+function chooseZhangTalk(k){
+  if (GameState.zhangChatStage !== 1 || !ZHANG_CHAT_REPLY1[k]) return;
+  var shown = document.querySelectorAll('.zm-msg').length;
+  GameState.zhangTalk = k;
+  GameState.zhangChatStage = 2;
+  saveGame();
+  renderZhangChat(shown);
+}
+
+function chooseZhangTalk2(k){
+  if (GameState.zhangChatStage !== 2 || !ZHANG_CHAT_REPLY2[k]) return;
+  var shown = document.querySelectorAll('.zm-msg').length;
+  GameState.zhangTalk2 = k;
+  GameState.zhangChatStage = 3;
+  saveGame();
+  renderZhangChat(shown);
+}
+
+function zhangFinalPrefix(){
+  var s = '';
+  if (GameState.zhangTalk === 'her') s = '他叫出你的名字。你先问林晓在哪儿。';
+  else if (GameState.zhangTalk === 'who') s = '他叫出你的名字。你问他是谁。';
+  else if (GameState.zhangTalk === 'silence') s = '他叫出你的名字。你什么都没说。';
+  if (GameState.zhangTalk2 === 'no') s += '他问你会不会签。你说不签。';
+  else if (GameState.zhangTalk2 === 'yes') s += '他问你会不会签。你说会。';
+  else if (GameState.zhangTalk2 === 'unknown') s += '他问你会不会签。你说不知道。';
+  return s;
+}
 
 function renderAdminConsole(){
   setPageDark(24);
@@ -909,31 +1227,17 @@ var ADMIN_QS = [
     echo: '<div class="qquote"><small>张豪　2009-01-01 09:34</small>占个位。咱春城人自己的地方，以后常来。</div>' +
           '<div class="opnote">2009 年 1 月 1 日。他在开版帖下面回了这一句。</div>' +
           '<div class="qquote"><small>张豪妈妈　2024-09-18 22:03</small>我不要钱。我只要知道我儿子在哪。</div>' +
-          '<div class="opnote">她等了四年。名单上，他是 04 号。</div>'
-  },
-  {
-    lead: '回执最下面一行，还有一个名字。',
-    ask: '无名之罪 2019 年就注销了。怎么还在 2024 年的回执上经手。',
-    hint: '翻九月二十七号那条提醒。老秤说过这个号的事。',
-    ok: function(a){
-      return a.indexOf('没注销') >= 0 || a.indexOf('没销') >= 0 || a.indexOf('没有注销') >= 0 ||
-             a.indexOf('号还在') >= 0 || a.indexOf('账号还在') >= 0 || a.indexOf('还在用') >= 0 ||
-             a.indexOf('密码没改') >= 0 || a.indexOf('密码也没改') >= 0 || a.indexOf('里头') >= 0;
-    },
-    echo: '<div class="qquote"><small>九月回执</small>经手：无名之罪</div>' +
-          '<div class="qquote"><small>旧档　2019-03-10 23:58</small>做了九年，够了。</div>' +
-          '<div class="qquote"><small>【提醒】2024-09-27 09:03</small>外头销了。里头这个没销。密码也没改。</div>' +
-          '<div class="opnote">注销的只是外头的名字。这个号还在，能登，能签字。</div>'
+          '<div class="opnote">她等了四年。名单上，他是 04 号。2020 年 7 月以后，管理员的号也由他每天在登。</div>'
   },
   {
     lead: '最后，认你自己。',
     ask: '经手人这一栏，下一笔写谁。',
     hint: '你从一进门，就用着这个名字。',
     ok: function(a){ return a === '何陌' || a === '我' || a === '本人' || a === '自己' || a === '我自己' || a === '何陌我'; },
-    echo: '<div class="qquote"><small>九月回执</small>经手：无名之罪</div>' +
+    echo: '<div class="qquote"><small>九月回执</small>经手：管理员</div>' +
           '<div class="qquote"><small>旧档　2019-03-10 23:58</small>做了九年，够了。</div>' +
           '<div class="qquote"><small>新回执</small>经手：何陌</div>' +
-          '<div class="opnote">2019 年 3 月 10 日，他在春城杂谈注销。经手人这一栏，空到今天。</div>'
+          '<div class="opnote">2019 年，无名之罪走了，号还在。2020 年，接这个号的是 04 号张豪。今天，该你写。</div>'
   }
 ];
 
@@ -969,7 +1273,7 @@ function renderAdminCheckNeed(){
 }
 
 function openAdminCheck(){
-  if (GameState.adminCheckDone && GameState.adminCheckRevision === 7) { renderFinale(); return; }
+  if (GameState.adminCheckDone && GameState.adminCheckRevision === 8) { renderFinale(); return; }
   if (GameState.adminCheckDone) {
     GameState.adminCheckDone = false;
     GameState.adminCheckStep = 0;
@@ -982,6 +1286,10 @@ function openAdminCheck(){
   if (!hasEnoughProof()) { renderAdminCheckNeed(); return; }
   if (typeof GameState.adminCheckStep !== 'number') GameState.adminCheckStep = 0;
   if (GameState.caseDecoded && GameState.adminCheckStep === 0) GameState.adminCheckStep = 1;
+  if (GameState.adminCheckStep > ADMIN_QS.length - 1) {
+    GameState.adminCheckStep = ADMIN_QS.length - 1;
+    saveGame();
+  }
   renderAdminQuestion();
 }
 function renderAdminQuestion(){
@@ -1074,7 +1382,7 @@ function nextAdminQuestion(){
   if (GameState.adminCheckStep >= ADMIN_QS.length) {
     GameState.adminCheckStep = ADMIN_QS.length;
     GameState.adminCheckDone = true;
-    GameState.adminCheckRevision = 7;
+    GameState.adminCheckRevision = 8;
     saveGame();
     renderFinale();
     return;
@@ -1083,22 +1391,30 @@ function nextAdminQuestion(){
   renderAdminQuestion();
 }
 
+var finaleIntroSeen = false;
+var finaleTimer = null;
+
 function renderFinale(){
   setPageDark(27);
   var d = document.getElementById('afull');
   if (!d) return;
-  d.className = 'afull final-room';
+  if (finaleTimer) { clearTimeout(finaleTimer); finaleTimer = null; }
+  var motionOK = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var animate = !finaleIntroSeen && motionOK;
+  finaleIntroSeen = true;
+  d.className = 'afull final-room' + (animate ? ' finale-enter' : '');
   var trail = hasZhangHaoTrail();
   var ledger = '';
-  ['01','02','03','04','05','06'].forEach(function(n){
+  ['01','02','03','04','05','06'].forEach(function(n, i){
     var on = n === '06';
-    ledger += '<div class="hl-row' + (on ? ' on' : '') + '">' +
+    ledger += '<div class="hl-row' + (on ? ' on' : '') + '" style="--i:' + i + '">' +
       '<span class="hl-no">' + n + '</span>' +
       '<span class="hl-name">' + (on ? '林晓' : '') + '</span>' +
       '<em class="hl-state">' + (on ? '流程中' : '已结') + '</em>' +
       '</div>';
   });
   d.innerHTML =
+    (animate ? '<div class="finale-veil" aria-hidden="true"></div>' : '') +
     '<div class="afull-top">' +
       '<div class="afull-brand">管理员系统</div>' +
       '<div class="afull-actions">' +
@@ -1114,9 +1430,11 @@ function renderFinale(){
           '<div class="h-name">张豪</div>' +
           '<div class="h-meta">管理员　·　编号 04　·　2009 年入坛　·　2020 年入册</div>' +
           '<div class="h-rec"><span>06</span><b>林晓</b><em>流程中</em></div>' +
-          '<p class="h-text">2009 年 1 月 1 日，春城杂谈开版时，他就在了。2020 年，他把自己写进了名单。</p>' +
+          '<p class="h-text">2009 年 1 月 1 日，春城杂谈开版时，他就在了。2020 年 7 月，他签了字，成了名单上的 04 号。</p>' +
+          '<p class="h-text">醒过来以后，管理员这个号交到了他手里。林晓收到的那些“她好好的”，是他回的。</p>' +
           '<p class="h-text">她去找林念，一个人来的。进来以后，就没再出去。</p>' +
-          '<p class="h-text">现在这个号在你手里。你想拿它怎么办。</p>' +
+          '<p class="h-text">' + zhangFinalPrefix() + '现在这个号在你手里。你想拿它怎么办。</p>' +
+          '<div class="h-sign"><span>经 手 人</span><b>何陌</b><i>未 生 效</i></div>' +
         '</div>' +
         '<div class="h-side">' +
           '<div class="h-ledger">' +
@@ -1127,7 +1445,7 @@ function renderFinale(){
         '</div>' +
       '</div>' +
       '<div class="h-actions">' +
-        '<div class="h-actions-h"><span>处理第 06 位</span><em>点了就生效</em></div>' +
+        '<div class="h-actions-h"><span>轮 到 你 签 字</span><em>点下去就生效　·　没有确认</em></div>' +
         '<div class="fchoices">' +
           '<div class="fchoice" onclick="showEnding(\'flow\')"><b>01　办结第 06 位</b><span>流程走完，就能回去。</span></div>' +
           '<div class="fchoice" onclick="showEnding(\'erase\')"><b>02　删除第 06 位</b><span>把这一行从名单里删掉。</span></div>' +
@@ -1137,6 +1455,13 @@ function renderFinale(){
       '</div>' +
     '</div>';
   window.scrollTo(0,0);
+  if (animate) {
+    finaleTimer = setTimeout(function(){
+      var el = document.getElementById('afull');
+      if (el && el.classList.contains('finale-enter')) el.classList.add('finale-ready');
+      finaleTimer = null;
+    }, 3250);
+  }
 }
 
 function openAction(kind){
@@ -2190,7 +2515,7 @@ function renderReceipt(){
   h += '</table>';
   h += '<div class="rnotes">' +
     '<div>备注：本人要求，留一样。</div>' +
-    '<div>经手：无名之罪</div>' +
+    '<div>经手：管理员</div>' +
     '</div>';
 
   h += '</div>';
