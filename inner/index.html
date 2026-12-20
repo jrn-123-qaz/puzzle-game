@@ -206,15 +206,98 @@
   .afull .fchoice b{font-weight:400;color:#e8dddd;font-size:13px;letter-spacing:2px;min-width:160px}
   .afull .fchoice span{font-size:11.5px;color:#777;line-height:1.8}
   .afull .fchoice.special b{color:#c8a46d}
-  .afull .endbox{flex:1;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:660px;margin:0 auto;padding:50px 28px}
-  .afull .endk{font-size:10px;color:#5a3333;letter-spacing:5px;margin-bottom:10px}
-  .afull .endt{font-size:28px;color:#eee;letter-spacing:6px;margin-bottom:26px;font-family:'SimSun',serif}
-  .afull .endp{font-size:14px;line-height:2.15;color:#cfc7c7;margin-bottom:16px}
-  .afull .endp em{font-style:normal;color:#b35555}
-  .afull .endfoot{margin-top:32px;padding-top:18px;border-top:1px solid #151515;display:flex;gap:25px;flex-wrap:wrap}
-  .afull .endfoot span{font-size:11px;color:#777;cursor:pointer;letter-spacing:2px}
-  .afull .endfoot span:hover{color:#fff}
+  /* ===== 结局读者页 ===== */
+  .afull.ending-view{--accent:#8da0aa;--glow:rgba(80,105,122,.2);--bg1:#07090c;--bg2:#10161c;background:radial-gradient(1100px 700px at 82% -5%,var(--glow),transparent 65%),linear-gradient(155deg,var(--bg1) 0%,var(--bg2) 100%);overflow:hidden}
+  .afull.ending-flow{--accent:#8fa7ba;--glow:rgba(79,112,137,.24);--bg1:#06090d;--bg2:#101922}
+  .afull.ending-erase{--accent:#d0a071;--glow:rgba(180,122,75,.22);--bg1:#0d0a08;--bg2:#1a120d}
+  .afull.ending-light{--accent:#e4c36d;--glow:rgba(224,180,85,.28);--bg1:#0b0905;--bg2:#181205}
+  .afull.ending-lightfail{--accent:#8b9ea1;--glow:rgba(95,116,120,.14);--bg1:#07090a;--bg2:#101517}
+  .afull.ending-home{--accent:#d0a373;--glow:rgba(190,130,75,.2);--bg1:#0b0806;--bg2:#17100b}
+  .afull.ending-view::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at 55% 30%,#000 0%,transparent 72%)}
+  .afull.ending-view::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 180px rgba(0,0,0,.62)}
+  .afull .ending-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:17px 30px;border-bottom:1px solid rgba(255,255,255,.055)}
+  .afull .ending-brand{font-size:11px;color:var(--accent);letter-spacing:7px}
+  .afull .ending-links span{color:#7e7875;font-size:11px;letter-spacing:1.5px;margin-left:18px;cursor:pointer}
+  .afull .ending-links span:hover{color:#fff}
+  .afull .ending-stage{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;padding:55px 8vw 46px}
+  .afull .ending-ghost{position:absolute;right:2vw;top:8vh;bottom:8vh;overflow:hidden;writing-mode:vertical-rl;font-family:'SimSun','Noto Serif SC',serif;font-size:clamp(78px,13vw,185px);letter-spacing:.17em;color:var(--accent);opacity:.065;pointer-events:none;user-select:none;white-space:nowrap}
+  .afull .ending-inner{position:relative;z-index:1;max-width:760px;margin:0 auto;animation:endPageIn .55s ease both}
+  .afull .ending-head{font-size:11.5px;letter-spacing:4px;color:var(--accent);margin-bottom:24px}
+  .afull .ending-prose p{font-family:'SimSun','Noto Serif SC',serif;font-size:18px;line-height:2.12;letter-spacing:.45px;color:#d7d1ce;margin:0 0 17px;text-indent:2em;text-align:justify}
+  .afull .ending-prose p:last-child{margin-bottom:0}
+  .afull .ending-prose p.sys{text-indent:0;padding:6px 0 6px 16px;border-left:1px solid var(--accent);color:var(--accent);letter-spacing:1px;font-size:17px;line-height:1.95}
+  .afull .ending-prose .esoft{color:var(--accent)}
+  .afull .ending-endplate{margin-top:56px;padding-top:30px;border-top:1px solid rgba(255,255,255,.1);text-align:center}
+  .afull .ending-endk{font-size:10px;letter-spacing:6px;color:#857c77}
+  .afull .ending-endtitle{font-family:'SimSun','Noto Serif SC',serif;font-size:38px;letter-spacing:.16em;color:#f0ebe7;margin:12px 0 9px}
+  .afull .ending-endseen{font-size:11px;letter-spacing:3px;color:#7f7672}
+  .afull .ending-endops{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .afull.ending-last .ending-stage{padding-top:26px;padding-bottom:18px}
+  .afull.ending-last .ending-endplate{margin-top:28px;padding-top:20px}
+  .afull.ending-last .ending-endtitle{font-size:32px;margin:8px 0 6px}
+  .afull.ending-last .ending-endops{margin-top:16px}
+  .afull .ending-endops button,.afull .ending-nav,.afull .ending-sound{background:transparent;border:1px solid rgba(255,255,255,.15);color:#9c9490;font-family:inherit;font-size:11px;letter-spacing:2px;padding:9px 16px;cursor:pointer}
+  .afull .ending-endops button:hover,.afull .ending-nav:hover,.afull .ending-sound:hover{border-color:var(--accent);color:#fff}
+  .afull .ending-nav:disabled{opacity:.25;cursor:default}
+  .afull .ending-nav.next{color:var(--accent);border-color:rgba(255,255,255,.22)}
+  .afull .ending-bar{position:relative;z-index:2;display:flex;align-items:center;gap:20px;padding:12px 30px;border-top:1px solid rgba(255,255,255,.055);background:rgba(0,0,0,.13)}
+  .afull .ending-pips{display:flex;gap:5px;flex:1}
+  .afull .ending-pips i{display:block;width:24px;height:2px;background:rgba(255,255,255,.12)}
+  .afull .ending-pips i.on{background:var(--accent)}
+  .afull .ending-pagecount{font-size:11px;letter-spacing:2px;color:#7b7471;min-width:54px}
+  .afull .ending-navs{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex:1}
+  .afull .ending-sound{color:#7b6f6c}
+  @keyframes endPageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* ===== 发布回执：一张正在填的帖子，旁边是一叠附件 ===== */
+  .afull.evidence-room{background:radial-gradient(1000px 800px at 4% 0%,rgba(120,24,20,.24),transparent 62%),radial-gradient(900px 900px at 100% 100%,rgba(93,80,54,.17),transparent 60%),linear-gradient(140deg,#060606 0%,#0c0b0a 56%,#050505 100%);overflow:hidden}
+  .afull.evidence-room::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000,transparent 80%)}
+  .afull .evroom{position:relative;z-index:1;flex:1;overflow-y:auto;width:100%;padding:30px 5vw 44px}
+  .afull .evhead,.afull .evsheet,.afull .evbarops{width:100%;max-width:1160px;margin:0 auto}
+  .afull .evkicker{font-size:10px;letter-spacing:5px;color:#a3463d}
+  .afull .evtitle{font-family:'SimSun','Noto Serif SC',serif;font-size:clamp(26px,3.4vw,43px);letter-spacing:3px;color:#f1e9e2;margin:10px 0 12px;line-height:1.4}
+  .afull .evsub{font-size:12px;line-height:1.95;color:#9a8c82;letter-spacing:.8px}
+  .afull .evsheet{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(330px,.92fr);gap:22px;margin-top:26px;align-items:start}
+  .afull .evpost{position:relative;background:linear-gradient(135deg,#ebe4d5 0%,#ddd2bd 100%);background-image:repeating-linear-gradient(0deg,rgba(45,28,10,.035) 0 1px,transparent 1px 4px),linear-gradient(135deg,#ebe4d5 0%,#ddd2bd 100%);border:1px solid #c4b79f;box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.55);color:#1d1915;padding:25px 28px 22px}
+  .afull .evpost::before{content:'';position:absolute;left:0;top:26px;bottom:24px;width:3px;background:#851d18;opacity:.85}
+  .afull .evpost-top{display:flex;align-items:center;gap:11px}
+  .afull .evavatar{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#8a1f1a;color:#f6e8dd;font-family:'SimSun',serif;font-size:17px}
+  .afull .evpost-who{display:flex;flex-direction:column;gap:2px}
+  .afull .evpost-who b{font-size:13px;letter-spacing:1.5px;font-weight:600}
+  .afull .evpost-who em{font-style:normal;font-size:10px;letter-spacing:1px;color:#756a5d}
+  .afull .evdraft{margin-left:auto;border:1px solid #9a5c48;color:#7d3225;font-size:10px;letter-spacing:3px;padding:4px 8px;transform:rotate(1.5deg)}
+  .afull .evsubject{display:flex;align-items:baseline;gap:16px;padding:14px 0 13px;border-top:1px solid rgba(78,59,39,.2);border-bottom:1px solid rgba(78,59,39,.2);margin:19px 0 15px}
+  .afull .evsubject span{font-size:10px;letter-spacing:2px;color:#8b7b67;white-space:nowrap}
+  .afull .evsubject b{font-family:'SimSun','Noto Serif SC',serif;font-size:27px;letter-spacing:4px;font-weight:400}
+  .afull .evbody p{font-family:'SimSun','Noto Serif SC',serif;font-size:16px;line-height:1.95;margin:0 0 10px;color:#252019}
+  .afull .evnotice{font-size:11px;color:#8d3329;letter-spacing:1px;padding-top:9px;border-top:1px dashed rgba(113,75,47,.35);margin-top:13px}
+  .afull .evfiles{border:1px solid rgba(215,178,119,.22);background:rgba(12,10,9,.58);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .afull .evfiles-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px 13px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .afull .evfiles-head span{font-size:11px;letter-spacing:4px;color:#c89f6c}
+  .afull .evfiles-head em{font-style:normal;font-size:11px;letter-spacing:1px;color:#948b82}
+  .afull .evfile{position:relative;display:grid;grid-template-columns:20px 30px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:52px;padding:9px 17px;border-bottom:1px solid rgba(255,255,255,.055);color:#b8aba0;font-size:12.5px;letter-spacing:.5px;cursor:pointer;transition:.15s}
+  .afull .evfile:hover{background:rgba(224,182,112,.06);color:#f1e7dc}
+  .afull .evfile input{position:absolute;opacity:0;width:1px;height:1px}
+  .afull .evtick{display:inline-block;position:relative;width:15px;height:15px;border:1px solid #6c5c4e;box-sizing:border-box}
+  .afull .evfile input:checked + .evtick{background:#9d2d24;border-color:#9d2d24}
+  .afull .evfile input:checked + .evtick::after{content:'✓';position:absolute;left:2px;top:-3px;color:#fff;font-size:12px}
+  .afull .evidx{font-family:'Times New Roman',serif;font-size:12px;color:#9b6e4b;letter-spacing:1px}
+  .afull .evname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .afull .evfile input:checked ~ .evname{color:#eee3d6}
+  .afull .evstate{font-size:10px;letter-spacing:1px;color:#8e6d55}
+  .afull .evfile.lost{opacity:.42;cursor:default}
+  .afull .evfile.lost .evtick{border-style:dashed}
+  .afull .evfile.lost .evstate{color:#83605d}
+  .afull .evfiles-foot{padding:13px 17px;font-size:10.5px;line-height:1.7;color:#7c6f66;letter-spacing:.5px}
+  .afull .evbarops{display:flex;align-items:center;gap:10px;margin-top:24px}
+  .afull .evissue{font-family:inherit;font-size:12px;letter-spacing:5px;color:#f5e9de;border:1px solid #9c3227;background:#711b16;padding:13px 32px;cursor:pointer;box-shadow:0 0 28px rgba(126,28,19,.35)}
+  .afull .evissue:hover{background:#8d241c;border-color:#d25745}
+  .afull .evghost{font-family:inherit;font-size:11px;letter-spacing:2px;color:#787068;background:transparent;border:1px solid rgba(255,255,255,.1);padding:11px 19px;cursor:pointer}
+  .afull .evghost:hover{color:#ddd;border-color:#776558}
+  @media (max-width:980px){.afull .evsheet{grid-template-columns:1fr}.afull .evroom{padding:24px 18px 36px}.afull .evpost{padding:20px 18px}}
+  @media (max-width:760px){.afull .ending-ghost{display:none}.afull .ending-top{padding:12px 18px}.afull .ending-stage{padding:30px 7vw 34px}.afull .ending-prose p{font-size:16.5px;line-height:2.0}.afull .ending-bar{padding:10px 16px;flex-wrap:wrap;gap:10px}.afull .ending-pips{display:none}.afull .ending-navs{flex:1}.afull .ending-endtitle{font-size:30px}.afull .ending-prose p.sys{font-size:15.5px}}
   .afull .aqstep{font-size:10px;letter-spacing:4px;color:#5b3333;margin-bottom:14px}
+  .afull .aqlead{font-size:12px;letter-spacing:3px;color:#b45b4e;margin:0 0 14px}
   .afull .aqask{font-size:25px;font-family:'SimSun',serif;letter-spacing:3px;color:#f2eded;line-height:1.55;margin:0 0 24px}
   .afull .aqline{display:flex;gap:14px;align-items:flex-end}
   .afull .aqline input{flex:1;min-width:0;background:#050505;border:0;border-bottom:1px solid #3a3a3a;color:#fff;font-family:inherit;font-size:16px;letter-spacing:2px;padding:10px 3px;outline:none}
@@ -231,6 +314,53 @@
   .afull .evi input{accent-color:#ac2020}
   .afull .evi.lost{color:#444;cursor:default}
   .afull .replypreview{font-size:15px;line-height:2;color:#eee;border:1px solid #281515;background:#0b0606;padding:12px 16px;margin:16px 0}
+
+  /* ===== 交接确认：档案室、名单与待接手 ===== */
+  .afull.final-room{background:radial-gradient(1000px 800px at 8% 0%,rgba(144,30,24,.22),transparent 61%),radial-gradient(800px 700px at 100% 100%,rgba(146,105,62,.15),transparent 60%),linear-gradient(145deg,#070707 0%,#0e0909 55%,#050505 100%);overflow:hidden}
+  .afull.final-room::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.019) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 45% 35%,#000 0%,transparent 78%)}
+  .afull.final-room::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 200px rgba(0,0,0,.68);transition:box-shadow .6s ease}
+  .afull.final-room.qstep-1::after{box-shadow:inset 0 0 200px rgba(0,0,0,.68),inset 0 0 95px rgba(132,35,27,.14)}
+  .afull.final-room.qstep-2::after{box-shadow:inset 0 0 200px rgba(0,0,0,.68),inset 0 0 95px rgba(154,38,28,.22)}
+  .afull.final-room.qstep-3::after{box-shadow:inset 0 0 200px rgba(0,0,0,.68),inset 0 0 100px rgba(184,43,30,.31)}
+  .afull .handover{position:relative;z-index:1;flex:1;overflow-y:auto;width:100%;padding:34px 5vw 34px}
+  .afull .h-ghost{position:absolute;right:0;top:10px;bottom:0;overflow:hidden;writing-mode:vertical-rl;font-family:'SimSun','Noto Serif SC',serif;font-size:clamp(110px,17vw,240px);letter-spacing:.16em;line-height:1;color:#c66e58;opacity:.05;pointer-events:none;user-select:none;white-space:nowrap}
+  .afull .h-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:44px;max-width:1180px;margin:0 auto;align-items:start}
+  .afull .h-left{min-width:0}
+  .afull .h-kicker{font-size:11px;letter-spacing:6px;color:#b2584e}
+  .afull .h-kicker span{letter-spacing:2px;color:#7e6a63;margin-left:16px}
+  .afull .h-name{font-family:'SimSun','Noto Serif SC',serif;font-size:clamp(58px,7.6vw,106px);line-height:1.05;letter-spacing:.16em;color:#f3efec;margin:8px 0 8px;text-shadow:0 0 45px rgba(158,39,30,.18)}
+  .afull .h-meta{font-size:11.5px;letter-spacing:2px;color:#867a73}
+  .afull .h-rec{display:flex;align-items:baseline;gap:18px;border-left:2px solid #9f2c24;padding:6px 0 6px 18px;margin:23px 0 20px}
+  .afull .h-rec span{font-family:'Times New Roman',serif;font-size:32px;color:#d3a267;letter-spacing:1px}
+  .afull .h-rec b{font-family:'SimSun','Noto Serif SC',serif;font-weight:400;font-size:24px;letter-spacing:4px;color:#f0e7e0}
+  .afull .h-rec em{font-style:normal;font-size:12px;letter-spacing:4px;color:#b24d42;margin-left:auto}
+  .afull .h-text{font-family:'SimSun','Noto Serif SC',serif;font-size:15px;line-height:2.05;letter-spacing:.4px;color:#b9b0aa;margin:0 0 8px;max-width:620px}
+  .afull .h-side{display:flex;flex-direction:column;align-items:flex-end;padding-top:24px}
+  .afull .h-ledger{width:100%;max-width:370px;background:rgba(15,10,9,.68);border:1px solid rgba(195,151,109,.18);box-shadow:0 18px 60px rgba(0,0,0,.35);padding:15px 17px 11px}
+  .afull .h-ledger-h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.09);font-size:10px;letter-spacing:5px;color:#9d7152}
+  .afull .h-ledger-h em{font-style:normal;font-size:10px;letter-spacing:1px;color:#6f625a}
+  .afull .hl-row{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;min-height:36px;border-bottom:1px solid rgba(255,255,255,.045);font-size:12px;color:#70615a}
+  .afull .hl-no{font-family:'Times New Roman',serif;font-size:13px;color:#7f624b;letter-spacing:1px}
+  .afull .hl-name{color:#938780;letter-spacing:2px}
+  .afull .hl-state{font-style:normal;font-size:10px;letter-spacing:2px}
+  .afull .hl-row.on{background:linear-gradient(90deg,rgba(144,31,25,.25),transparent 90%);color:#f0d8d0;margin:0 -9px;padding:0 9px;border-bottom-color:rgba(186,64,49,.22)}
+  .afull .hl-row.on .hl-no{color:#e3b373}
+  .afull .hl-row.on .hl-name{color:#f2e5dc}
+  .afull .hl-row.on .hl-state{color:#d55644;letter-spacing:3px}
+  .afull .h-stamp{align-self:flex-end;margin-top:17px;border:1px solid rgba(170,56,42,.55);padding:7px 14px 5px;color:rgba(196,84,63,.8);font-family:'SimSun',serif;font-size:15px;letter-spacing:6px;transform:rotate(-4deg);opacity:.85}
+  .afull .h-actions{max-width:1180px;margin:27px auto 0;position:relative}
+  .afull .h-actions-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:11px;letter-spacing:3px;color:#ab5247}
+  .afull .h-actions-h em{font-style:normal;font-size:10px;letter-spacing:1px;color:#74655d}
+  .afull .final-room .fchoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .afull .final-room .fchoice{display:grid;grid-template-columns:15px minmax(0,auto) 1fr;gap:12px;align-items:center;padding:15px 18px;border:1px solid rgba(255,255,255,.085);border-left:2px solid rgba(205,164,111,.18);background:linear-gradient(90deg,rgba(24,17,16,.76),rgba(10,8,8,.50))}
+  .afull .final-room .fchoice:before{content:'';display:block;width:6px;height:6px;background:#5f4840;align-self:center}
+  .afull .final-room .fchoice:hover{border-color:rgba(191,76,56,.58);border-left-color:#b54232;background:linear-gradient(90deg,rgba(60,20,16,.72),rgba(11,8,8,.55))}
+  .afull .final-room .fchoice b{font-size:14px;letter-spacing:2px;min-width:0;color:#e9ded7;white-space:nowrap}
+  .afull .final-room .fchoice span{font-size:11.5px;line-height:1.6;color:#867870}
+  .afull .final-room .fchoice.special{grid-column:1 / -1;border-left-color:#ad8557;background:linear-gradient(90deg,rgba(38,28,16,.75),rgba(11,8,8,.5))}
+  .afull .final-room .fchoice.special b{color:#e2bc83}
+  .afull.final-room .acheck{position:relative;z-index:1}
+  @media (max-width:930px){.afull .h-main{grid-template-columns:1fr;gap:22px}.afull .h-side{align-items:flex-start}.afull .h-ghost{display:none}.afull .final-room .fchoices{grid-template-columns:1fr}.afull .final-room .fchoice.special{grid-column:auto}.afull .handover{padding:24px 18px 28px}.afull .h-name{font-size:56px}.afull .h-ledger{max-width:100%}}
 
   .foot{padding:44px 28px;text-align:center;font-size:10px;color:#241010;letter-spacing:3px;font-family:'Microsoft YaHei',sans-serif}
 </style>
@@ -312,15 +442,14 @@ var ROSTER = [
 var POSTS = [
   /* ===== 门厅：游客可见 ===== */
   {id:'g1', board:'hall', ttl:'【置顶】进门前先看', au:'门房', da:'2024-10-01 09:00', body:
-    '<p>一、不写真实姓名，只写编号。<br>二、看见了什么，出了这个门就忘了。<br>三、不问来路，不问去处。<br>四、不该你碰的东西，别碰。<br>五、想进来找人，先自己占个号。</p>' +
-    '<p>看完再进。做不到的，现在回去还来得及。</p>', rp:[
+    '<p>一、发帖只写编号，不写姓名。<br>二、这里的事，出了门别在外头提。<br>三、不问别人从哪来，也别问去了哪。<br>四、不是你的帖子、你的单子，别碰。<br>五、想进来找人，先自己占个号。</p>', rp:[
     {a:'灰雀', d:'10-01 09:30', b:'记住了'},
     {a:'二两', d:'10-01 10:12', b:'第二条有点难'},
     {a:'门房', d:'10-01 10:40', b:'难也得做'},
     {a:'老秤', d:'10-01 11:02', b:'新人先别急着说话。看看再说'}]},
 
   {id:'g2', board:'hall', ttl:'新来的，先看这条', au:'南风', da:'2024-09-30 22:10', body:
-    '<p>这里叫罪之花。别问为什么叫这名。</p><p>外面的春城杂谈是说话的地方，这里是做事的地方。两边别搅一块儿。</p><p>能看多少看多少。不该你看的，别点。</p>', rp:[
+    '<p>这里叫罪之花。名儿别问，问了我也不说。</p><p>外面那个杂谈是闲唠的，这边说正事。两边的号别混着用。</p><p>没事别乱翻。权限不够的帖子，你点了也看不着。</p>', rp:[
     {a:'小满', d:'09-30 22:40', b:'新人报到'},
     {a:'白纸', d:'09-30 22:56', b:'别报到。看完就走'},
     {a:'南风', d:'09-30 23:08', b:'也没那么吓人。当半个茶馆就行'},
@@ -389,7 +518,7 @@ var POSTS = [
     {a:'过桥', d:'09-27 08:55', b:'那老号还能登？'},
     {a:'老秤', d:'09-27 09:03', b:'外头销了。里头这个没销。密码也没改'},
     {a:'过桥', d:'09-27 09:08', b:'谁啊'},
-    {a:'老秤', d:'09-27 09:15', b:'无名之罪。他在杂谈留过告别帖，题目是“告个别”。密码就取标题的拼音头，后头跟注销那天'},
+    {a:'老秤', d:'09-27 09:15', b:'无名之罪。他在杂谈有个告别帖，叫“告个别”。密码就是标题的拼音开头，后面跟注销那天'},
     {a:'过桥', d:'09-27 09:22', b:'哪天？'},
     {a:'老秤', d:'09-27 09:28', b:'自己翻'},
     {del:1}]},
@@ -438,7 +567,7 @@ var POSTS = [
     {a:'老秤', d:'10-09 18:25', b:'我去了。没有。算了，我再找找'}]},
 
   {id:'i8', board:'affairs', ttl:'【提醒】杂谈找照片那帖，别跟', au:'管理组', da:'2024-10-21 11:30', body:
-    '<p>老周和老王在杂谈那劲儿，你们别去接话。照片的事烂在湖里。谁再传，自己进去解释。</p>', rp:[
+    '<p>老周和老王在杂谈那一摊，你们别去接话。照片的事别在版面上再提。谁往外传，自己来跟我说。</p>', rp:[
     {a:'风起', d:'10-21 11:38', b:'明白'},
     {a:'三巷口', d:'10-21 11:45', b:'我早说了，那个水边的猫太多事'},
     {a:'老肖', d:'10-21 11:51', b:'猫就猫。最近有人盯着，别乱动'},
@@ -455,11 +584,11 @@ var POSTS = [
     {a:'灰雀', d:'10-22 09:55', b:'行吧，我就随口一说'}]},
 
   /* ===== 旧档：仅无名之罪可见 ===== */
-  {id:'w1', board:'archive', restricted:1, ttl:'交接', au:'无名之罪', da:'2019-03-10 23:58', body:'<p>做了九年，够了。</p><p>该给的交了，该留的也留了。东西在老地方，规矩不变。</p><p>后面谁接，自己看名单。</p>', rp:[
+  {id:'w1', board:'archive', restricted:1, ttl:'交接', au:'无名之罪', da:'2019-03-10 23:58', body:'<p>做了九年，够了。</p><p>账本、钥匙、号，都在原来的地方。名单也在里头。谁来接，自己拿。</p><p>别再来问我了。</p>', rp:[
     {a:'管理员', d:'03-10 23:59', b:'收到'},
     {del:1}]},
 
-  {id:'w2', board:'archive', restricted:1, ttl:'【旧档】规矩是给谁看的', au:'无名之罪', da:'2018-07-04 02:11', body:'<p>新来的总问，为什么要这么多规矩。</p><p>没规矩，胆小的人下不去手。</p><p>做熟了就不用规矩了。到那时候，自己就是规矩。</p>', rp:[
+  {id:'w2', board:'archive', restricted:1, ttl:'【旧档】规矩是给谁看的', au:'无名之罪', da:'2018-07-04 02:11', body:'<p>新来的总问，哪来那么多规矩。</p><p>头一回干的人，手抖。心里没底的时候，有个规矩照着念，觉也睡得着。</p><p>干过几年，规矩还在，人就不问了。</p>', rp:[
     {a:'老秤', d:'07-04 07:30', b:'……'},
     {a:'过桥', d:'07-04 08:12', b:'记住了'}]},
 
@@ -638,10 +767,10 @@ var ADMIN_CONVS = [
     {f:'林晓', t:'09-16 20:01', b:'你说她在。可这么多天，连个电话都没有。'},
     {f:'管理员', t:'09-16 20:10', b:'她在这儿挺好的。她说暂时不想见你。'},
     {f:'林晓', t:'09-16 20:31', b:'你让她自己来跟我说。'},
-    {f:'管理员', t:'09-16 21:08', b:'人会在不一样的地方，说不一样的话。一回生二回熟，等真熟了，你就不这么想了。'},
+    {f:'管理员', t:'09-16 21:08', b:'她还没想好怎么见你。人换个地方，话也会变。一回生二回熟，你等她自己想通。'},
     {f:'林晓', t:'09-21 08:40', b:'要是我继续找呢。'},
-    {f:'管理员', t:'09-21 09:22', b:'那我们就继续照顾你。你不必把每件事都弄明白。'},
-    {f:'林晓', t:'09-25 01:33', b:'我好像明白一点了。我不想再这样睡着。'}
+    {f:'管理员', t:'09-21 09:22', b:'你找你的。不过林晓，有些事糊涂点好。'},
+    {f:'林晓', t:'09-25 01:33', b:'我知道了。明天我去派出所。'}
   ]},
   {name:'林念', msgs:[
     {f:'林念', t:'09-10 21:14', b:'我什么时候能回去。'},
@@ -657,7 +786,7 @@ var ADMIN_CONVS = [
   {name:'无名之罪', msgs:[
     {f:'无名之罪', t:'2019-03-10 23:58', b:'做了九年，够了。'},
     {f:'管理员', t:'2019-03-10 23:59', b:'东西都交接好了？'},
-    {f:'无名之罪', t:'2019-03-11 00:01', b:'该给的都给了。东西在原来的地方，规矩不变。'},
+    {f:'无名之罪', t:'2019-03-11 00:01', b:'点过了。东西都在原来的地方，没动。谁来接，谁拿。'},
     {f:'管理员', t:'2019-03-11 00:02', b:'好。后面谁接。'},
     {f:'无名之罪', t:'2019-03-11 00:03', b:'自己看名单。'}
   ]},
@@ -754,54 +883,106 @@ function hasEnoughProof(){
 
 var ADMIN_QS = [
   {
+    lead: '先看这张回执。',
+    ask: '09-15　03　完成。这一项是什么。',
+    hint: '回执上的编号，对的是《器官常备项》，不是名单上的第几号。',
+    ok: function(a){ return a.indexOf('眼角膜') >= 0 || a.indexOf('角膜') >= 0; },
+    echo: '<div class="qquote"><small>九月回执 · 第一行</small>09-15　03　完成</div>' +
+          '<div class="qquote"><small>器官常备项 · 03</small>眼角膜　不看年龄</div>' +
+          '<div class="opnote">回执上的 03，不是 03 号。是眼角膜。</div>'
+  },
+  {
+    lead: '再看抬头。',
+    ask: '第 05 位的家属，在十月那份台账里是什么状态。',
+    hint: '第 05 位是林念。她姐姐叫林晓。翻翻十月那份台账。',
+    ok: function(a){ return a.indexOf('流程中') >= 0 || a === '流程'; },
+    echo: '<div class="qquote"><small>赠予记录 · 05</small>林念　2024-09　赠予成功　家属已知情</div>' +
+          '<div class="qquote"><small>赠予记录 · 06</small>林晓　2024-09　（空）</div>' +
+          '<div class="qquote"><small>十月台账</small>01　已结　·　…　·　06　流程中</div>' +
+          '<div class="opnote">05 的家属，就是 06。她那一栏原本什么都没填。</div>'
+  },
+  {
+    lead: '现在认人。',
     ask: '管理员是谁。',
     hint: '去 2009 年开版那篇旧帖下面找。',
     ok: function(a){ return a.indexOf('张豪') >= 0 || a.indexOf('zhanghao') >= 0; },
     echo: '<div class="qquote"><small>张豪　2009-01-01 09:34</small>占个位。咱春城人自己的地方，以后常来。</div>' +
-          '<div class="opnote">2009 年就在这个坛子里的人。</div>'
+          '<div class="opnote">2009 年 1 月 1 日。他在开版帖下面回了这一句。</div>' +
+          '<div class="qquote"><small>张豪妈妈　2024-09-18 22:03</small>我不要钱。我只要知道我儿子在哪。</div>' +
+          '<div class="opnote">她等了四年。名单上，他是 04 号。</div>'
   },
   {
-    ask: '他填了几号。',
-    hint: '名单上日期最早的那一个。',
+    lead: '回执最下面一行，还有一个名字。',
+    ask: '无名之罪 2019 年就注销了。怎么还在 2024 年的回执上经手。',
+    hint: '翻九月二十七号那条提醒。老秤说过这个号的事。',
     ok: function(a){
-      var n = a.replace(/第|位|号/g, '');
-      return n === '04' || n === '4' || n === '四';
+      return a.indexOf('没注销') >= 0 || a.indexOf('没销') >= 0 || a.indexOf('没有注销') >= 0 ||
+             a.indexOf('号还在') >= 0 || a.indexOf('账号还在') >= 0 || a.indexOf('还在用') >= 0 ||
+             a.indexOf('密码没改') >= 0 || a.indexOf('密码也没改') >= 0 || a.indexOf('里头') >= 0;
     },
-    echo: '<div class="qquote"><small>赠予记录 · 04</small>张豪　2020-07　赠予成功　本人自愿</div>' +
-          '<div class="opnote">编号 04。时间上最早的一个。</div>'
-  },
-  {
-    ask: '9 月 15 号，先完成的是哪一项。',
-    hint: '九月回执第一行。编号是 03。',
-    ok: function(a){ return a.indexOf('眼角膜') >= 0 || a.indexOf('角膜') >= 0 || a === '03' || a === '3'; },
-    echo: '<div class="qquote"><small>九月回执 · 第一行</small>09-15　03　完成</div>' +
-          '<div class="qquote"><small>器官常备项</small>03　眼角膜　不看年龄</div>'
-  },
-  {
-    ask: '谁经的手。',
-    hint: '九月回执最下面一行。',
-    ok: function(a){ return a.indexOf('无名之罪') >= 0 || a.indexOf('wumingzhizui') >= 0; },
     echo: '<div class="qquote"><small>九月回执</small>经手：无名之罪</div>' +
-          '<div class="opnote">2019 年 3 月 10 日。他在旧档里说：做了九年，够了。</div>'
+          '<div class="qquote"><small>旧档　2019-03-10 23:58</small>做了九年，够了。</div>' +
+          '<div class="qquote"><small>【提醒】2024-09-27 09:03</small>外头销了。里头这个没销。密码也没改。</div>' +
+          '<div class="opnote">注销的只是外头的名字。这个号还在，能登，能签字。</div>'
+  },
+  {
+    lead: '最后，认你自己。',
+    ask: '经手人这一栏，下一笔写谁。',
+    hint: '你从一进门，就用着这个名字。',
+    ok: function(a){ return a === '何陌' || a === '我' || a === '本人' || a === '自己' || a === '我自己' || a === '何陌我'; },
+    echo: '<div class="qquote"><small>九月回执</small>经手：无名之罪</div>' +
+          '<div class="qquote"><small>旧档　2019-03-10 23:58</small>做了九年，够了。</div>' +
+          '<div class="qquote"><small>新回执</small>经手：何陌</div>' +
+          '<div class="opnote">2019 年 3 月 10 日，他在春城杂谈注销。经手人这一栏，空到今天。</div>'
   }
 ];
 
+function renderAdminCheckNeed(){
+  setPageDark(26);
+  var d = document.getElementById('afull');
+  if (!d) return;
+  var rows = [
+    ['九月回执', !!GameState.seenReceipt],
+    ['器官常备项', !!GameState.seenOrgans],
+    ['赠予记录', !!GameState.seenRoster],
+    ['清水湖的照片', hasSeenPost('h13')]
+  ];
+  var list = rows.map(function(x){
+    return '<div>' + x[0] + '　' + (x[1] ? '已找到' : '还缺') + '</div>';
+  }).join('');
+  d.className = 'afull final-room qstep-0';
+  d.innerHTML =
+    '<div class="afull-top">' +
+      '<div class="afull-brand">交接确认</div>' +
+      '<div class="afull-actions">' +
+        '<span onclick="renderAdminConsole()">返回管理员</span>' +
+        '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+        '<span onclick="exitToForumFromAdmin()">回春城杂谈</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="acheck">' +
+      '<div class="aqstep">交 接 前　·　案 卷 还 不 全</div>' +
+      '<div class="aqlead">少一样，这笔账就对不上。</div>' +
+      '<div class="qquote">' + list + '</div>' +
+      '<div class="opline"><button class="aqbtn" onclick="renderAdminConsole()">回 管 理 员</button></div>' +
+    '</div>';
+}
+
 function openAdminCheck(){
-  if (GameState.adminCheckDone && GameState.adminCheckRevision === 2) { renderFinale(); return; }
+  if (GameState.adminCheckDone && GameState.adminCheckRevision === 6) { renderFinale(); return; }
   if (GameState.adminCheckDone) {
     GameState.adminCheckDone = false;
     GameState.adminCheckStep = 0;
     GameState.adminCheckFail = 0;
     GameState.adminCheckRevision = 0;
-    GameState.endingsSeen = [];
     GameState.ending = null;
     GameState.lightFull = false;
     saveGame();
   }
+  if (!hasEnoughProof()) { renderAdminCheckNeed(); return; }
   if (typeof GameState.adminCheckStep !== 'number') GameState.adminCheckStep = 0;
   renderAdminQuestion();
 }
-
 function renderAdminQuestion(){
   var idx = GameState.adminCheckStep || 0;
   if (idx >= ADMIN_QS.length) {
@@ -811,6 +992,7 @@ function renderAdminQuestion(){
   setPageDark(26);
   var d = document.getElementById('afull');
   if (!d) return;
+  d.className = 'afull final-room qstep-' + idx;
   d.innerHTML =
     '<div class="afull-top">' +
       '<div class="afull-brand">交接确认</div>' +
@@ -820,7 +1002,8 @@ function renderAdminQuestion(){
       '</div>' +
     '</div>' +
     '<div class="acheck">' +
-      '<div class="aqstep">第 ' + (idx + 1) + ' 问　/　共 4 问</div>' +
+      '<div class="aqstep">第 ' + (idx + 1) + ' 问　/　共 ' + ADMIN_QS.length + ' 问</div>' +
+      '<div class="aqlead">' + q.lead + '</div>' +
       '<div class="aqask">' + q.ask + '</div>' +
       '<div class="aqline">' +
         '<input id="aqin" autocomplete="off">' +
@@ -859,6 +1042,7 @@ function renderAdminEcho(idx){
   setPageDark(26);
   var d = document.getElementById('afull');
   if (!d) return;
+  d.className = 'afull final-room qstep-' + idx;
   d.innerHTML =
     '<div class="afull-top">' +
       '<div class="afull-brand">交接确认</div>' +
@@ -868,7 +1052,8 @@ function renderAdminEcho(idx){
       '</div>' +
     '</div>' +
     '<div class="acheck">' +
-      '<div class="aqstep">第 ' + (idx + 1) + ' 问　/　共 4 问</div>' +
+      '<div class="aqstep">第 ' + (idx + 1) + ' 问　/　共 ' + ADMIN_QS.length + ' 问　·　已 记 录</div>' +
+      '<div class="aqlead">' + q.lead + '</div>' +
       '<div class="aqask">' + q.ask + '</div>' +
       q.echo +
       '<div class="opline">' +
@@ -885,7 +1070,7 @@ function nextAdminQuestion(){
   if (GameState.adminCheckStep >= ADMIN_QS.length) {
     GameState.adminCheckStep = ADMIN_QS.length;
     GameState.adminCheckDone = true;
-    GameState.adminCheckRevision = 2;
+    GameState.adminCheckRevision = 6;
     saveGame();
     renderFinale();
     return;
@@ -898,7 +1083,17 @@ function renderFinale(){
   setPageDark(27);
   var d = document.getElementById('afull');
   if (!d) return;
+  d.className = 'afull final-room';
   var trail = hasZhangHaoTrail();
+  var ledger = '';
+  ['01','02','03','04','05','06'].forEach(function(n){
+    var on = n === '06';
+    ledger += '<div class="hl-row' + (on ? ' on' : '') + '">' +
+      '<span class="hl-no">' + n + '</span>' +
+      '<span class="hl-name">' + (on ? '林晓' : '') + '</span>' +
+      '<em class="hl-state">' + (on ? '流程中' : '已结') + '</em>' +
+      '</div>';
+  });
   d.innerHTML =
     '<div class="afull-top">' +
       '<div class="afull-brand">管理员系统</div>' +
@@ -907,118 +1102,42 @@ function renderFinale(){
         '<span onclick="closeAdminConsole()">返回罪之花</span>' +
       '</div>' +
     '</div>' +
-    '<div class="finale">' +
-      '<div class="feyebrow">交 接 确 认　·　4 / 4</div>' +
-      '<div class="fname">张豪</div>' +
-      '<div class="frec"><b>06　林晓</b>　<span>流程中</span></div>' +
-      '<div class="fmut">最早的那个。2009 年 1 月 1 日，春城杂谈开版时，他就在了。2020 年，他把自己写进了名单。<br>' +
-        '她不是不要你。她去找林念，一个人走进来，没走出去。<br>' +
-        '现在这个号在你手里。按规矩，接号的人，也得先把自己写在名单上。</div>' +
-      '<div class="fchoices">' +
-        '<div class="fchoice" onclick="openAction(\'flow\')"><b>01　办结第 06 位</b><span>流程走完，就能回去。</span></div>' +
-        '<div class="fchoice" onclick="openAction(\'erase\')"><b>02　删除第 06 位</b><span>把这一行从名单里删掉。</span></div>' +
-        '<div class="fchoice" onclick="openAction(\'seventh\')"><b>03　新增 07</b><span>补一位。名字要自己写。</span></div>' +
-        '<div class="fchoice" onclick="openAction(\'light\')"><b>04　发布回执</b><span>把名单、回执和照片发到春城杂谈。</span></div>' +
-        '<div class="fchoice" onclick="openAction(\'back\')"><b>05　关闭这个号</b><span>退出去，什么都不改。</span></div>' +
-        (trail ? '<div class="fchoice special" onclick="openAction(\'home\')"><b>回 04 号的家</b><span>用这个号，回张豪妈妈一句。</span></div>' : '') +
+    '<div class="handover">' +
+      '<div class="h-ghost" aria-hidden="true">交接</div>' +
+      '<div class="h-main">' +
+        '<div class="h-left">' +
+          '<div class="h-kicker">交 接 确 认<span>' + ADMIN_QS.length + ' / ' + ADMIN_QS.length + '</span></div>' +
+          '<div class="h-name">张豪</div>' +
+          '<div class="h-meta">管理员　·　编号 04　·　2009 年入坛　·　2020 年入册</div>' +
+          '<div class="h-rec"><span>06</span><b>林晓</b><em>流程中</em></div>' +
+          '<p class="h-text">2009 年 1 月 1 日，春城杂谈开版时，他就在了。2020 年，他把自己写进了名单。</p>' +
+          '<p class="h-text">她去找林念，一个人来的。进来以后，就没再出去。</p>' +
+          '<p class="h-text">现在这个号在你手里。你想拿它怎么办。</p>' +
+        '</div>' +
+        '<div class="h-side">' +
+          '<div class="h-ledger">' +
+            '<div class="h-ledger-h"><span>名 单</span><em>共 6 位</em></div>' +
+            ledger +
+          '</div>' +
+          '<div class="h-stamp">待 接 手</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="h-actions">' +
+        '<div class="h-actions-h"><span>处理第 06 位</span><em>点了就生效</em></div>' +
+        '<div class="fchoices">' +
+          '<div class="fchoice" onclick="showEnding(\'flow\')"><b>01　办结第 06 位</b><span>流程走完，就能回去。</span></div>' +
+          '<div class="fchoice" onclick="showEnding(\'erase\')"><b>02　删除第 06 位</b><span>把这一行从名单里删掉。</span></div>' +
+          '<div class="fchoice" onclick="openAction(\'light\')"><b>03　发布回执</b><span>把名单、回执和照片发到春城杂谈。</span></div>' +
+          (trail ? '<div class="fchoice special" onclick="showEnding(\'home\')"><b>回 04 号的家</b><span>用这个号，回张豪妈妈一句。</span></div>' : '') +
+        '</div>' +
       '</div>' +
     '</div>';
   window.scrollTo(0,0);
 }
 
-function adminActionShell(inner){
-  return '<div class="afull-top">' +
-      '<div class="afull-brand">管理员系统</div>' +
-      '<div class="afull-actions">' +
-        '<span onclick="renderFinale()">返回名单</span>' +
-        '<span onclick="closeAdminConsole()">返回罪之花</span>' +
-      '</div>' +
-    '</div>' +
-    '<div class="acheck">' + inner + '</div>';
-}
-
 function openAction(kind){
-  if (kind === 'seventh') { renderSeventhForm(); return; }
   if (kind === 'light') { renderLightForm(); return; }
-  var inner = '';
-  if (kind === 'flow') {
-    inner =
-      '<div class="aqstep">操作 · 06 → 办结</div>' +
-      '<div class="aqask">办结第 06 位？</div>' +
-      '<div class="qquote"><small>林念　09-10 21:14</small>我什么时候能回去。</div>' +
-      '<div class="qquote"><small>管理员　09-10 21:30</small>等流程走完。</div>' +
-      '<div class="opnote">流程走完，就能回去。</div>' +
-      '<div class="opline">' +
-        '<button class="aqbtn" onclick="showEnding(\'flow\')">确 认 办 结</button>' +
-        '<button class="aqbtn ghost" onclick="renderFinale()">再想想</button>' +
-      '</div>';
-  } else if (kind === 'erase') {
-    inner =
-      '<div class="aqstep">操作 · 06 → 删除</div>' +
-      '<div class="aqask">删掉 06 这一行？</div>' +
-      '<div class="frec"><b>06　林晓</b>　<span>流程中</span></div>' +
-      '<div class="opnote">记录会从名单里移除。春城杂谈里也再也搜不到她。</div>' +
-      '<div class="opline">' +
-        '<button class="aqbtn" onclick="showEnding(\'erase\')">确 认 删 除</button>' +
-        '<button class="aqbtn ghost" onclick="renderFinale()">再想想</button>' +
-      '</div>';
-  } else if (kind === 'back') {
-    inner =
-      '<div class="aqstep">操作 · 退出</div>' +
-      '<div class="aqask">关掉管理员系统？</div>' +
-      '<div class="opnote">你退出以后，06 那一行会一直留在“流程中”。</div>' +
-      '<div class="opline">' +
-        '<button class="aqbtn" onclick="showEnding(\'back\')">退 出</button>' +
-        '<button class="aqbtn ghost" onclick="renderFinale()">再看看名单</button>' +
-      '</div>';
-  } else if (kind === 'home') {
-    if (!hasZhangHaoTrail()) return;
-    inner =
-      '<div class="aqstep">操作 · 回帖</div>' +
-      '<div class="aqask">回张豪妈妈一句。</div>' +
-      '<div class="qquote"><small>张豪妈妈　2024-09-18 20:13</small>张豪，妈还在找你。</div>' +
-      '<div class="opnote">用管理员的号。发出去，她就会知道。</div>' +
-      '<div class="replypreview">他还在。他就是管理员。</div>' +
-      '<div class="opline">' +
-        '<button class="aqbtn" onclick="showEnding(\'home\')">发 出 去</button>' +
-        '<button class="aqbtn ghost" onclick="renderFinale()">再想想</button>' +
-      '</div>';
-  } else { return; }
-  setPageDark(26);
-  var d = document.getElementById('afull');
-  if (!d) return;
-  d.innerHTML = adminActionShell(inner);
-}
-
-function renderSeventhForm(){
-  setPageDark(26);
-  var d = document.getElementById('afull');
-  if (!d) return;
-  d.innerHTML = adminActionShell(
-    '<div class="aqstep">操作 · 新增 07</div>' +
-    '<div class="aqask">在 07 后面，写下名字。</div>' +
-    '<div class="opnote">名单上还空着一行。接号的人，得先把自己写在上面。</div>' +
-    '<div class="aqline">' +
-      '<input id="a7name" placeholder="姓名" autocomplete="off">' +
-      '<button class="aqbtn" onclick="submitSeventh()">写 上</button>' +
-    '</div>' +
-    '<div class="aqerr" id="a7err"></div>' +
-    '<div class="opline"><button class="aqbtn ghost" onclick="renderFinale()">再想想</button></div>'
-  );
-  var inp = document.getElementById('a7name');
-  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') submitSeventh(); });
-  inp.focus();
-}
-
-function submitSeventh(){
-  var nm = normAnswer(document.getElementById('a7name').value);
-  if (nm === '何陌') {
-    showEnding('seventh');
-    return;
-  }
-  document.getElementById('a7err').textContent = nm
-    ? '不对。07 上只会留一个人的名字。那是你的名字。'
-    : '空着不算。';
+  if (kind === 'flow' || kind === 'erase' || kind === 'home') showEnding(kind);
 }
 
 function lightItems(){
@@ -1035,24 +1154,75 @@ function renderLightForm(){
   setPageDark(26);
   var d = document.getElementById('afull');
   if (!d) return;
+  d.className = 'afull evidence-room';
   var items = lightItems();
-  var h = '<div class="aqstep">操作 · 发布</div>' +
-    '<div class="aqask">把东西发到春城杂谈。</div>' +
-    '<div class="opnote">你手里有几样，就发几样。管理员能删帖，别人手里的截图不能。</div>' +
-    '<div class="evi-list">';
+  var files = '';
   items.forEach(function(it, i){
     if (it.ok) {
-      h += '<label class="evi"><input type="checkbox" id="evi' + i + '" checked> ' + it.name + '</label>';
+      files += '<label class="evfile" for="evi' + i + '">' +
+        '<input type="checkbox" id="evi' + i + '" checked onchange="eviCountUpdate()">' +
+        '<span class="evtick"></span>' +
+        '<span class="evidx">0' + (i + 1) + '</span>' +
+        '<span class="evname">' + it.name + '</span>' +
+        '<span class="evstate">随帖公开</span>' +
+        '</label>';
     } else {
-      h += '<div class="evi lost">· ' + it.name + '　没找到</div>';
+      files += '<div class="evfile lost">' +
+        '<span class="evtick"></span>' +
+        '<span class="evidx">0' + (i + 1) + '</span>' +
+        '<span class="evname">' + it.name + '</span>' +
+        '<span class="evstate">没找到</span>' +
+        '</div>';
     }
   });
-  h += '</div>' +
-    '<div class="opline">' +
-      '<button class="aqbtn" onclick="submitLight()">发 出 去</button>' +
-      '<button class="aqbtn ghost" onclick="renderFinale()">再想想</button>' +
+  d.innerHTML =
+    '<div class="afull-top">' +
+      '<div class="afull-brand">管理员系统</div>' +
+      '<div class="afull-actions">' +
+        '<span onclick="renderFinale()">返回名单</span>' +
+        '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="evroom">' +
+      '<div class="evhead">' +
+        '<div class="evkicker">发 新 帖　·　管 理 员 账 号</div>' +
+        '<div class="evtitle">把东西发到春城杂谈。</div>' +
+        '<div class="evsub">你手里有几样，就发几样。管理员能删帖，别人手里的截图不能。</div>' +
+      '</div>' +
+      '<div class="evsheet">' +
+        '<article class="evpost">' +
+          '<div class="evpost-top">' +
+            '<span class="evavatar">管</span>' +
+            '<span class="evpost-who"><b>管理员</b><em>春城杂谈 › 休闲茶座</em></span>' +
+            '<span class="evdraft">待 发 布</span>' +
+          '</div>' +
+          '<div class="evsubject"><span>标题</span><b>看看这个</b></div>' +
+          '<div class="evbody">' +
+            '<p>这些是罪之花里面拿出来的东西。</p>' +
+            '<p>我女朋友在第六位。我不知道还能信谁。</p>' +
+            '<p>你们自己看。</p>' +
+          '</div>' +
+          '<div class="evnotice">发出去以后，这个号会没。</div>' +
+        '</article>' +
+        '<aside class="evfiles">' +
+          '<div class="evfiles-head"><span>证 据 附 件</span><em id="eviCount">' + items.filter(function(x){ return x.ok; }).length + ' / ' + items.length + '</em></div>' +
+          files +
+          '<div class="evfiles-foot">管理员能删帖，别人手里的截图不能。</div>' +
+        '</aside>' +
+      '</div>' +
+      '<div class="evbarops">' +
+        '<button class="evissue" onclick="submitLight()">发 出 去</button>' +
+        '<button class="evghost" onclick="renderFinale()">再想想</button>' +
+      '</div>' +
     '</div>';
-  d.innerHTML = adminActionShell(h);
+}
+
+function eviCountUpdate(){
+  var count = 0;
+  var all = document.querySelectorAll('.evfile input[type=checkbox]');
+  for (var i = 0; i < all.length; i++) if (all[i].checked) count++;
+  var el = document.getElementById('eviCount');
+  if (el) el.textContent = count + ' / 5';
 }
 
 function submitLight(){
@@ -1067,124 +1237,732 @@ function submitLight(){
   showEnding('light');
 }
 
-function showEnding(kind){
-  var title = '';
-  var body = '';
-  if (kind === 'flow') {
-    title = '走完流程';
-    body =
-      '<p class="endp">系统只回了一个字：<em>好。</em></p>' +
-      '<p class="endp"><em>06　林晓　赠予成功　家属已知情</em></p>' +
-      '<p class="endp">你盯着那行字，看了很久。</p>' +
-      '<p class="endp">她不是不要你。她去找姐姐，一个人走进来。没走出去。</p>' +
-      '<p class="endp">最后那一步，是你替她走完的。</p>' +
-      '<p class="endp">经手人一栏慢慢浮出你的名字：何陌。</p>' +
-      '<p class="endp">窗外天快亮了。春城杂谈里，2009 年的开版帖还挂着。</p>' +
-      '<p class="endp">张豪在下面回：占个位。咱春城人自己的地方，以后常来。</p>' +
-      '<p class="endp">以后常来。</p>';
-  } else if (kind === 'erase') {
-    title = '把她划掉';
-    body =
-      '<p class="endp"><em>已删除。</em></p>' +
-      '<p class="endp">名单上少了一行。06 空了。春城杂谈里也再也搜不到“林晓”。</p>' +
-      '<p class="endp">你在电脑前坐到天亮。第二天早上，手机响了一声。</p>' +
-      '<p class="endp">屏幕上是她的名字。</p>' +
-      '<p class="endp"><em>“你在哪。”</em></p>' +
-      '<p class="endp">你按了回拨。响了两声，她接了。</p>' +
-      '<p class="endp">“何陌。”</p>' +
-      '<p class="endp">她先叫了你的名字。声音很哑，像很久没喝水。</p>' +
-      '<p class="endp">你嗓子发紧，憋了半天：“……吃饭了没。”</p>' +
-      '<p class="endp">“没。”</p>' +
-      '<p class="endp">“我下去买。”</p>' +
-      '<p class="endp">你后来又知道了许多事。但那一刻，你只知道她还活着。</p>';
-  } else if (kind === 'seventh') {
-    title = '第七位';
-    body =
-      '<p class="endp">你在 07 后面写下自己的名字。</p>' +
-      '<p class="endp">何陌。自愿。</p>' +
-      '<p class="endp">系统没有问你为什么。</p>' +
-      '<p class="endp">“何陌，别一个人来。”林晓在最后一篇博客里这么写过。</p>' +
-      '<p class="endp">你来了。还是一个人。</p>' +
-      '<p class="endp">管理员交接完成。06 那一行，从此一直停在“流程中”。</p>' +
-      '<p class="endp">你每天点开名单，看见她。她不知道你在。</p>' +
-      '<p class="endp">你也没能进去看她一眼。</p>' +
-      '<p class="endp">只隔着一个数字。</p>';
-  } else if (kind === 'light') {
-    title = '把灯打开';
-    if (GameState.lightFull) {
-      body =
-        '<p class="endp">你把名单、九月回执、器官常备项、清水湖的照片，还有管理员对话，一起发到了春城杂谈。</p>' +
-        '<p class="endp">用管理员的号。标题只写了三个字：<em>看看这个。</em></p>' +
-        '<p class="endp">帖子没被删。</p>' +
-        '<p class="endp">二十分钟，回复过了百。有人截图，有人报警，有人认出照片里那辆银灰色的车。</p>' +
-        '<p class="endp">当天夜里，罪之花登不上了。</p>' +
-        '<p class="endp">三天后，有人打电话让你去认一样东西。</p>' +
-        '<p class="endp">是林晓的手机。壳后面还夹着你给她买的那张地铁票。8 月 15 日，单程。</p>' +
-        '<p class="endp">你终于知道她为什么没回来。也终于有人和你一起知道了。</p>';
-    } else {
-      title = '把灯打开（没亮）';
-      body =
-        '<p class="endp">你把手上的东西都发了出去。</p>' +
-        '<p class="endp">三分钟后，帖子没了。和之前那张照片一样。</p>' +
-        '<p class="endp">没有人看见。你只多了一个被注销的号。</p>' +
-        '<p class="endp">管理员系统还开着。06 那一行还停在原处。</p>' +
-        '<p class="endp">你关掉电脑。屏幕黑下去之前，你看见自己的脸。</p>';
+var ENDING_ORDER = ['flow', 'erase', 'light', 'home'];
+
+function endingTitle(kind){
+  if (kind === 'light') return GameState.lightFull ? '把灯打开' : '把灯打开（没亮）';
+  return ({flow:'走完流程', erase:'把她划掉', home:'回家'})[kind] || '';
+}
+
+function endingSeenCount(){
+  if (!Array.isArray(GameState.endingsSeen)) return 0;
+  return ENDING_ORDER.filter(function(k){ return GameState.endingsSeen.indexOf(k) >= 0; }).length;
+}
+
+function endingPages(kind){
+  if (kind === 'flow') return [
+    { head: '十一月四日　零点十五',
+      body:
+        '<p>鼠标停在“办结”上。我点下去的时候，屋檐还在滴水。</p>' +
+        '<p>页面没有立刻动。机箱的风扇响了两声，又低下去。过了两三秒，屏幕中间跳出一行字：操作成功。</p>' +
+        '<p class="sys">06　林晓　赠予成功　经手人　何陌</p>' +
+        '<p>下面还有一行小字：<span class="esoft">流程走完，就能回去。</span></p>' +
+        '<p>我把“回去”两个字看了两遍。她的名字夹在一张表格里，用的是和别人一样的宋体。没有人问我是不是家属，也没有人让我再看一眼。</p>'
+    },
+    { head: '零点四十六',
+      body:
+        '<p>我拨了林晓的电话。分手以后，这个号码我还是背得出来。响到第二声，电话就通了。</p>' +
+        '<p>听筒里传来一点床板的响动。然后她问：“谁。”</p>' +
+        '<p>“是我。”</p>' +
+        '<p>那边静了一会儿。她的呼吸贴着话筒，比平常快。我问：“你在哪。”</p>' +
+        '<p>门那边有个男人喊了一声，很短，我没听清。她说“知道了”，电话就断了。</p>' +
+        '<p>我再打过去，关机。屏幕上的通话时长停在三秒。</p>'
+    },
+    { head: '十一月五日　上午',
+      body:
+        '<p>第二天上午十点多我才醒。手机里有一条银行短信：入账五万元，摘要写“慰问金”。</p>' +
+        '<p>我没动那笔钱。中午下楼吃面，路过北关街口，看见林晓以前常去的水果店在清仓。喇叭翻来覆去地念“最后一天”。我站了一会儿，买了一兜橘子。收钱的老太太问，好久没见你对象了。</p>' +
+        '<p>我说，她出差。</p>'
+    },
+    { head: '十一月五日　傍晚',
+      body:
+        '<p>傍晚我回了一趟北关街。门禁卡还在我钱包的夹层里，刷得开。屋里比外头冷。窗帘拉着，桌上的玻璃杯里有半杯水，杯底积了一圈水垢。冰箱里那盒鸡蛋果然过期了。</p>' +
+        '<p>衣柜空了一半。她把灰外套带走了，留下两件洗旧的T恤，一件是我买给她的。阳台的晾衣杆上还夹着一个空衣架，风吹得它一下一下敲墙。</p>' +
+        '<p>我在床边坐了一会儿。她把要带走的东西收得很干净。门口鞋柜上还有一张超市小票，八月十四号，买了一盒牛奶和一袋速冻饺子。</p>' +
+        '<p>我拿走了那张小票。锁门的时候，我想起去年夏天，她收拾好箱子，站在门口跟我说“我们分开吧”。我正在回工作群的消息，只回了她一个“嗯”。</p>'
+    },
+    { head: '十一月六日　夜',
+      body:
+        '<p>晚上，我登进罪之花。门厅多了一个置顶，叫《十一月值班表》。老秤在最上面。最后一行添了我的名字：何陌。</p>' +
+        '<p>管理员系统里也多了一条消息，发信人那一栏是空的：<span class="esoft">下月两个人，地方照旧，回执随做随打。</span></p>' +
+        '<p>底下有两个按钮，接受，稍后再说。</p>' +
+        '<p>我点了接受。屏幕上方弹出一句：已安排。</p>' +
+        '<p>我坐着看了一会儿，才把鼠标移开。</p>'
+    },
+    { head: '十一月八日　旧市场',
+      body:
+        '<p>我去旧市场吃面。门口的大铝盆还在冒热气。邻桌两个女人在说话，其中一个压低了声音：“五号楼东户那个姑娘，听说跟人跑了。”另一个说：“她妹妹也不见了。”</p>' +
+        '<p>我低头吃面，没搭腔。她们吃完走了，我又坐了一会儿才起来。</p>' +
+        '<p>回办公室，我把那张超市小票压在显示器底下。她买的是三鲜馅的速冻饺子。</p>'
+    },
+    { head: '十一月九日　夜',
+      body:
+        '<p>灰雀给我发私信。她说，有个新来的号又在杂谈问第五位，问得很细，连五号楼东户都打听过了。</p>' +
+        '<p>我点进那个帖子。发帖的叫“小雨”，注册时间是昨天。她话不多，只在每一楼底下挨个问：有没有见过我姐姐。</p>' +
+        '<p>我在回复框里打了两个字：删了。发出去，帖子底下就多了一行“该回复已被管理员删除”。</p>' +
+        '<p>灰雀又发来一条：你回得不对。这种事不用留字。</p>' +
+        '<p>她教了我一句以前他们常回的。我照着复制了一遍：</p>' +
+        '<p class="sys">“她还在。她好好的。只是现在不方便见你。”</p>' +
+        '<p>发完，我把小雨的主题帖锁了。</p>'
+    },
+    { head: '十一月二十一日　夜',
+      body:
+        '<p>天气冷下来以后，值班表上开始出现我负责的号。</p>' +
+        '<p>第一次，我只改回执。医院回来的单子上，编号、时间、经手人、状态，每一项都列着。我把“何陌”两个字填进去。</p>' +
+        '<p>系统回了一条：收到。</p>' +
+        '<p>那天晚上我梦见林晓站在楼道里。她穿着那件灰外套，手里提着个塑料袋。她像是要跟我说什么，我没有听清。</p>' +
+        '<p>醒来时天还没亮，手机屏幕亮着，是一条推送：“十一月已结六位。”</p>'
+    },
+    { head: '十二月　雨夹雪',
+      body:
+        '<p>我没有再去看林晓的博客。她的最后更新停在九月二十五号，点开还是那篇《二三四点》。我把网址从收藏夹里删了。过了两天，又恢复出来。</p>' +
+        '<p>晚上我照例开了春城杂谈。开版帖还挂在第一页，张豪在二零零九年回的那句话也还在：</p>' +
+        '<p class="sys">占个位。咱春城人自己的地方，以后常来。</p>' +
+        '<p>我盯着那行字看了一会儿，把电脑关了。</p>'
     }
-  } else if (kind === 'back') {
-    title = '回去';
-    body =
-      '<p class="endp">你关掉了管理员系统。</p>' +
-      '<p class="endp">浏览器回到春城杂谈首页。置顶帖还在，聊猫的还在，面馆的还在。</p>' +
-      '<p class="endp">你终于知道她为什么走了。</p>' +
-      '<p class="endp">她不是不要你。她去找林念，一个人进了那个地方。</p>' +
-      '<p class="endp">第六位。林晓。流程中。</p>' +
-      '<p class="endp">你知道，可你什么也没改。</p>' +
-      '<p class="endp">今晚没有新帖。</p>' +
-      '<p class="endp">手机里还留着她的号码。你没拨。</p>';
-  } else if (kind === 'home') {
-    if (!hasZhangHaoTrail()) return;
-    title = '回家';
-    body =
-      '<p class="endp">你点开张豪妈妈的帖子，用管理员的号回了一句：</p>' +
-      '<p class="endp"><em>他还在。他就是管理员。</em></p>' +
-      '<p class="endp">发出去以后，管理员账号第一次自己下线了。</p>' +
-      '<p class="endp">那天夜里，张豪妈妈的帖子被顶起来三次。她只回了一句：<br>“你叫他回来。”</p>' +
-      '<p class="endp">第二天，名单上的 04 号空了。</p>' +
-      '<p class="endp">有人说，在五号楼楼下见过张豪。瘦了，在吃一碗面。吃完，他把钱压在碗底下走了。</p>' +
-      '<p class="endp">06 那一行还写着：流程中。</p>' +
-      '<p class="endp">你退出账号。手机里还留着林晓的号码，这次没删。</p>';
-  } else {
-    return;
+  ];
+
+  if (kind === 'erase') return [
+    { head: '十一月四日　零点四十',
+      body:
+        '<p>“确定删除？”</p>' +
+        '<p>我点了确定。页面上剩一个小小的圆一直在转。几秒以后，名单从上往下重新排了一遍，原来 06 那一行没了，只在空出来的地方留着一道浅灰的表格线。</p>' +
+        '<p>没有提示音。屏幕上方出来四个字：已删除。</p>' +
+        '<p>我又刷新了一次。在搜索框里打“林晓”，跳出来的只有“未找到相关用户”。</p>'
+    },
+    { head: '早上六点四十',
+      body:
+        '<p>我趴在桌上睡了一会儿。手机响的时候，窗外还黑着。屏幕上的名字是林晓。</p>' +
+        '<p>接了以后，我们两个都没说话。她那边有风声，有车开过的声音，还有人在远处喊“豆浆好了”。她呼吸得很轻。过了很久，她问：“你在哪。”</p>' +
+        '<p>“在家。”</p>' +
+        '<p>“我能在你楼下站一会儿吗。”</p>' +
+        '<p>我披了件外套就往下跑。楼道里的声控灯一层一层亮起来。她站在北关街口的路灯下面，灰外套的拉链没拉，头发长到了耳朵下面，脸瘦得下巴都尖了。</p>' +
+        '<p>看到我，她把手机往兜里一塞，说：“我把饭卡落在你那儿了。”</p>' +
+        '<p>她跟我上楼。门口那双拖鞋还在原来的位置。她低头看了一会儿，才把脚伸进去。</p>'
+    },
+    { head: '十点　旧市场',
+      body:
+        '<p>我们去了旧市场那家没有招牌的面馆。老板刚把汤锅端出来，门口的大铝盆里热气一层一层往上冒。她点了牛肉面，多要了一份香菜。</p>' +
+        '<p>面端上来，她喝了两口汤，才慢慢开始吃。她以前吃饭很快，常说我老催她。现在她吃一口就停一下，好像要听一听后厨有没有动静。</p>' +
+        '<p>我看着她吃。汤滴到桌上，她拿纸擦了。</p>' +
+        '<p>面吃到一半，她放下筷子。</p>' +
+        '<p>“我妹还在里面。”</p>'
+    },
+    { head: '十一点　派出所',
+      body:
+        '<p>“里面”是哪儿，我们没有一个人说清楚。</p>' +
+        '<p>九点多，我带她去了派出所。接警的民警很年轻，问我们是什么关系。我说家属。他抬头看了我一眼，没再问。</p>' +
+        '<p>林晓把经过说了一遍：八月十五号，林念说去清平见一个同学，之后没回来。九月十一号，有人用她的手机给她发过一条消息。她照着找过去，去了五号楼。后来的事情她说得很慢，中间停下来喝了两次水。</p>' +
+        '<p>民警把她说过的名字记在本子上。写到“林念”的时候，他问：哪个念。</p>' +
+        '<p>林晓说：上面一个今，下面一个心。</p>' +
+        '<p>我们在派出所坐到中午。他让我们先回去，说会联系刑侦支队。</p>'
+    },
+    { head: '十一月六日　下午',
+      body:
+        '<p>林晓原来的房子已经退了。我让她先住我这儿。她睡卧室，我睡沙发。</p>' +
+        '<p>进屋以后，她把门关了很久。出来的时候，手里捏着我放在茶几上的那张水电费单子。</p>' +
+        '<p>“下个月我把钱给你。”她说。</p>' +
+        '<p>“不用。”</p>' +
+        '<p>“要的。”</p>' +
+        '<p>那天晚上她洗澡洗了很久。穿着单衣出来时，我看见了，腰右边有一条新刀口。不长，结的痂已经掉了。她看见我在看，就把衣服往下拽了拽。</p>' +
+        '<p>“是什么？”我问。</p>' +
+        '<p>“不知道。”</p>'
+    },
+    { head: '十一月六日　夜',
+      body:
+        '<p>夜里她没睡，问我：“他们把 06 删了，派出所能查到我这个人吗？”</p>' +
+        '<p>我说不知道。</p>' +
+        '<p>她说她在里头的时候，没人叫过她的名字。他们只叫 06。她一开始还应，后来就不应了。他们说流程走完就能回去。</p>' +
+        '<p>“我信了。”她说。</p>' +
+        '<p>我没问她是怎么出来的。她说到那里就不说了。</p>'
+    },
+    { head: '十一月七日　医院',
+      body:
+        '<p>第二天我请了假，陪她去医院。B超室的灯很白。她躺在床上一句话也没说。医生把探头挪了三次，最后问：以前做过肾脏手术吗。</p>' +
+        '<p>她说不知道。</p>' +
+        '<p>医生把报告递给我。上面写着：右肾未显示。</p>' +
+        '<p>回来的公交车上，她靠着窗睡了一会儿。到站时她睁开眼，问我：“报告呢。”</p>' +
+        '<p>我从口袋里拿出来递给她。她低头看了很久，说：“少就少了吧。”</p>' +
+        '<p>我不知道怎么回答。</p>'
+    },
+    { head: '十一月十四日　夜',
+      body:
+        '<p>她在抽屉里翻出一个旧钱包，把里面的东西倒在茶几上。一张公交卡，一只口红，一张已经过了期的照相馆取件单。</p>' +
+        '<p>“这是念念。”她把取件单推给我。上面的一寸照里，女孩短发，嘴角抿着。</p>' +
+        '<p>“照片后来取了吗？”我问。</p>' +
+        '<p>“没来得及。”她说。</p>' +
+        '<p>她把照片放回钱包，拍了张照。屏幕太暗，拍得模糊。她拍了三遍，最后一张还是看不清。</p>'
+    },
+    { head: '十二月',
+      body:
+        '<p>她住下来的第一个月，我们很少提那件事。她在小区门口的超市找了份活儿，每天早上七点出门，晚上六点多回来。有时候她从包里摸出打折的面包放在桌上，说买二送一。</p>' +
+        '<p>她脾气比从前急。为了一板鸡蛋贵了五毛钱，能在楼下跟摊主说十分钟。我站在旁边等她说完。</p>' +
+        '<p>十二月的某个夜里，我打开那台电脑，管理员系统还亮着。名单上的 05 号没有动。</p>' +
+        '<p>林晓从卧室出来倒水，站在我背后看了一会儿。她说：“别看了。”</p>' +
+        '<p>“嗯。”</p>' +
+        '<p>我把电脑合上。她又说：“明天我再去一趟派出所。”</p>' +
+        '<p>“我陪你。”</p>' +
+        '<p>她说不用。我说明天刚好休息。她没再说话，端着水回屋了。</p>'
+    }
+  ];
+
+  if (kind === 'light') {
+    if (GameState.lightFull) return [
+      { head: '十一月四日　零点五十八',
+        body:
+          '<p>帖子发出去的时间是零点五十八分，标题《看看这个》。发帖人那里写着“管理员”。</p>' +
+          '<p>头两分钟没人回。我刷新了两遍，回复一直是零。</p>' +
+          '<p>一点零三分，下面出现两个字：什么？</p>' +
+          '<p>一点零七分，有人贴出四张截图，把那张清水湖的照片放在最上面。银灰色的面包车，后门开着，白布从车厢里垂下来一角。</p>' +
+          '<p>我再刷新，回帖已经翻过一页。</p>'
+      },
+      { head: '一点二十六分',
+        body:
+          '<p>有人说照片是他十月被删的那一帖。有人把九月回执里 03、01、02 那些编号一条条抄出来，问这是什么意思。有个叫“北关老王”的 ID 回了一句：我在春城杂谈当了十几年版主，我没见过这个后台。</p>' +
+          '<p>又有人问，这个管理员是谁。</p>' +
+          '<p>我盯着屏幕，手一直在抖。管理员账号的右上角弹出一条内部消息：请立即停止操作。发信人：过桥。</p>' +
+          '<p>一点二十六分，管理员这个号被禁言了。有人说管理员自己盗了号，也有人只回了两个字：报警。</p>' +
+          '<p>我重新打开帖子。它还在，下面已经翻了好几页。有人贴了截图，有人问报没报警。</p>'
+      },
+      { head: '早上七点二十',
+        body:
+          '<p>一个陌生号码打进来。对方说他是市公安局的，问我是不是昨晚在春城杂谈发过帖。我说是。</p>' +
+          '<p>他让我待在家里，会有人来。九点过一点，楼下停了一辆没有标志的车。我抱着电脑上了车。</p>' +
+          '<p>他们先问我证据从哪来的，问这个“罪之花”的网址是谁给我的。我把林晓的博客和她留在浏览器里的登录记录找出来，一句一句念给他们听。</p>' +
+          '<p>一个姓周的警官看了很久那张清水湖的照片。他问我：这辆车，你认识吗？</p>' +
+          '<p>我说不认识。</p>' +
+          '<p>“我们找过。”他说。</p>'
+      },
+      { head: '十一月七日　下午',
+        body:
+          '<p>三天后，他们让我去认一样东西。</p>' +
+          '<p>二楼最东边那间屋子的桌上放着一个透明袋。袋子里是一部手机，后壳是灰的，贴着一张已经褪色的卡通车贴。</p>' +
+          '<p>我把它拿起来。屏幕亮了。密码我先试了林晓的生日，不对。又试了我的生日，解开了。</p>' +
+          '<p>手机壳的夹层里插着一张地铁票。八月十五号，单程。那是我陪她去北关街买东西的时候买的。她嫌打车贵，非要坐地铁。票根已经软了，边角起了毛。</p>' +
+          '<p>“是她的。”我说。</p>' +
+          '<p>周警官把袋子拿回去，在本子上写了几个字。他问我，还有没有别的家属。我说，她是 06 号。他说，他知道。</p>'
+      },
+      { head: '十一月七日　夜',
+        body:
+          '<p>从市局出来，我没打车，沿着解放路走回去。路过北关街那家面馆，门口已经收了摊。</p>' +
+          '<p>到家我把电脑打开，春城杂谈还在。有人贴了林晓博客的链接。下面有人回：原来她博客还在。也有人问这是不是真的，有人说别转了。过了一会儿，链接还在。</p>' +
+          '<p>我坐在桌前，第一次把她的博客从八月二号翻到九月二十五号。以前我只看过标题。</p>'
+      },
+      { head: '十一月十日　晚',
+        body:
+          '<p>我第一次给市局打电话。接电话的人说材料已经转给刑侦，让我等。挂了电话，我在网上搜林念。</p>' +
+          '<p>搜出来的第一条是寻人启事，八月二十号发的，转发三十二次。最新一条留言是九月三号：“找到了吗？”</p>' +
+          '<p>我把链接发到自己的文件传输助手。又看了一遍。</p>'
+      },
+      { head: '十一月二十一日　晚上',
+        body:
+          '<p>市局发了一则通报。非法组织出卖人体器官，抓获犯罪嫌疑人十一名。通报里没有写罪之花，也没有写照片里那辆车在哪。</p>' +
+          '<p>我数了数名单上的名字。张豪在里面。还有几个我认得的论坛 ID。</p>' +
+          '<p>林念的名字被列进了失踪人员协查。后面写着：下落不明。</p>' +
+          '<p>我翻到张豪妈妈九月发的那篇帖子。底下有人回：阿姨，找到了吗。</p>'
+      },
+      { head: '十二月　第一个星期三',
+        body:
+          '<p>我每周三下午给那个姓周的警官打一次电话。前两次他还提醒我，不要在网上再发；第三次他直接在电话那头说：“还没有新消息。”</p>' +
+          '<p>林晓的手机留在队里，不能还给我。那张地铁票给我复印了一张，盖了章。我把它夹在驾驶证里。</p>' +
+          '<p>又过了一个月，五号楼东户的门上多了一把新锁。楼下卖早点的还在，我买了一个包子，问老板那户人家去哪了。</p>' +
+          '<p>老板把塑料袋递给我，说：不清楚，别问我。</p>'
+      },
+      { head: '二月　傍晚',
+        body:
+          '<p>二月初，我把回执、聊天记录、通报和那张照片的复印件装进一个文件袋，放在了市局的信访窗口。接待的人告诉我，案件已经到了检察院。我问什么时候能见她。他说，目前还不能。</p>' +
+          '<p>林晓的博客我一直没关。最后那篇《二三四点》下面还是没有评论。</p>' +
+          '<p>今天下班，我绕路去北关街那家面馆，点了一碗牛肉面。汤很烫，我吃到一半，手机响了一下。是周警官的短信。</p>' +
+          '<p>“林念的身份信息有线索了。明天来一趟。”</p>' +
+          '<p>我把手机放回桌上，回了短信：“上午九点行吗？”</p>' +
+          '<p>他回了一个字：“行。”</p>' +
+          '<p>我把自己那碗吃到见底。汤没喝，出门时抽了张餐巾纸。</p>'
+      }
+    ];
+
+    return [
+      { head: '十一月四日　零点五十八',
+        body:
+          '<p>点下发布以后，页面跳回春城杂谈首页。我往下翻了一遍，没找到我的帖子。又刷新了一次，它出现在最底下。标题：看看这个。作者：管理员。回复：0。</p>' +
+          '<p>我点进去，从头看了一遍。数字都在，照片也在。我退出来，去洗了把脸。回来的时候，屏幕显示：主题不存在或已被删除。</p>' +
+          '<p>桌上的钟才走过三分钟。</p>'
+      },
+      { head: '早上九点',
+        body:
+          '<p>第二天，我换了个号登录。昨天那条帖子点不进去。我把还能打开的照片、回执和聊天记录拷进U盘，去了派出所。</p>' +
+          '<p>接警的民警把我领到一张桌子前，打开电脑，一句一句问。问到照片，我说是八月十五号晚上，清水湖东岸。他让我把屏幕转过去，看了很久。</p>' +
+          '<p>谈话笔录打印了两页，他让我签名，又拿出印泥。我按了两次，拇指上的红才印清楚。</p>' +
+          '<p>“材料先放这，”他说，“你回去等通知。”</p>'
+      },
+      { head: '十一月十二日　网安大队',
+        body:
+          '<p>我又去了一趟。网安大队在分局后面那栋楼的三层，走廊里晾着一把拖把。值班的人让我把材料放下，留个手机号。</p>' +
+          '<p>我说想问问有没有进展。他翻了一下本子，说这种事不能催，让我回去等。</p>' +
+          '<p>下楼时我在院里站了一会儿。一个穿制服的年轻人端着饭盒过去，看了我一眼。我想叫住他，最后没开口。</p>'
+      },
+      { head: '十一月十九日　上午',
+        body:
+          '<p>十九号上午，我收到一条短信：“您反映的情况已收悉，正在核实办理。”没有落款。</p>' +
+          '<p>我按那个号码打过去。接电话的人说，材料已经转给网安了，让我耐心等。</p>' +
+          '<p>下午我又登了一次罪之花。有人说前几天那个“管理员发帖”是盗号，也有人说是炒作，赚流量的。一个叫“水边的猫”的 ID 私信我，问那张照片是不是我发的。我没有回。</p>'
+      },
+      { head: '十二月',
+        body:
+          '<p>十二月，我又去了一趟派出所。窗口里的女民警翻了翻记录，说这件事不归他们管，让我去问网安。我去了三楼，门关着，敲了半天没人应。</p>' +
+          '<p>那张受案回执我拍了照，存在手机相册的最后一页。回执上没有写“立案”，只写了“受案”。</p>' +
+          '<p>晚上，林晓的博客又让我翻了一遍。她的头像还是那张湖边的照片。我把要发的内容重新写了三遍，删掉了骂人的话，只留下时间、地点和编号。</p>'
+      },
+      { head: '二十号　夜',
+        body:
+          '<p>春城杂谈里有人发帖问，有没有人认识五号楼东户那个短头发姑娘。底下有人回：大概是跟人走了吧。</p>' +
+          '<p>我把那页截图存下来。七分钟后，帖子没了。</p>'
+      },
+      { head: '第二天　文印店',
+        body:
+          '<p>我在楼下文印店把材料印了十份。老板翻了两页，抬头看我：“这个能印吗。”</p>' +
+          '<p>“能。”</p>' +
+          '<p>他把纸分两摞码齐，问我要不要胶装。我说不用。</p>' +
+          '<p>回到家，我把那一叠塞进电动车座箱。现在出门，我都带着。</p>'
+      },
+      { head: '一个月后　夜',
+        body:
+          '<p>过了一个多月，派出所还是没有来过电话。我又去了一趟，窗口换了个年轻姑娘，让我把手机号写在了登记本上。</p>' +
+          '<p>春城杂谈里又有人发帖问五号楼东户那个姑娘。底下有人说，大概是跟人走了吧。这回我没截图。</p>'
+      }
+    ];
   }
 
-  if (!Array.isArray(GameState.endingsSeen)) GameState.endingsSeen = [];
-  if (GameState.endingsSeen.indexOf(kind) < 0) GameState.endingsSeen.push(kind);
-  GameState.ending = kind;
-  saveGame();
+  if (kind === 'home') return [
+    { head: '十一月四日　零点五十八',
+      body:
+        '<p>我点开张豪妈妈那篇帖子。最后一条回复停在九月十八号晚上十点零三：“我不要钱。我只要知道我儿子在哪。”</p>' +
+        '<p>回复框是空的。我把那句话打进去，删掉，又打了一遍。</p>' +
+        '<p class="sys">他还在。他就是管理员。</p>' +
+        '<p>发出去以后，我把网页关了，坐在椅子上听主机风扇转了半分钟。手机亮了一下，是论坛的提醒。张豪妈妈回了我三个字：</p>' +
+        '<p>“你是谁。”</p>'
+    },
+    { head: '凌晨四点十六',
+      body:
+        '<p>那天夜里，我又登进管理员系统。名单上的04号还亮着。我盯着那一行，泡了一碗方便面，吃完，没刷碗。</p>' +
+        '<p>快四点的时候，04号那一行突然空了。</p>' +
+        '<p>紧接着，右上角弹出一行红字：账号已停止使用。我试着重登，密码错误。我看了看表，四点十六分。</p>' +
+        '<p>天亮以后，张豪妈妈在帖子里回了一句：人回来了。谢谢大家。</p>'
+    },
+    { head: '下午　五号楼',
+      body:
+        '<p>下午我去了五号楼。楼道口摆着一张塑料凳，张豪坐在那里，低头吃一碗面。碗边上放着一双一次性筷子。</p>' +
+        '<p>他瘦了很多，头发剃短了，一只眼睛下面的青还没退。</p>' +
+        '<p>他抬头看了我一眼，筷子停在半空。“你也是来找人的？”</p>' +
+        '<p>“我找林晓。”</p>' +
+        '<p>他把筷子放下，过了一会儿才说：“我帮不了你。”</p>' +
+        '<p>“06 还能删吗。”</p>' +
+        '<p>“删不了。”他说，“我签的时候，他们也没跟我说有今天。”</p>'
+    },
+    { head: '下午　张豪家',
+      body:
+        '<p>张豪妈妈把我让进屋。屋里有股熬粥的味道。桌上那个旧布袋还在，没系口，能看见里面一沓一沓的钱。</p>' +
+        '<p>她给我倒了一杯水，在对面坐下。她问：“你也是他们一伙的？”</p>' +
+        '<p>“不是。”</p>' +
+        '<p>“那你图什么。”</p>' +
+        '<p>“林晓是我前对象。我在找她。”</p>' +
+        '<p>她哦了一声。墙上挂着一张旧合影，张豪那时候还胖，站在他妈后头，笑得眼睛都没了。</p>'
+    },
+    { head: '十一月五日　上午',
+      body:
+        '<p>第二天，他妈带他去了派出所。临出门，她从衣柜最底下翻出一个旧布袋。五万块钱还装在里面，一沓一沓，银行封条没有拆。</p>' +
+        '<p>“这个也带上。”她说。</p>' +
+        '<p>我想跟进去。她不让。“你在外头等着。”她说完就把门带上了。</p>' +
+        '<p>他们到下午三点多才回来。张豪走在前面，两个人一句话都没有说。楼道里有人探头看了一眼，又缩回去。</p>' +
+        '<p>那天晚上，张豪给我发来一条消息：我把知道的都说了。包括你。</p>'
+    },
+    { head: '十一月　月底',
+      body:
+        '<p>月底，刑侦支队的人来把我那台电脑带走了。一个年轻民警给我做笔录，问来问去都是那几个问题：什么时候登的号，看到了什么，有没有删过东西。</p>' +
+        '<p>我说了。我没有提“把她删了”那句。因为我没有点过。</p>' +
+        '<p>他们走以后，我又登了一次罪之花。06号林晓，流程中。名单上的04号还是空的。</p>' +
+        '<p>张豪的号被销了。管理员这个号也登不上了。剩下那几个 ID 还在，谁也没有再发消息。</p>'
+    },
+    { head: '十一月　三十号',
+      body:
+        '<p>张豪跟我说了他签字那天的事。2020 年 7 月，他妈住院。出院的时候，护士把单子递给他，数字他看了两遍。</p>' +
+        '<p>当天有人在网上回他：有个地方，坐一会儿就能拿到钱。他去了。签完字，一觉睡醒，已经在城郊一间平房里。枕头边放着一只信封。</p>' +
+        '<p>“五万。”他说，“我当时想，下个月药钱有了。”</p>' +
+        '<p>“后来呢？”</p>' +
+        '<p>“后来他们问我会不会用电脑。我说会。他们就给了我一个号，让我每天上来看一眼。”</p>'
+    },
+    { head: '星期六　早上六点',
+      body:
+        '<p>过了两天，张豪骑电动车来找我。车筐里放着两张折了四折的纸。他抖开给我看，是一张手写的路线：清平县的汽车站，旁边一家“平安旅社”，价钱二十块一晚。</p>' +
+        '<p>“她最后上的那趟车，是往这边去的。”他说。</p>' +
+        '<p>“谁说的？”</p>' +
+        '<p>“名单上的人。过桥。我去找过他。”</p>' +
+        '<p>我问他什么时候走。他说星期六，六点。“早走，路上得一个多钟头。”</p>' +
+        '<p>星期六早上六点，楼下响了两声喇叭。我抓了件外套下楼。张豪问，带伞了没。</p>' +
+        '<p>我说带了。</p>' +
+        '<p>他说，那就走吧。</p>' +
+        '<p>电动车出了北关街，天刚亮。导航上说，到清平还有四十多公里。</p>'
+    }
+  ];
+
+  return [];
+}
+
+var endingReader = null;
+var endingMusic = null;
+var endingMusicMuted = false;
+
+function endingMusicKey(kind){
+  if (kind === 'light') return GameState.lightFull ? 'light' : 'lightFail';
+  return kind;
+}
+
+function endingTone(ctx, bus, freq, start, dur, vol, type, attack, release){
+  var o = ctx.createOscillator();
+  var g = ctx.createGain();
+  o.type = type || 'sine';
+  o.frequency.value = freq;
+  if (attack === 0 && release === 0) {
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  } else {
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(vol, start + attack);
+    g.gain.setValueAtTime(vol, start + dur - release);
+    g.gain.linearRampToValueAtTime(0, start + dur);
+  }
+  o.connect(g); g.connect(bus);
+  o.start(start); o.stop(start + dur + 0.06);
+}
+
+function endingPiano(ctx, bus, freq, start, vol, dur){
+  var partials = [[1, 1], [2, 0.34], [3, 0.11]];
+  partials.forEach(function(p){
+    var o = ctx.createOscillator();
+    var g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.value = freq * p[0];
+    g.gain.setValueAtTime(0.0001, start);
+    g.gain.exponentialRampToValueAtTime(vol * p[1], start + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, start + dur * p[0]);
+    o.connect(g); g.connect(bus);
+    o.start(start); o.stop(start + dur * p[0] + 0.06);
+  });
+}
+
+function endingThump(ctx, bus, freq, start, vol){
+  var o = ctx.createOscillator();
+  var g = ctx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(freq, start);
+  o.frequency.exponentialRampToValueAtTime(freq * 0.56, start + 0.16);
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(vol, start + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + 0.25);
+  o.connect(g); g.connect(bus);
+  o.start(start); o.stop(start + 0.3);
+}
+
+function endingNoiseBuffer(ctx, seconds, tone){
+  var rate = ctx.sampleRate || 44100;
+  var len = Math.max(1, Math.floor(rate * seconds));
+  var buf = ctx.createBuffer(1, len, rate);
+  var d = buf.getChannelData(0);
+  var last = 0;
+  for (var i = 0; i < len; i++) {
+    var w = Math.random() * 2 - 1;
+    if (tone === 'warm') { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.3; }
+    else d[i] = w;
+  }
+  return buf;
+}
+
+function endingNoise(ctx, bus, buf, start, seconds, vol){
+  var src = ctx.createBufferSource();
+  var g = ctx.createGain();
+  src.buffer = buf;
+  src.loop = true;
+  g.gain.setValueAtTime(vol, start);
+  src.connect(g); g.connect(bus);
+  src.start(start); src.stop(start + seconds);
+}
+
+function endingBuildFlow(ctx, bus, t0, first){
+  if (first) {
+    endingTone(ctx, bus, 73.42, t0, 16.8, 0.07, 'sine', 0.8, 2.5);
+    endingTone(ctx, bus, 110.0, t0 + 0.1, 16.6, 0.035, 'sine', 1.5, 3.5);
+  }
+  var i;
+  for (i = 0; i < 12; i++) {
+    endingThump(ctx, bus, 54, t0 + i * 1.4, 0.1);
+    endingThump(ctx, bus, 46, t0 + i * 1.4 + 0.22, 0.065);
+  }
+  endingTone(ctx, bus, 146.83, t0 + 1.0, 5.0, 0.016, 'triangle', 1.2, 1.8);
+  endingTone(ctx, bus, 130.81, t0 + 8.4, 5.0, 0.014, 'triangle', 1.2, 1.8);
+}
+
+function endingBuildErase(ctx, bus, t0, first, noiseBuf){
+  if (first) endingNoise(ctx, bus, noiseBuf, ctx.currentTime + 0.04, 100000, 0.018);
+  var notes = [
+    [0.0, 174.61, 0.11, 3.5], [0.0, 261.63, 0.06, 3], [0.0, 329.63, 0.045, 2.7],
+    [1.05, 440.0, 0.075, 3.2], [2.15, 523.25, 0.06, 3.4], [3.25, 440.0, 0.065, 3.5],
+    [4.4, 349.23, 0.07, 3.3], [5.6, 329.63, 0.06, 3.3], [6.9, 392.0, 0.065, 3.4],
+    [8.4, 349.23, 0.06, 3.6], [10.1, 293.66, 0.08, 3.6], [10.1, 220.0, 0.05, 3.4],
+    [11.4, 392.0, 0.06, 3.4], [12.6, 440.0, 0.055, 3.4], [14.0, 392.0, 0.065, 3.5],
+    [15.4, 329.63, 0.06, 3.5], [16.7, 293.66, 0.07, 3.5], [18.1, 261.63, 0.07, 3.4],
+    [19.2, 329.63, 0.05, 3.4]
+  ];
+  notes.forEach(function(n){ endingPiano(ctx, bus, n[1], t0 + n[0], n[2], n[3]); });
+  endingTone(ctx, bus, 116.54, t0, 9.8, 0.02, 'sine', 2.4, 2.6);
+  endingTone(ctx, bus, 98.0, t0 + 10.1, 9.6, 0.018, 'sine', 2.4, 2.6);
+}
+
+function endingBuildLight(ctx, bus, t0, first){
+  if (first) {
+    endingThump(ctx, bus, 73.42, ctx.currentTime + 0.05, 0.2);
+    endingTone(ctx, bus, 130.81, ctx.currentTime + 0.05, 2.0, 0.065, 'sine', 0.03, 1.3);
+    endingTone(ctx, bus, 155.56, ctx.currentTime + 0.05, 2.0, 0.045, 'triangle', 0.05, 1.3);
+  }
+  var i;
+  for (i = 0; i < 26; i++) {
+    endingTone(ctx, bus, (i % 4 === 0 ? 65.41 : 98.0), t0 + i * 0.615, 0.5, 0.028, 'triangle', 0.015, 0.3);
+  }
+  for (i = 0; i < 4; i++) {
+    var s = t0 + i * 4.0;
+    endingPiano(ctx, bus, 261.63, s + 0.05, 0.06, 1.6);
+    endingPiano(ctx, bus, 311.13, s + 0.35, 0.05, 1.5);
+    endingPiano(ctx, bus, 392.0, s + 0.65, 0.05, 1.6);
+    endingPiano(ctx, bus, 466.16, s + 0.95, 0.04, 1.5);
+  }
+  endingTone(ctx, bus, 146.83, t0 + 0.2, 7.5, 0.035, 'sine', 1.4, 2.2);
+  endingTone(ctx, bus, 116.54, t0 + 8.0, 7.5, 0.034, 'sine', 1.4, 2.2);
+}
+
+function endingBuildLightFail(ctx, bus, t0, first, noiseBuf){
+  if (first) endingNoise(ctx, bus, noiseBuf, ctx.currentTime + 0.04, 100000, 0.011);
+  endingTone(ctx, bus, 73.42, t0, 17.0, 0.045, 'sine', 2.4, 3.0);
+  endingTone(ctx, bus, 110.0, t0 + 4.0, 13.0, 0.02, 'sine', 3.0, 3.0);
+  endingPiano(ctx, bus, 329.63, t0 + 4.5, 0.035, 4.4);
+  endingPiano(ctx, bus, 293.66, t0 + 13.0, 0.03, 4.0);
+}
+
+function endingBuildHome(ctx, bus, t0, first, noiseBuf){
+  if (first) endingNoise(ctx, bus, noiseBuf, ctx.currentTime + 0.04, 100000, 0.013);
+  var notes = [
+    [0.0, 196.0, 0.09, 4.0], [0.0, 493.88, 0.055, 3.1],
+    [1.2, 587.33, 0.075, 3.4], [2.3, 493.88, 0.07, 3.3],
+    [3.6, 392.0, 0.07, 3.5], [4.8, 329.63, 0.06, 3.4],
+    [6.1, 392.0, 0.06, 3.3], [7.3, 493.88, 0.06, 3.4],
+    [8.5, 440.0, 0.075, 3.4], [9.8, 587.33, 0.065, 3.4],
+    [11.0, 493.88, 0.06, 3.5], [12.2, 392.0, 0.065, 3.5],
+    [13.4, 293.66, 0.065, 3.4], [14.8, 392.0, 0.065, 3.4],
+    [16.0, 493.88, 0.06, 3.4], [17.2, 440.0, 0.07, 3.5],
+    [18.4, 392.0, 0.065, 3.5]
+  ];
+  notes.forEach(function(n){ endingPiano(ctx, bus, n[1], t0 + n[0], n[2], n[3]); });
+  endingTone(ctx, bus, 98.0, t0, 10.0, 0.018, 'sine', 2.4, 2.4);
+  endingTone(ctx, bus, 130.81, t0 + 10.0, 10.0, 0.018, 'sine', 2.4, 2.4);
+}
+
+function startEndingMusic(kind){
+  stopEndingMusic();
+  var key = endingMusicKey(kind);
+  var def = {
+    flow: {loop:16.8, volume:0.56},
+    erase: {loop:20, volume:0.46},
+    light: {loop:16, volume:0.52},
+    lightFail: {loop:18, volume:0.34},
+    home: {loop:20, volume:0.48}
+  }[key];
+  if (!def) return;
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  try {
+    var ctx = new AC();
+    var master = ctx.createGain();
+    master.gain.value = endingMusicMuted ? 0 : def.volume;
+    master.connect(ctx.destination);
+    var bus = ctx.createGain();
+    bus.gain.value = 0.9;
+    var wet = ctx.createConvolver();
+    var ir = endingNoiseBuffer(ctx, 2.1, 'bright');
+    var d = ir.getChannelData(0);
+    for (var j = 0; j < d.length; j++) d[j] *= Math.pow(1 - j / d.length, 2.6);
+    wet.buffer = ir;
+    var wetG = ctx.createGain();
+    wetG.gain.value = key === 'lightFail' ? 0.08 : 0.2;
+    bus.connect(master); bus.connect(wet); wet.connect(wetG); wetG.connect(master);
+    var first = true;
+    var next = ctx.currentTime + 0.03;
+    var timer = setInterval(function(){
+      if (next < ctx.currentTime - 0.1) next = ctx.currentTime + 0.03;
+      while (next < ctx.currentTime + 2) {
+        if (key === 'flow') endingBuildFlow(ctx, bus, next, first);
+        else if (key === 'erase') endingBuildErase(ctx, bus, next, first, null);
+        else if (key === 'light') endingBuildLight(ctx, bus, next, first);
+        else if (key === 'lightFail') endingBuildLightFail(ctx, bus, next, first, null);
+        else endingBuildHome(ctx, bus, next, first, null);
+        first = false;
+        next += def.loop;
+      }
+    }, 400);
+    endingMusic = {ctx:ctx, master:master, timer:timer, volume:def.volume};
+    if (key === 'flow') {
+      endingBuildFlow(ctx, bus, next, true);
+      next += def.loop;
+    } else if (key === 'erase') {
+      endingBuildErase(ctx, bus, next, true, endingNoiseBuffer(ctx, 20, 'bright'));
+      next += def.loop;
+    } else if (key === 'light') {
+      endingBuildLight(ctx, bus, next, true);
+      next += def.loop;
+    } else if (key === 'lightFail') {
+      endingBuildLightFail(ctx, bus, next, true, endingNoiseBuffer(ctx, 18, 'bright'));
+      next += def.loop;
+    } else {
+      endingBuildHome(ctx, bus, next, true, endingNoiseBuffer(ctx, 20, 'warm'));
+      next += def.loop;
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+  } catch (e) {
+    endingMusic = null;
+  }
+}
+
+function stopEndingMusic(){
+  if (endingMusic) {
+    clearInterval(endingMusic.timer);
+    try { endingMusic.ctx.close(); } catch (e) {}
+    endingMusic = null;
+  }
+}
+
+function toggleEndingMusic(){
+  endingMusicMuted = !endingMusicMuted;
+  if (endingMusic && endingMusic.master) {
+    endingMusic.master.gain.value = endingMusicMuted ? 0 : endingMusic.volume;
+  }
+  var b = document.getElementById('endingSound');
+  if (b) b.textContent = '♪ 音乐：' + (endingMusicMuted ? '关' : '开');
+}
+
+function endingStep(n){
+  if (!endingReader) return;
+  var next = endingReader.index + n;
+  if (next < 0 || next >= endingReader.pages.length) return;
+  endingReader.index = next;
+  renderEndingPage();
+}
+
+function onEndingKey(e){
+  if (!endingReader) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); endingStep(1); return; }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); endingStep(-1); return; }
+  if (e.key === 'Escape') { exitEndingToFinale(); }
+}
+
+function exitEndingToFinale(){
+  stopEndingMusic();
+  document.removeEventListener('keydown', onEndingKey);
+  endingReader = null;
+  renderFinale();
+}
+
+function exitEndingToForum(){
+  stopEndingMusic();
+  document.removeEventListener('keydown', onEndingKey);
+  endingReader = null;
+  closeAdminConsole();
+}
+
+function endingEndplate(title){
+  return '<div class="ending-endplate">' +
+    '<div class="ending-endk">结　局</div>' +
+    '<div class="ending-endtitle">' + title + '</div>' +
+    '<div class="ending-endseen">已见 ' + endingSeenCount() + ' / ' + ENDING_ORDER.length + '</div>' +
+    '<div class="ending-endops">' +
+      '<button onclick="endingRestart()">从头再看</button>' +
+      '<button onclick="exitEndingToFinale()">回到最后一步</button>' +
+      '<button onclick="exitEndingToForum()">返回罪之花</button>' +
+    '</div>' +
+  '</div>';
+}
+
+function endingRestart(){
+  if (!endingReader) return;
+  endingReader.index = 0;
+  renderEndingPage();
+}
+
+function renderEndingPage(){
+  if (!endingReader) return;
+  var r = endingReader;
+  var pg = r.pages[r.index];
+  var total = r.pages.length;
+  var title = endingTitle(r.kind);
   setPageDark(27);
   var d = document.getElementById('afull');
   if (!d) return;
-  d.innerHTML =
-    '<div class="afull-top">' +
-      '<div class="afull-brand">结局</div>' +
-      '<div class="afull-actions">' +
-        '<span onclick="renderFinale()">回到最后一步</span>' +
-        '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+  var theme = r.kind;
+  if (r.kind === 'light' && !GameState.lightFull) theme = 'lightfail';
+  d.className = 'afull ending-view ending-' + theme + (r.index === total - 1 ? ' ending-last' : '');
+  var pips = '';
+  for (var i=0; i<total; i++) pips += '<i' + (i === r.index ? ' class="on"' : '') + '></i>';
+  var html =
+    '<div class="ending-top">' +
+      '<div class="ending-brand">罪 之 花</div>' +
+      '<div class="ending-links">' +
+        '<span onclick="exitEndingToFinale()">回到最后一步</span>' +
+        '<span onclick="exitEndingToForum()">离开</span>' +
       '</div>' +
     '</div>' +
-    '<div class="endbox">' +
-      '<div class="endk">结 局　·　已见 ' + GameState.endingsSeen.length + ' / 6</div>' +
-      '<div class="endt">' + title + '</div>' +
-      body +
-      '<div class="endfoot">' +
-        '<span onclick="renderFinale()">重新选</span>' +
-        '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+    '<div class="ending-stage" id="endingStage">' +
+      '<div class="ending-ghost" aria-hidden="true">' + (theme === 'lightfail' ? '把灯打开' : title) + '</div>' +
+      '<div class="ending-inner">' +
+        '<div class="ending-head">' + pg.head + '</div>' +
+        '<div class="ending-prose">' + pg.body + '</div>' +
+        (r.index === total - 1 ? endingEndplate(title) : '') +
+      '</div>' +
+    '</div>' +
+    '<div class="ending-bar">' +
+      '<div class="ending-pips">' + pips + '</div>' +
+      '<div class="ending-pagecount">' + (r.index + 1) + ' / ' + total + '</div>' +
+      '<div class="ending-navs">' +
+        '<button class="ending-nav" onclick="endingStep(-1)"' + (r.index === 0 ? ' disabled' : '') + '>← 上一页</button>' +
+        '<button class="ending-nav next" onclick="endingStep(1)"' + (r.index === total - 1 ? ' disabled' : '') + '>下一页 →</button>' +
+        '<button class="ending-sound" id="endingSound" onclick="toggleEndingMusic()">♪ 音乐：' + (endingMusicMuted ? '关' : '开') + '</button>' +
       '</div>' +
     '</div>';
+  d.innerHTML = html;
+  var stage = document.getElementById('endingStage');
+  if (stage) stage.scrollTop = 0;
   window.scrollTo(0,0);
 }
 
+function showEnding(kind){
+  if (ENDING_ORDER.indexOf(kind) < 0) return;
+  if (kind === 'home' && !hasZhangHaoTrail()) return;
+  if (!Array.isArray(GameState.endingsSeen)) GameState.endingsSeen = [];
+  GameState.endingsSeen = GameState.endingsSeen.filter(function(k){
+    return ENDING_ORDER.indexOf(k) >= 0;
+  });
+  if (GameState.endingsSeen.indexOf(kind) < 0) GameState.endingsSeen.push(kind);
+  GameState.ending = kind;
+  saveGame();
+  if (endingReader) {
+    stopEndingMusic();
+    document.removeEventListener('keydown', onEndingKey);
+  }
+  endingReader = { kind:kind, pages:endingPages(kind), index:0 };
+  document.addEventListener('keydown', onEndingKey);
+  startEndingMusic(kind);
+  renderEndingPage();
+}
+
 function closeAdminConsole(){
+  stopEndingMusic();
+  document.removeEventListener('keydown', onEndingKey);
+  endingReader = null;
   var d = document.getElementById('afull');
   if (d) d.remove();
   document.body.style.overflow = '';
@@ -1274,20 +2052,6 @@ function doIsearch(){
     }
     renderReceipt();
     return;
-  }
-
-  // 搜名单上的姓名（林念、林晓、陈晓东……）
-  if (q.length >= 2) {
-    var nameHits = [];
-    ROSTER.forEach(function(r, i){
-      if (r.name.indexOf(q) >= 0 || q.indexOf(r.name) >= 0) {
-        nameHits.push({ r: r, no: i + 1 });
-      }
-    });
-    if (nameHits.length) {
-      renderNameSearch(nameHits);
-      return;
-    }
   }
 
   // 搜「老丁」→ 先一句警告，再落回空结果
@@ -1494,7 +2258,7 @@ function renderRoster(){
       '</tr>';
   });
   h += '</table>';
-  h += '<div style="padding:14px 28px 0;font-size:10.5px;color:#5a2828;font-family:\'Microsoft YaHei\',sans-serif">要查哪一位，回去搜名字。</div>';
+  h += '<div style="padding:14px 28px 0;font-size:10.5px;color:#5a2828;font-family:\'Microsoft YaHei\',sans-serif">赠予记录按编号顺序排。从上往下一个一个数。</div>';
   h += '<div class="backlink" onclick="renderHome()">← 返回</div>';
   document.getElementById('main').innerHTML = h;
 }
