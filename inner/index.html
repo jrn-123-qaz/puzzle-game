@@ -969,7 +969,7 @@ function renderAdminCheckNeed(){
 }
 
 function openAdminCheck(){
-  if (GameState.adminCheckDone && GameState.adminCheckRevision === 6) { renderFinale(); return; }
+  if (GameState.adminCheckDone && GameState.adminCheckRevision === 7) { renderFinale(); return; }
   if (GameState.adminCheckDone) {
     GameState.adminCheckDone = false;
     GameState.adminCheckStep = 0;
@@ -981,6 +981,7 @@ function openAdminCheck(){
   }
   if (!hasEnoughProof()) { renderAdminCheckNeed(); return; }
   if (typeof GameState.adminCheckStep !== 'number') GameState.adminCheckStep = 0;
+  if (GameState.caseDecoded && GameState.adminCheckStep === 0) GameState.adminCheckStep = 1;
   renderAdminQuestion();
 }
 function renderAdminQuestion(){
@@ -999,6 +1000,7 @@ function renderAdminQuestion(){
       '<div class="afull-actions">' +
         '<span onclick="renderAdminConsole()">返回管理员</span>' +
         '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+        '<span onclick="exitToForumFromAdmin()">回春城杂谈</span>' +
       '</div>' +
     '</div>' +
     '<div class="acheck">' +
@@ -1024,6 +1026,7 @@ function submitAdminCheck(){
   var a = normAnswer(inp.value);
   if (q.ok(a)) {
     GameState.adminCheckFail = 0;
+    if (idx === 0) GameState.caseDecoded = true;
     saveGame();
     renderAdminEcho(idx);
     return;
@@ -1049,6 +1052,7 @@ function renderAdminEcho(idx){
       '<div class="afull-actions">' +
         '<span onclick="renderAdminConsole()">返回管理员</span>' +
         '<span onclick="closeAdminConsole()">返回罪之花</span>' +
+        '<span onclick="exitToForumFromAdmin()">回春城杂谈</span>' +
       '</div>' +
     '</div>' +
     '<div class="acheck">' +
@@ -1070,7 +1074,7 @@ function nextAdminQuestion(){
   if (GameState.adminCheckStep >= ADMIN_QS.length) {
     GameState.adminCheckStep = ADMIN_QS.length;
     GameState.adminCheckDone = true;
-    GameState.adminCheckRevision = 6;
+    GameState.adminCheckRevision = 7;
     saveGame();
     renderFinale();
     return;
@@ -2162,6 +2166,9 @@ function renderOrganList(){
   h += '<tr><td>04</td><td class="blank">—</td><td class="blank">—</td></tr>';
   h += '</table>';
   h += '<div style="padding:16px 28px;font-size:10.5px;color:#5a2828;font-family:\'Microsoft YaHei\',sans-serif;letter-spacing:1px">以上为常备项。其余按需。</div>';
+  if (GameState.seenReceipt && !GameState.caseDecoded) {
+    h += '<div class="backlink" onclick="renderReceipt()">回九月回执，核对编号 03 →</div>';
+  }
   h += '<div class="backlink" onclick="renderHome()">← 返回</div>';
   document.getElementById('main').innerHTML = h;
 }
@@ -2187,9 +2194,39 @@ function renderReceipt(){
     '</div>';
 
   h += '</div>';
-  h += '<div style="padding:2px 28px 14px;font-size:10.5px;color:#5a2828;font-family:\'Microsoft YaHei\',sans-serif">编号对不上，就回去搜「器官」。</div>';
+  if (GameState.caseDecoded) {
+    h += '<div class="rlock"><div class="rhint" style="color:#a06555">09-15　03　完成 → 眼角膜。</div></div>';
+  } else if (GameState.seenOrgans) {
+    h += '<div class="rlock">' +
+      '<div class="rhint">09-15　03　完成。这一项是什么。</div>' +
+      '<div class="rrow"><input id="rcIn" autocomplete="off"><button onclick="submitReceiptCheck()">核 对</button></div>' +
+      '<div class="rerr" id="rcErr"></div>' +
+      '</div>';
+  } else {
+    h += '<div style="padding:2px 28px 14px;font-size:10.5px;color:#5a2828;font-family:\'Microsoft YaHei\',sans-serif">编号对不上，就回去搜「器官」。</div>';
+  }
   h += '<div class="backlink" onclick="renderHome()">← 返回</div>';
   document.getElementById('main').innerHTML = h;
+  var rc = document.getElementById('rcIn');
+  if (rc) rc.addEventListener('keydown', function(e){ if (e.key === 'Enter') submitReceiptCheck(); });
+}
+
+function submitReceiptCheck(){
+  var inp = document.getElementById('rcIn');
+  if (!inp) return;
+  var a = normAnswer(inp.value);
+  if (a.indexOf('眼角膜') >= 0 || a.indexOf('角膜') >= 0) {
+    GameState.caseDecoded = true;
+    GameState.receiptCheckFail = 0;
+    saveGame();
+    renderReceipt();
+    return;
+  }
+  GameState.receiptCheckFail = (GameState.receiptCheckFail || 0) + 1;
+  saveGame();
+  document.getElementById('rcErr').textContent = '不 对。' + (GameState.receiptCheckFail >= 2 ? ' 看《器官常备项》的编号 03。' : '');
+  inp.focus();
+  if (inp.select) inp.select();
 }
 
 /* 全文匹配用：去掉 HTML 标签 */

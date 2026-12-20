@@ -9,6 +9,8 @@ const GameState = {
   seenRoster: false,
   seenReceipt: false,
   seenOrgans: false,
+  caseDecoded: false,
+  receiptCheckFail: 0,
   adminCheckDone: false,
   adminCheckStep: 0,
   adminCheckFail: 0,
